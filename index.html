@@ -4,213 +4,342 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kelime Kartlarım</title>
-<meta name="theme-color" content="#0B0F1A">
+<meta name="theme-color" content="#090D1A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>try{var __t=localStorage.getItem('kk_theme');if(__t)document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
 <style>
-:root{
-  --bg:#0B0F1A; --s1:#131A2B; --s2:#1B2338; --line:rgba(255,255,255,.08);
-  --tx:#EEF1F8; --mut:#8D97B0; --ac:#7C8CFF; --ac2:#2DD4BF; --hl:#FFC857;
-  --ok:#34D399; --bad:#F87171; --grad:linear-gradient(135deg,#7C8CFF,#2DD4BF);
-  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
-  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+:root{ color-scheme:dark; --bg:#090D1A; --surface:#121936; --surface2:#1B2450; --line:rgba(255,255,255,.09); --text:#EEF0FF; --muted:#8F98C4; --muted2:#6B74A0; --accent:#7C6CFF; --accent2:#38BDF8; --hi:#FFC76B; --grad:linear-gradient(135deg,#5B6CFF,#7C5CF0); --on-accent:#fff; --glow1:rgba(124,108,255,.22); --glow2:rgba(56,189,248,.13); --ring:rgba(124,108,255,.25); --fab-shadow:rgba(91,108,255,.5); --topbar:rgba(9,13,26,.6); --navbg:rgba(22,30,66,.88); --scrim:rgba(4,6,14,.6); --ov1:rgba(255,255,255,.07); --ov2:rgba(255,255,255,.13); --th:#243063; --def:#B6BDE3; --exc:#9AA3D0; --front-bg:radial-gradient(120% 90% at 0% 0%,#2C3A80 0%,transparent 60%),linear-gradient(160deg,#1B2450,#10163A); --front-border:rgba(255,255,255,.12); --front-sub:#CBD1F5; --front-line:rgba(255,255,255,.14); --back-bg:linear-gradient(150deg,#F1EFFF,#D5CFFF); --back-text:#1B1745; --back-sub:rgba(27,23,69,.65); --back-line:rgba(27,23,69,.25); --ok:#2DD4A0; --bad:#FF6B81; --on-ok:#04261c; --shadow:rgba(0,0,0,.6); --pbar:linear-gradient(90deg,#38BDF8,#7C6CFF);
+  --teal:var(--accent); --paper:var(--text); --ink:var(--bg); --ink-soft:var(--surface);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:var(--tx);font-family:var(--font);background:var(--bg);
-  background-image:radial-gradient(600px 400px at 10% -5%,rgba(124,140,255,.18),transparent 70%),radial-gradient(500px 400px at 100% 100%,rgba(45,212,191,.12),transparent 70%);
-  background-attachment:fixed}
-.app{max-width:760px;margin:0 auto;padding:14px 16px calc(110px + env(safe-area-inset-bottom))}
-button,input,select{font-family:inherit}
-button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+:root[data-theme="okyanus"]{ --bg:#06131D; --surface:#0D2232; --surface2:#143049; --text:#E8F6FF; --muted:#86A8BF; --muted2:#5E8199; --accent:#22B8CF; --accent2:#5EEAD4; --hi:#FFD166; --grad:linear-gradient(135deg,#0E7490,#1D4ED8); --glow1:rgba(34,184,207,.2); --glow2:rgba(29,78,216,.18); --ring:rgba(34,184,207,.3); --fab-shadow:rgba(14,116,144,.6); --topbar:rgba(6,19,29,.65); --navbg:rgba(13,34,50,.9); --th:#1A3D5A; --def:#B4D3E6; --exc:#8FB4CB; --front-bg:radial-gradient(120% 90% at 0% 0%,#124A66 0%,transparent 60%),linear-gradient(160deg,#0F2B40,#081A29); --front-sub:#C7E4F2; --back-bg:linear-gradient(150deg,#E8FAFF,#BDEBF7); --back-text:#05303D; --back-sub:rgba(5,48,61,.65); --back-line:rgba(5,48,61,.25); --pbar:linear-gradient(90deg,#5EEAD4,#22B8CF); }
+:root[data-theme="orman"]{ --bg:#07140D; --surface:#0E2217; --surface2:#15301F; --text:#E9FBF0; --muted:#86B59A; --muted2:#5E8A72; --accent:#34D399; --accent2:#A3E635; --hi:#FDE68A; --grad:linear-gradient(135deg,#059669,#047857); --glow1:rgba(52,211,153,.17); --glow2:rgba(163,230,53,.1); --ring:rgba(52,211,153,.3); --fab-shadow:rgba(5,150,105,.6); --topbar:rgba(7,20,13,.65); --navbg:rgba(14,34,23,.9); --th:#1B3D2A; --def:#B5DDC4; --exc:#8FBBA2; --front-bg:radial-gradient(120% 90% at 0% 0%,#1B5A3A 0%,transparent 60%),linear-gradient(160deg,#13301F,#0A1E13); --front-sub:#CDEBD8; --back-bg:linear-gradient(150deg,#EFFDF4,#C6F0D6); --back-text:#0B3321; --back-sub:rgba(11,51,33,.65); --back-line:rgba(11,51,33,.25); --pbar:linear-gradient(90deg,#A3E635,#34D399); }
+:root[data-theme="gunbatimi"]{ --bg:#150C09; --surface:#25150F; --surface2:#35201A; --text:#FFF1E6; --muted:#C39A82; --muted2:#8F6B58; --accent:#FB923C; --accent2:#FDBA74; --hi:#FDE68A; --grad:linear-gradient(135deg,#EA580C,#DC2626); --glow1:rgba(251,146,60,.17); --glow2:rgba(220,38,38,.12); --ring:rgba(251,146,60,.3); --fab-shadow:rgba(234,88,12,.6); --topbar:rgba(21,12,9,.65); --navbg:rgba(37,21,15,.9); --th:#43271D; --def:#E6C7B3; --exc:#C39A82; --front-bg:radial-gradient(120% 90% at 0% 0%,#6B2E14 0%,transparent 60%),linear-gradient(160deg,#2D1810,#1A0E09); --front-sub:#F3D9C8; --back-bg:linear-gradient(150deg,#FFF4E8,#FFD9B3); --back-text:#3B1606; --back-sub:rgba(59,22,6,.65); --back-line:rgba(59,22,6,.25); --pbar:linear-gradient(90deg,#FDBA74,#FB923C); }
+:root[data-theme="komur"]{ --bg:#000000; --surface:#0E0E10; --surface2:#1A1A1D; --line:rgba(255,255,255,.1); --text:#F4F4F5; --muted:#A1A1AA; --muted2:#71717A; --accent:#F4F4F5; --accent2:#A1A1AA; --hi:#FACC15; --grad:linear-gradient(135deg,#F4F4F5,#D4D4D8); --on-accent:#0A0A0A; --glow1:rgba(255,255,255,.05); --glow2:rgba(255,255,255,.03); --ring:rgba(255,255,255,.25); --fab-shadow:rgba(255,255,255,.18); --topbar:var(--shadow); --navbg:rgba(14,14,16,.92); --scrim:rgba(0,0,0,.7); --th:#232326; --def:#D4D4D8; --exc:#A1A1AA; --front-bg:linear-gradient(160deg,#141416,#08080A); --front-border:rgba(255,255,255,.14); --front-sub:#D4D4D8; --back-bg:linear-gradient(150deg,#FFFFFF,#E4E4E7); --back-text:#09090B; --back-sub:rgba(9,9,11,.6); --back-line:rgba(9,9,11,.2); --pbar:linear-gradient(90deg,#A1A1AA,#F4F4F5); }
+:root[data-theme="kagit"]{ color-scheme:light; --bg:#F5F3EC; --surface:#FFFFFF; --surface2:#EEEAE0; --line:rgba(0,0,0,.1); --text:#1C1B18; --muted:#6C685D; --muted2:#A29C8E; --accent:#3B5BDB; --accent2:#0B7285; --hi:#D9480F; --grad:linear-gradient(135deg,#3B5BDB,#5C7CFA); --glow1:rgba(59,91,219,.1); --glow2:rgba(11,114,133,.08); --ring:rgba(59,91,219,.25); --fab-shadow:rgba(59,91,219,.35); --topbar:rgba(245,243,236,.8); --navbg:rgba(255,255,255,.92); --scrim:rgba(30,25,10,.35); --ov1:rgba(0,0,0,.05); --ov2:rgba(0,0,0,.09); --th:#E4DFD2; --def:#4A463C; --exc:#6C685D; --front-bg:linear-gradient(160deg,#FFFFFF,#F2EEE3); --front-border:rgba(0,0,0,.1); --front-sub:#4A463C; --front-line:rgba(0,0,0,.12); --back-bg:linear-gradient(150deg,#1E2A5A,#141C42); --back-text:#F3EFE4; --back-sub:rgba(243,239,228,.7); --back-line:rgba(243,239,228,.28); --ok:#0E9F74; --bad:#E11D48; --on-ok:#FFFFFF; --shadow:rgba(60,50,20,.28); --pbar:linear-gradient(90deg,#0B7285,#3B5BDB); }
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden]{ display:none !important; }
+body{
+  margin:0; min-height:100vh; color:var(--text); font-family:var(--font);
+  background:var(--bg);
+  background-image:radial-gradient(60% 40% at 10% 0%,var(--glow1),transparent 70%),radial-gradient(50% 35% at 100% 100%,var(--glow2),transparent 70%);
+  background-attachment:fixed;
+}
+.app{ max-width:640px; margin:0 auto; padding:0 16px calc(120px + env(safe-area-inset-bottom)); }
+button{ font-family:inherit; }
+button:focus-visible,a:focus-visible{ outline:2px solid var(--accent2); outline-offset:2px; }
+mark{ background:none; color:var(--hi); font-weight:700; font-style:normal; text-decoration:underline; text-decoration-color:rgba(255,199,107,.45); text-underline-offset:4px; }
+
+input[type=text],input[type=search],input[type=email],input[type=password],select{
+  width:100%; background:var(--surface2); color:var(--text); border:1px solid var(--line);
+  border-radius:12px; padding:13px 14px; font:inherit; font-size:16px;
+}
+input:focus,select:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--ring); }
+::placeholder{ color:var(--muted2); }
+option{ background:var(--surface2); color:var(--text); }
+.btn-primary,.auth-card .primary{
+  width:100%; border:none; border-radius:12px; padding:14px; font-size:16px; font-weight:700;
+  color:var(--on-accent); background:var(--grad); cursor:pointer;
+}
+.btn-primary:active{ transform:scale(.98); }
 
 /* Üst çubuk */
-.top{display:flex;align-items:center;justify-content:space-between;padding:6px 0 16px;position:relative}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}
-.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.me{position:relative}
-.avatar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--tx);cursor:pointer;position:relative;font-size:16px;font-weight:700;display:grid;place-items:center}
-.avatar b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dot{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg);box-shadow:0 0 8px var(--ok)}
-.dot.busy{background:var(--hl);box-shadow:0 0 8px var(--hl)}
-.dot.err{background:var(--bad);box-shadow:0 0 8px var(--bad)}
-.dot.off{background:#6b7280;box-shadow:none}
-.menu{position:absolute;right:0;top:52px;z-index:40;width:250px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.menu .m-mail{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:10px}
-.menu .m-row{font-size:12px;color:var(--mut);font-family:var(--mono);padding:6px 0;border-top:1px solid var(--line)}
-.menu button{width:100%;margin-top:10px;background:var(--s2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:600;cursor:pointer}
-.menu button:hover{border-color:var(--bad);color:var(--bad)}
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between;
+  margin:0 -16px 12px; padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--topbar); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+}
+.brand{ display:flex; align-items:center; gap:10px; font-size:17px; font-weight:800; letter-spacing:-.2px; }
+.brand .logo{ width:32px; height:32px; border-radius:10px; background:var(--grad); display:grid; place-items:center; font-size:16px; color:var(--on-accent); }
+.brand span{ color:var(--accent2); }
+.profile{ position:relative; }
+.avatar{
+  position:relative; width:40px; height:40px; border-radius:50%; border:2px solid var(--ov2);
+  background:var(--surface2); color:var(--text); font-weight:700; font-size:16px; cursor:pointer;
+}
+.dot{ position:absolute; right:-2px; bottom:-2px; width:13px; height:13px; border-radius:50%; background:var(--ok); border:2.5px solid var(--bg); }
+.dot.busy{ background:var(--hi); } .dot.err{ background:var(--bad); } .dot.off{ background:#6b7090; }
+.menu{
+  position:absolute; right:0; top:50px; width:250px; display:flex; flex-direction:column; gap:10px;
+  background:var(--surface2); border:1px solid var(--line); border-radius:16px; padding:14px;
+  box-shadow:0 20px 50px var(--shadow);
+}
+.menu-email{ font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sync{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+.sync i{ width:8px; height:8px; border-radius:50%; background:var(--ok); }
+.sync.busy i{ background:var(--hi); } .sync.err i{ background:var(--bad); } .sync.off i{ background:#6b7090; }
+.tally{ font-size:13px; color:var(--muted); }
+.menu #btn-logout{ background:transparent; color:var(--bad); border:1px solid rgba(255,107,129,.35); border-radius:10px; padding:10px; font-weight:600; cursor:pointer; }
 
 /* Alt gezinme */
-nav.tabs{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100% - 24px));display:flex;gap:2px;padding:6px;background:rgba(19,26,43,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;z-index:30;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-nav.tabs button{flex:1;background:none;border:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:18px;cursor:pointer;font-size:11px;font-weight:600;transition:.15s}
-nav.tabs button .ic{font-size:19px;line-height:1;filter:grayscale(1) opacity(.7)}
-nav.tabs button.active{background:var(--grad);color:#0B0F1A}
-nav.tabs button.active .ic{filter:none}
+nav.tabs{
+  position:fixed; z-index:40; left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 24px));
+  bottom:calc(10px + env(safe-area-inset-bottom)); display:flex; gap:2px; padding:6px;
+  background:var(--navbg); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line); border-radius:24px; box-shadow:0 14px 40px var(--shadow);
+}
+nav.tabs button{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 0 7px;
+  background:none; border:none; border-radius:18px; color:var(--muted); font-size:11px; font-weight:600; cursor:pointer;
+  transition:background .2s,color .2s;
+}
+nav.tabs svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+nav.tabs button.active{ background:var(--grad); color:var(--on-accent); }
 
-/* Deste çipleri */
-.deck-bar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
-.deck-bar::-webkit-scrollbar{display:none}
-.deck-chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--line);color:var(--tx);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;white-space:nowrap}
-.deck-chip.active{background:var(--grad);border-color:transparent;color:#0B0F1A;font-weight:700}
-.deck-chip .count{font-family:var(--mono);font-size:11px;opacity:.7}
-.deck-chip .icon-btn{background:none;border:none;color:inherit;cursor:pointer;font-size:12px;padding:0 1px;opacity:.6}
-.deck-chip-add{flex:0 0 auto;background:none;border:1px dashed rgba(255,255,255,.25);color:var(--mut);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;white-space:nowrap}
+.view{ display:none; } .view.active{ display:block; }
 
-.view{display:none}.view.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Desteler */
+.deck-bar{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -16px 16px; padding:2px 16px; }
+.deck-bar::-webkit-scrollbar{ display:none; }
+.deck-chip,.deck-chip-add{
+  flex:0 0 auto; display:flex; align-items:center; gap:7px; padding:8px 13px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--line); color:var(--text); font-size:14px; cursor:pointer;
+}
+.deck-chip.active{ color:var(--on-accent); background:var(--grad); border-color:transparent; font-weight:700; }
+.deck-chip .count{ font-size:12px; opacity:.7; }
+.deck-chip .icon-btn{ background:none; border:none; color:inherit; opacity:.6; font-size:12px; padding:0 1px; cursor:pointer; }
+.deck-chip-add{ background:transparent; border-style:dashed; color:var(--muted); }
 
-/* Form */
-.add-form{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row+.row,.add-form details{margin-top:8px}
-input[type=text],input[type=email],input[type=password],select,input[type=file]{background:var(--s2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:15px;flex:1;min-width:130px}
-input::placeholder{color:#6B7591}
-input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(124,140,255,.2)}
-.add-form select{flex:1 1 120px}
-.btn,.add-form button[type=submit]{background:var(--grad);color:#0B0F1A;border:none;border-radius:12px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
-.add-form summary{color:var(--mut);font-size:13px;cursor:pointer;padding:4px 2px}
-.add-form details .row{margin-top:8px}
+/* Liste */
+.list-toolbar{ display:flex; gap:8px; margin-bottom:14px; }
+.search-wrap{ position:relative; flex:1; min-width:0; }
+.search-wrap input{ padding-right:42px; }
+input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{ -webkit-appearance:none; appearance:none; }
+#search-clear{ position:absolute; right:7px; top:50%; transform:translateY(-50%); width:30px; height:30px; flex:none; border:none; border-radius:50%; background:var(--ov2); color:var(--text); font-size:13px; cursor:pointer; }
+.spk{ width:38px; height:38px; flex:none; display:inline-grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:var(--ov1); color:var(--text); cursor:pointer; padding:0; }
+.spk svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.spk.sm{ width:30px; height:30px; margin-left:8px; vertical-align:middle; } .spk.sm svg{ width:15px; height:15px; }
+.spk-card{ position:absolute; top:8px; right:10px; width:46px; height:46px; }
+.def-note{ font-size:15px; font-weight:400; line-height:1.4; opacity:.82; margin-top:12px; letter-spacing:0; }
+.word-item .def-note-l{ font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.4; }
+.spk.playing{ background:var(--accent); border-color:var(--accent); }
+.ipa{ font-size:18px; font-weight:400; color:var(--accent2); margin-top:8px; letter-spacing:0; }
+.list-toolbar input{ min-width:0; }
+.list-toolbar select{ width:auto; flex:0 0 88px; padding-left:10px; padding-right:6px; }
+.list-toolbar button{ flex:0 0 46px; border:1px solid var(--line); background:var(--surface2); color:var(--text); border-radius:12px; font-size:18px; cursor:pointer; }
+.word-list{ display:flex; flex-direction:column; gap:10px; }
+.word-item{
+  display:flex; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--line);
+  border-radius:16px; padding:14px 14px 14px 16px; position:relative;
+}
+.word-item::before{ content:''; position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:3px; background:var(--accent); }
+.word-item.learned::before{ background:var(--ok); }
+.word-item .meta{ flex:1; min-width:0; }
+.word-item .term{ font-weight:700; font-size:16px; }
+.word-item .def{ color:var(--def); font-size:14px; margin-top:2px; }
+.word-item .deck-label{ color:var(--muted); font-size:12px; font-weight:400; }
+.word-item .ex{ color:var(--exc); font-size:13px; font-style:italic; margin-top:6px; line-height:1.45; }
+.word-item .ex-tr{ color:var(--muted); font-size:12.5px; font-style:normal; }
+.word-item .status{ font-size:11px; color:var(--muted); background:var(--ov1); padding:3px 9px; border-radius:999px; white-space:nowrap; }
+.word-item.learned .status{ color:var(--ok); background:rgba(45,212,160,.12); }
+.word-item .edit-btn,.word-item .del{ background:none; border:none; cursor:pointer; font-size:16px; padding:6px; }
+.word-item .edit-btn{ color:var(--accent2); } .word-item .del{ color:var(--bad); }
+.word-item.editing{ flex-direction:column; align-items:stretch; gap:10px; }
+.word-item .edit-row{ display:flex; flex-direction:column; gap:8px; }
+.word-item .edit-actions{ display:flex; gap:8px; justify-content:flex-end; }
+.word-item .edit-actions button{ border:none; border-radius:10px; padding:9px 16px; font-weight:700; cursor:pointer; }
+.edit-save{ background:var(--ok); color:var(--on-ok); } .edit-cancel{ background:var(--surface2); color:var(--text); }
+.empty-note{ color:var(--muted); font-size:14px; padding:40px 10px; text-align:center; line-height:1.6; }
 
-.list-toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.list-toolbar input{min-width:140px}
-.list-toolbar select{flex:0 0 auto;min-width:0;padding:10px;font-size:13px}
-.list-toolbar button{background:var(--s2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;cursor:pointer}
-
-.word-list{display:flex;flex-direction:column;gap:8px}
-.word-item{display:flex;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:13px 14px;position:relative;overflow:hidden}
-.word-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
-.word-item.learned::before{background:var(--ok)}
-.word-item .meta{flex:1;min-width:0}
-.word-item .term{font-weight:700;font-size:16px}
-.word-item .deck-label{color:var(--mut);font-size:11px;font-family:var(--mono);font-weight:400}
-.word-item .def{color:#B6BED3;font-size:14px;margin-top:2px}
-.word-item .ex{color:var(--mut);font-size:13px;font-style:italic;margin-top:6px}
-.word-item .ex-tr{color:#6B7591;font-size:12.5px;font-style:normal}
-.word-item .status{font-family:var(--mono);font-size:10.5px;color:var(--mut);margin:0 6px 0 10px;white-space:nowrap}
-.word-item .edit-btn,.word-item .del{background:none;border:none;cursor:pointer;font-size:16px;padding:6px;line-height:1}
-.word-item .edit-btn{color:var(--ac2)}.word-item .del{color:var(--bad)}
-.word-item.editing{flex-direction:column;align-items:stretch;gap:8px}
-.edit-actions{display:flex;gap:8px;justify-content:flex-end}
-.edit-actions button{border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
-.edit-save{background:var(--ok);color:#06231a}.edit-cancel{background:var(--s2);color:var(--tx)}
-.empty-note{color:var(--mut);font-size:14px;padding:36px 8px;text-align:center}
+/* Ekleme paneli */
+#fab{
+  position:fixed; z-index:35; right:18px; bottom:calc(88px + env(safe-area-inset-bottom));
+  width:56px; height:56px; border-radius:50%; border:none; background:var(--grad); color:var(--on-accent); font-size:30px; line-height:1;
+  box-shadow:0 10px 28px var(--fab-shadow); cursor:pointer;
+}
+#sheet-bg{ position:fixed; inset:0; z-index:55; background:var(--scrim); backdrop-filter:blur(3px); }
+.add-form{
+  position:fixed; z-index:60; left:0; right:0; bottom:0; max-width:560px; margin:0 auto;
+  background:var(--surface); border:1px solid var(--line); border-bottom:none; border-radius:26px 26px 0 0;
+  max-height:92vh; overflow-y:auto; overscroll-behavior:contain;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px;
+  transform:translateY(110%); transition:transform .3s cubic-bezier(.2,.8,.2,1); visibility:hidden;
+}
+.add-form.open{ transform:none; visibility:visible; }
+.sheet-head{ display:flex; justify-content:space-between; align-items:center; font-size:18px; margin-bottom:2px; }
+.sheet-head button{ background:var(--surface2); border:none; color:var(--muted); width:34px; height:34px; border-radius:50%; cursor:pointer; }
+.add-form.kb{ gap:8px; padding-top:12px; }
+.add-form.kb .sheet-tip{ display:none; }
+body.sheet-open{ overflow:hidden; }
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:4px; }
+.stats div{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 4px; text-align:center; }
+.stats b{ display:block; font-size:20px; font-weight:800; }
+.stats span{ font-size:11px; color:var(--muted); }
+.weak-btn{ width:100%; margin-bottom:14px; background:rgba(255,107,129,.12); color:var(--bad); border:1px solid rgba(255,107,129,.35); border-radius:12px; padding:11px; font-weight:700; font-size:14px; cursor:pointer; }
+.sheet-tip{ font-size:12.5px; color:var(--muted); line-height:1.5; }
 
 /* Çalış */
-.progress-bar{height:5px;background:var(--s2);border-radius:3px;overflow:hidden;margin:2px 0 12px}
-.progress-bar-fill{height:100%;background:var(--grad);border-radius:3px;transition:width .3s}
-.hint{font-size:12px;color:var(--mut);text-align:center;font-family:var(--mono);margin-bottom:14px}
-.card-stage{perspective:1400px;margin:0 auto 18px;height:clamp(300px,50vh,420px)}
-.flashcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer}
-.flashcard.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:26px;padding:34px 22px 22px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:auto;box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.face.front{background:linear-gradient(160deg,#222C47,#141B2E);border:1px solid rgba(124,140,255,.25)}
-.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#5B6CF0,#14B8A6);color:#fff}
-.face .tag{position:absolute;top:16px;left:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;opacity:.55}
-.face .fc{width:100%;margin:auto}
-.fc .term{font-size:clamp(30px,9vw,44px);font-weight:800;letter-spacing:-.5px;overflow-wrap:anywhere;line-height:1.15}
-.fc .term.sm{font-size:clamp(26px,7.5vw,36px)}
-.fc .exs{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:17px;line-height:1.5;font-style:italic;color:#C9D0E4}
-.face.back .exs{color:rgba(255,255,255,.88);border-color:rgba(255,255,255,.3);font-style:normal}
-mark.hl{background:rgba(255,200,87,.16);color:var(--hl);font-weight:800;font-style:normal;padding:1px 6px;border-radius:7px}
-.study-main{display:flex;gap:10px}
-.study-main button{flex:1;border:none;border-radius:16px;padding:16px;font-weight:800;font-size:16px;cursor:pointer;color:#fff}
-.btn-no{background:linear-gradient(135deg,#F87171,#DC4F5C)}.btn-yes{background:linear-gradient(135deg,#34D399,#10A37F);color:#05261c!important}
-.study-tools{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.study-tools button{background:var(--s1);color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13px;cursor:pointer}
+.study-wrap{ text-align:center; }
+.progress-bar{ height:6px; background:var(--ov1); border-radius:6px; overflow:hidden; }
+.progress-bar-fill{ height:100%; background:var(--pbar); border-radius:6px; transition:width .3s; }
+.hint{ font-size:13px; color:var(--muted); margin:10px 0 14px; }
+.card-stage{ -webkit-perspective:1400px; perspective:1400px; height:340px; height:clamp(300px,50svh,430px); margin:0 auto 18px; }
+.flashcard{ -webkit-transition:-webkit-transform .55s cubic-bezier(.4,.2,.2,1); -webkit-transform-style:preserve-3d; position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.4,.2,.2,1); cursor:pointer; }
+.flashcard.flipped{ -webkit-transform:rotateY(180deg); transform:rotateY(180deg); }
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:28px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:38px 24px 42px; -webkit-transform:translateZ(0); box-shadow:0 26px 50px -14px var(--shadow);
+}
+.face.front{
+  background:var(--front-bg);
+  border:1px solid var(--front-border); font-size:clamp(32px,9vw,46px); font-weight:800; letter-spacing:-.5px; line-height:1.15;
+}
+.face-in{ width:100%; max-height:100%; overflow-y:auto; }
+.face.back{ -webkit-transform:rotateY(180deg); transform:rotateY(180deg); background:var(--back-bg); color:var(--back-text); font-size:clamp(26px,7.5vw,36px); font-weight:700; line-height:1.2; }
+.face .tag,.face .tap{ font-weight:500; letter-spacing:0; }
+.face .tag{ position:absolute; top:18px; left:22px; font-size:12px; font-weight:600; color:var(--muted); }
+.face.back .tag{ color:var(--back-sub); }
+.face .tap{ position:absolute; bottom:14px; left:0; right:0; font-size:12px; color:var(--muted); opacity:.7; }
+.face .ex-box{ margin-top:22px; padding-top:18px; border-top:1px solid var(--front-line); max-width:100%; font-size:17px; font-weight:400; letter-spacing:0; line-height:1.55; }
+.face.front .ex-box{ color:var(--front-sub); }
+.face.back .ex-box{ color:var(--back-text); border-top-color:var(--back-line); }
+.study-controls{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.study-controls button{ border:none; border-radius:18px; padding:18px 10px; font-size:16px; font-weight:700; color:#fff; cursor:pointer; }
+.study-controls button:active{ transform:scale(.97); }
+.btn-no{ background:linear-gradient(135deg,#FF6B81,#E5486A); }
+.btn-yes{ background:linear-gradient(135deg,#2DD4A0,#16A97F); }
+.study-head{ display:flex; align-items:center; gap:8px; margin:0 0 10px; }
+.study-head .hint{ margin:0; flex:1; min-width:0; text-align:left; }
+.study-tools{ display:flex; gap:6px; }
+.btn-shuffle{ background:var(--surface); color:var(--muted); border:1px solid var(--line); border-radius:50%; width:38px; height:38px; padding:0; font-size:15px; cursor:pointer; position:relative; }
+.kbd-hint{ margin-top:14px; font-size:12px; color:var(--muted); opacity:.7; }
+@media (hover:none){ .kbd-hint{ display:none; } }
 
-/* Test / Yaz */
-.test-progress{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:6px}
-.test-question{font-size:30px;font-weight:800;text-align:center;margin:22px 0;overflow-wrap:anywhere}
-.test-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.test-options button{background:var(--s1);color:var(--tx);border:1.5px solid var(--line);border-radius:16px;padding:16px 12px;font-size:15px;cursor:pointer;text-align:left;min-height:64px}
-.test-options button:hover{border-color:var(--ac)}
-.test-options button.correct{background:var(--ok);color:#05261c;border-color:var(--ok)}
-.test-options button.wrong{background:var(--bad);color:#2a0709;border-color:var(--bad)}
-.test-result{text-align:center;padding:36px 0}
-.test-result .score{font-size:56px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.test-result button,.write-actions button{border:none;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:14px;margin:6px 4px 0}
-.test-result button,.write-actions .primary{background:var(--grad);color:#0B0F1A}
-.write-actions .secondary{background:var(--s1);color:var(--tx);border:1px solid var(--line)}
-.write-wrap{text-align:center}
-.write-prompt{font-size:30px;font-weight:800;margin:20px 0 6px;overflow-wrap:anywhere}
-.write-sub{font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:16px}
-.write-input{width:100%;text-align:center;font-size:20px;padding:15px;flex:none}
-.write-input.correct{background:var(--ok);color:#05261c}.write-input.wrong{background:var(--bad);color:#2a0709}
-.write-actions{display:flex;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.write-feedback{margin-top:16px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
-.write-feedback .ok{color:var(--ok);font-weight:700}.write-feedback .no{color:var(--bad);font-weight:700}
-.write-feedback .answer{font-size:22px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
-.write-feedback .typed{font-size:12px;color:var(--mut);font-family:var(--mono)}
-.write-feedback .exs{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-.write-feedback .exs i{display:block}.write-feedback .exs span{color:var(--mut);font-size:13px}
-.wrong-list{text-align:left;max-width:420px;margin:18px auto 0;font-size:14px}
-.wrong-list div{padding:7px 0;border-top:1px solid var(--line)}
+/* Test */
+.test-progress{ text-align:center; font-size:13px; color:var(--muted); margin:6px 0; }
+.test-question{ font-size:28px; font-weight:800; text-align:center; margin:20px 0 24px; overflow-wrap:anywhere; }
+.test-options{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.test-options button{ background:var(--surface); color:var(--text); border:1.5px solid var(--line); border-radius:16px; padding:18px 14px; font-size:15px; text-align:left; cursor:pointer; }
+.test-options button:hover{ border-color:var(--accent); }
+.test-options button.correct{ background:var(--ok); color:var(--on-ok); border-color:var(--ok); font-weight:700; }
+.test-options button.wrong{ background:var(--bad); color:#fff; border-color:var(--bad); }
+.test-result{ text-align:center; padding:36px 0; }
+.test-result .score{ font-size:56px; font-weight:800; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* Yaz */
+.write-wrap{ text-align:center; }
+.write-prompt{ font-size:30px; font-weight:800; margin:22px 0 6px; overflow-wrap:anywhere; }
+.write-sub{ font-size:13px; color:var(--muted); margin-bottom:16px; }
+.write-input{ text-align:center; font-size:20px !important; padding:16px !important; border-radius:16px !important; }
+.write-input.correct{ background:var(--ok); color:var(--on-ok); border-color:var(--ok); }
+.write-input.wrong{ background:var(--bad); color:#fff; border-color:var(--bad); }
+.write-actions{ display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+.write-actions button{ border:none; border-radius:14px; padding:14px 22px; font-weight:700; font-size:15px; cursor:pointer; }
+.write-actions .primary{ background:var(--grad); color:var(--on-accent); }
+.write-actions .secondary{ background:var(--surface2); color:var(--text); }
+.write-feedback{ margin-top:16px; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px; line-height:1.5; }
+.write-feedback .ok{ color:var(--ok); font-weight:700; } .write-feedback .no{ color:var(--bad); font-weight:700; }
+.write-feedback .answer{ font-size:22px; font-weight:800; margin-top:4px; }
+.write-feedback .typed{ font-size:13px; color:var(--muted); }
+.write-feedback .exs{ margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); }
+.write-feedback .exs i{ display:block; } .write-feedback .exs span{ color:var(--muted); font-size:13px; }
+.wrong-list{ text-align:left; margin:18px 0; font-size:15px; }
+.wrong-list div{ padding:8px 0; border-top:1px solid var(--line); }
 
 /* İçe aktar */
-.import-box{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px}
-.import-box label{display:block;font-family:var(--mono);font-size:12px;color:var(--mut);margin:14px 0 6px}
-.import-box label:first-child{margin-top:0}
-.import-box select,.import-box input[type=file]{width:100%}
-.checkbox-row{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px}
-.import-preview{margin-top:16px;max-height:260px;overflow:auto;border-radius:12px;background:var(--s2)}
-.import-preview table{width:100%;border-collapse:collapse;font-size:13px}
-.import-preview th{position:sticky;top:0;background:#222C47;text-align:left;padding:8px 10px;font-family:var(--mono);font-size:11px}
-.import-preview td{padding:7px 10px;border-top:1px solid var(--line)}
-.import-actions{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
-.import-actions .note{font-family:var(--mono);font-size:12px;color:var(--mut)}
-.import-msg{margin-top:12px;font-size:13px}.import-msg.ok{color:var(--ok)}.import-msg.err{color:var(--bad)}
+.import-box{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px; }
+.import-box label{ display:block; font-size:13px; color:var(--muted); margin:16px 0 6px; }
+.import-box label:first-child{ margin-top:0; }
+.import-box input[type=file]{ width:100%; color:var(--muted); font-size:14px; }
+.import-box .checkbox-row{ display:flex; align-items:center; gap:8px; margin-top:14px; font-size:14px; }
+.import-box .checkbox-row label{ margin:0; color:var(--text); }
+.import-preview{ margin-top:16px; max-height:260px; overflow:auto; border-radius:12px; background:var(--surface2); }
+.import-preview table{ width:100%; border-collapse:collapse; font-size:13px; }
+.import-preview th{ position:sticky; top:0; background:var(--th); text-align:left; padding:8px 10px; font-size:12px; }
+.import-preview td{ padding:8px 10px; border-top:1px solid var(--line); }
+.import-actions{ display:flex; gap:12px; margin-top:16px; align-items:center; flex-wrap:wrap; }
+.import-actions button{ background:var(--grad); color:var(--on-accent); border:none; border-radius:12px; padding:12px 22px; font-weight:700; cursor:pointer; }
+.import-actions .note{ font-size:13px; color:var(--muted); }
+.import-msg{ margin-top:14px; font-size:14px; } .import-msg.ok{ color:var(--ok); } .import-msg.err{ color:var(--bad); }
 
-/* Giriş */
-.auth-wrap{max-width:400px;margin:9vh auto 0}
-.auth-wrap h1{font-size:34px;font-weight:800;letter-spacing:-1px;text-align:center;margin:0 0 6px}
-.auth-wrap h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.auth-wrap .sub{text-align:center;color:var(--mut);font-size:14px;margin:0 0 22px}
-.auth-card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:20px}
-.auth-tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--s2);padding:4px;border-radius:14px}
-.auth-tabs button{flex:1;background:none;border:none;color:var(--mut);font-weight:600;font-size:14px;padding:10px;border-radius:11px;cursor:pointer}
-.auth-tabs button.active{background:var(--grad);color:#0B0F1A}
-.auth-card label{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
-.auth-card input{width:100%}
-.auth-card .primary{width:100%;margin-top:18px;background:var(--grad);color:#0B0F1A;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
-.auth-card .primary:disabled{opacity:.6}
-.auth-card .linkish{display:block;margin:14px auto 0;background:none;border:none;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer}
-.auth-msg{margin-top:14px;font-size:13px;line-height:1.5}.auth-msg.ok{color:var(--ok)}.auth-msg.err{color:var(--bad)}
-.setup-note{background:var(--s1);border:1px solid var(--bad);border-radius:14px;padding:18px;line-height:1.6;font-size:14px}
-.loading-note{text-align:center;padding:60px 0;color:var(--mut);font-size:13px}
+/* Giriş ekranı */
+.auth-wrap{ max-width:400px; margin:10vh auto 0; }
+.auth-wrap h1{ font-size:34px; font-weight:800; margin:0 0 6px; text-align:center; letter-spacing:-.5px; }
+.auth-wrap h1 span{ color:var(--accent2); }
+.auth-wrap .sub{ text-align:center; color:var(--muted); font-size:14px; margin:0 0 24px; line-height:1.5; }
+.auth-card{ background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:22px; }
+.auth-tabs{ display:flex; gap:6px; margin-bottom:16px; background:var(--surface2); padding:4px; border-radius:14px; }
+.auth-tabs button{ flex:1; background:none; border:none; color:var(--muted); font-size:14px; font-weight:600; padding:10px; border-radius:10px; cursor:pointer; }
+.auth-tabs button.active{ background:var(--grad); color:var(--on-accent); }
+.auth-card label{ display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
+.auth-card label:first-of-type{ margin-top:0; }
+.auth-card .primary{ margin-top:18px; }
+.auth-card .primary:disabled{ opacity:.6; cursor:wait; }
+.auth-card .linkish{ display:block; margin:14px auto 0; background:none; border:none; color:var(--muted); font-size:13px; text-decoration:underline; cursor:pointer; }
+.auth-msg{ margin-top:14px; font-size:13px; line-height:1.5; } .auth-msg.ok{ color:var(--ok); } .auth-msg.err{ color:var(--bad); }
+.setup-note{ background:var(--surface); border:1px solid var(--bad); border-radius:16px; padding:18px; line-height:1.6; font-size:14px; }
+.setup-note code{ background:rgba(0,0,0,.35); padding:1px 5px; border-radius:4px; }
+.banner{ background:var(--surface); border:1px solid var(--accent); border-radius:16px; padding:14px 16px; margin-bottom:16px; font-size:14px; line-height:1.5; }
+.banner .actions{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.banner button{ border:none; border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; }
+.banner .go{ background:var(--grad); color:var(--on-accent); } .banner .later{ background:var(--surface2); color:var(--text); }
+.toast{ position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--surface2); color:var(--text); border:1px solid var(--line); padding:11px 18px; border-radius:14px; font-size:14px; box-shadow:0 10px 30px var(--shadow); z-index:70; max-width:90vw; }
+.toast.err{ background:var(--bad); color:#fff; border-color:transparent; }
+.loading-note{ text-align:center; padding:60px 0; color:var(--muted); font-size:14px; }
+@media (max-width:520px){ .test-options{ grid-template-columns:1fr; } }
 
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:#0B0F1A;padding:11px 18px;border-radius:14px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:60;max-width:90vw}
-.toast.err{background:var(--bad);color:#2a0709}
+.menu-sec{ font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+.menu-sec b{ color:var(--text); font-weight:600; }
+.swatches{ display:flex; flex-wrap:nowrap; gap:8px; }
+.swatches .sw{ flex:none; width:32px; height:32px; border-radius:50%; cursor:pointer; padding:0; border:2px solid var(--line);
+  background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%); }
+.swatches .sw.on{ border-color:var(--text); box-shadow:0 0 0 2px var(--surface2); transform:scale(1.08); }
+.menu{ width:270px; }
 
-@media(max-width:520px){.test-options{grid-template-columns:1fr}.menu{width:min(250px,80vw)}}
-@media(min-width:768px){.app{padding-top:24px}.card-stage{height:400px}}
+/* Yeni: sayaç, tekrar listesi, notlar */
+.nbadge{ position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; border-radius:9px; background:var(--hi); color:#111; font-size:11px; font-weight:700; display:grid; place-items:center; padding:0 4px; }
+#btn-review.on{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.dchart{ display:flex; align-items:flex-end; gap:6px; height:56px; }
+.dchart div{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; font-size:10px; color:var(--muted); gap:2px; }
+.dchart i{ display:block; width:100%; border-radius:4px; background:var(--pbar); }
+.note-item{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--surface2); border-radius:12px; margin-top:8px; }
+.note-item .nt{ flex:1; font-weight:700; overflow-wrap:anywhere; }
+.note-item button{ border:none; border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer; }
+.note-item .conv{ background:var(--grad); color:var(--on-accent); }
+.note-item .del{ background:none; color:var(--bad); }
 </style>
 </head>
 <body>
 <div class="app">
 
+  <!-- Kurulum eksik uyarısı -->
   <div id="screen-setup" hidden>
-    <div class="setup-note"><b>Supabase bilgileri girilmemiş.</b><br><code>SUPABASE_URL</code> ve <code>SUPABASE_ANON_KEY</code> değerlerini kendi projenle değiştir.</div>
+    <div class="setup-note">
+      <b>Supabase bilgileri girilmemiş.</b><br>
+      <code>index.html</code> dosyasında <code>SUPABASE_URL</code> ve <code>SUPABASE_ANON_KEY</code> değerlerini kendi projenin bilgileriyle değiştir.
+      (Supabase → Project Settings → API)
+    </div>
   </div>
+
   <div id="screen-loading" class="loading-note">Yükleniyor…</div>
 
-  <!-- GİRİŞ -->
+  <!-- GİRİŞ / KAYIT EKRANI -->
   <div id="screen-auth" hidden>
     <div class="auth-wrap">
       <h1>Kelime<span>Kartlarım</span></h1>
-      <p class="sub" id="auth-sub"></p>
+      <p class="sub" id="auth-sub">Kartların hesabına bağlı; her cihazdan kaldığın yerden devam et.</p>
       <div class="auth-card">
         <div class="auth-tabs" id="auth-tabs">
           <button type="button" data-mode="login" class="active">Giriş yap</button>
           <button type="button" data-mode="signup">Kayıt ol</button>
         </div>
         <form id="auth-form" novalidate>
-          <div id="field-email"><label for="auth-email">E-posta</label>
-            <input type="email" id="auth-email" autocomplete="email" inputmode="email" placeholder="ornek@mail.com"></div>
-          <div id="field-pass"><label for="auth-pass" id="label-pass">Şifre</label>
-            <input type="password" id="auth-pass" autocomplete="current-password" placeholder="En az 8 karakter"></div>
-          <div id="field-pass2" hidden><label for="auth-pass2">Şifre (tekrar)</label>
-            <input type="password" id="auth-pass2" autocomplete="new-password"></div>
+          <div id="field-email">
+            <label for="auth-email">E-posta</label>
+            <input type="email" id="auth-email" autocomplete="email" inputmode="email" placeholder="ornek@mail.com">
+          </div>
+          <div id="field-pass">
+            <label for="auth-pass" id="label-pass">Şifre</label>
+            <input type="password" id="auth-pass" autocomplete="current-password" placeholder="En az 8 karakter">
+          </div>
+          <div id="field-pass2" hidden>
+            <label for="auth-pass2">Şifre (tekrar)</label>
+            <input type="password" id="auth-pass2" autocomplete="new-password">
+          </div>
           <button type="submit" class="primary" id="auth-submit">Giriş yap</button>
         </form>
         <button type="button" class="linkish" id="auth-forgot">Şifremi unuttum</button>
@@ -222,200 +351,341 @@ mark.hl{background:rgba(255,200,87,.16);color:var(--hl);font-weight:800;font-sty
 
   <!-- UYGULAMA -->
   <div id="screen-app" hidden>
-    <header class="top">
-      <div class="brand">Kelime<span>Kartlarım</span></div>
-      <div class="me">
-        <button type="button" class="avatar" id="btn-me" aria-label="Profil menüsü"><b id="av-letter">?</b><i class="dot" id="sync-dot"></i></button>
-        <div class="menu" id="me-menu" hidden>
-          <div class="m-mail" id="user-email"></div>
-          <div class="m-row" id="sync-txt">Senkronize</div>
-          <div class="m-row" id="tally">0 kelime</div>
+    <header class="topbar">
+      <div class="brand"><span class="logo">K</span><b>Kelime<span>Kartlarım</span></b></div>
+      <div class="profile">
+        <button type="button" class="avatar" id="btn-profile" aria-label="Profil menüsü"><span id="avatar-letter">?</span><i class="dot" id="avatar-dot"></i></button>
+        <div class="menu" id="profile-menu" hidden>
+          <div class="menu-email" id="user-email"></div>
+          <span class="sync" id="sync"><i></i><b>Senkronize</b></span>
+          <div class="tally" id="tally">0 kelime</div>
+          <div class="menu-sec"><span>Bugün</span><b id="daily-today"></b></div>
+          <div class="menu-sec"><span>Son 7 gün</span><b id="daily-total"></b></div>
+          <div class="dchart" id="daily-chart"></div>
+          <div class="menu-sec"><span>Tema</span><b id="theme-name"></b></div>
+          <div class="swatches" id="swatches"></div>
           <button type="button" id="btn-logout">Çıkış yap</button>
         </div>
       </div>
     </header>
 
+    <div class="banner" id="migrate-banner" hidden>
+      <div id="migrate-text"></div>
+      <div class="actions">
+        <button type="button" class="go" id="btn-migrate">Hesabıma aktar</button>
+        <button type="button" class="later" id="btn-migrate-later">Şimdi değil</button>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button data-view="list" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></svg>Kartlar</button>
+      <button data-view="study"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>Çalış</button>
+      <button data-view="test"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Test</button>
+      <button data-view="write"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Yaz</button>
+      <button data-view="import"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Aktar</button>
+    </nav>
+    <button type="button" id="fab" aria-label="Yeni kart ekle">+</button>
+    <div id="sheet-bg" hidden></div>
+
+    <!-- NOT PANELİ -->
+    <div class="add-form" id="note-sheet">
+      <div class="sheet-head"><b>Bilmediğim kelimeler</b><button type="button" id="note-close" aria-label="Kapat">✕</button></div>
+      <form id="note-form" style="display:flex;gap:8px" autocomplete="off">
+        <input type="text" id="note-input" placeholder="Tanımadığın kelime…" maxlength="200" autocapitalize="off" spellcheck="false">
+        <button type="submit" class="btn-primary" style="width:auto;padding:0 18px">Ekle</button>
+      </form>
+      <div id="note-list"></div>
+      <div class="sheet-tip">"Karta çevir" ile anlamını yazıp desteye kaydedebilirsin.</div>
+    </div>
+
     <div class="deck-bar" id="deck-bar"></div>
 
+    <!-- LIST VIEW -->
     <section class="view active" id="view-list">
-      <form class="add-form" id="add-form">
-        <div class="row">
-          <input type="text" id="input-term" placeholder="Kelime (örn: apple)" maxlength="500" required>
-          <input type="text" id="input-def" placeholder="Anlamı (örn: elma)" maxlength="500" required>
-        </div>
-        <div class="row">
-          <select id="input-deck"></select>
-          <button type="submit">+ Ekle</button>
-        </div>
-        <details id="ex-details">
-          <summary>Örnek cümle ekle</summary>
-          <div class="row">
-            <input type="text" id="input-ex" placeholder="Örnek cümle" maxlength="500">
-            <input type="text" id="input-extr" placeholder="Cümle çevirisi" maxlength="500">
-          </div>
-        </details>
+      <form class="add-form" id="add-form" autocomplete="off">
+        <div class="sheet-head"><b>Yeni kart</b><button type="button" id="sheet-close" aria-label="Kapat">✕</button></div>
+        <select id="input-deck"></select>
+        <input type="text" id="input-term" placeholder="Kelime (örn: apple)" maxlength="500" required>
+        <input type="text" id="input-def" placeholder="Anlamı (örn: elma)" maxlength="500" required>
+        <input type="text" id="input-ex" placeholder="Örnek cümle (opsiyonel)" maxlength="500">
+        <input type="text" id="input-extr" placeholder="Cümle çevirisi (opsiyonel)" maxlength="500">
+        <div class="sheet-tip">Kelime cümlede otomatik vurgulanır. Çekimli hâllerde (went, children…) kelimeyi *yıldız* içine alabilirsin.</div>
+        <button type="submit" class="btn-primary">Kartı ekle</button>
       </form>
+
       <div class="list-toolbar">
-        <input type="text" id="search-input" placeholder="Kelime ara…">
+        <div class="search-wrap"><input type="search" id="search-input" placeholder="Kelime ara…" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="search-clear" aria-label="Aramayı temizle" hidden>✕</button></div>
         <select id="export-format"><option value="xlsx">.xlsx</option><option value="csv">.csv</option></select>
-        <button id="btn-export" type="button">⬇ Dışa aktar</button>
+        <button id="btn-export" title="Dışa aktar" aria-label="Dışa aktar">⬇</button>
       </div>
+
       <div class="word-list" id="word-list"></div>
     </section>
 
+    <!-- STUDY VIEW -->
     <section class="view" id="view-study">
-      <div class="progress-bar"><div class="progress-bar-fill" id="study-progress-fill" style="width:0%"></div></div>
-      <div class="hint" id="study-position">-</div>
-      <div class="card-stage">
-        <div class="flashcard" id="flashcard">
-          <div class="face front"><span class="tag">Kelime</span>
-            <div class="fc"><div class="term" id="card-term"></div><div class="exs" id="card-ex" hidden></div></div></div>
-          <div class="face back"><span class="tag">Anlamı</span>
-            <div class="fc"><div class="term sm" id="card-def"></div><div class="exs" id="card-extr" hidden></div></div></div>
+      <div class="study-wrap">
+        <div class="study-head"><div class="hint" id="study-position">-</div><div class="study-tools"><button class="btn-shuffle" id="btn-review" title="Tekrar listesine ekle" aria-label="Tekrar listesine ekle">🔖</button><button class="btn-shuffle" data-notes title="Notlar" aria-label="Notlar">📝<b class="nbadge" hidden></b></button><button class="btn-shuffle" id="btn-shuffle" title="Karıştır" aria-label="Karıştır">🔀</button><button class="btn-shuffle" id="btn-reset-progress" title="Sıfırla" aria-label="İlerlemeyi sıfırla">↺</button></div></div>
+        <div class="progress-bar" style="margin-bottom:18px"><div class="progress-bar-fill" id="study-progress-fill" style="width:0%"></div></div>
+        <div class="hint" id="daily-line" style="margin:-6px 0 12px"></div>
+        <div class="card-stage">
+          <div class="flashcard" id="flashcard">
+            <div class="face front"><span class="tag">Kelime</span><button type="button" class="spk spk-card" id="card-spk" aria-label="Seslendir" hidden><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div class="face-in"><div id="card-term"></div><div class="ipa" id="card-ipa" hidden></div><div class="ex-box" id="card-exf" hidden></div></div><span class="tap">Çevirmek için dokun</span></div>
+            <div class="face back"><span class="tag">Anlamı</span><div class="face-in"><div id="card-def"></div><div class="def-note" id="card-note" hidden></div><div class="ex-box" id="card-ext" hidden></div></div></div>
+          </div>
         </div>
-      </div>
-      <div class="study-main">
-        <button class="btn-no" id="btn-dont-know">✗ Bilmiyorum</button>
-        <button class="btn-yes" id="btn-know">✓ Biliyorum</button>
-      </div>
-      <div class="study-tools">
-        <button id="btn-shuffle">🔀 Karıştır</button>
-        <button id="btn-reset-progress">↺ Sıfırla</button>
+        <div class="study-controls">
+          <button class="btn-no" id="btn-dont-know">✗ Bilmiyorum</button>
+          <button class="btn-yes" id="btn-know">✓ Biliyorum</button>
+        </div>
+        <div class="kbd-hint">Boşluk: çevir · ← Bilmiyorum · → Biliyorum</div>
       </div>
     </section>
 
-    <section class="view" id="view-test"><div id="test-body"></div></section>
-    <section class="view" id="view-write"><div id="write-body"></div></section>
+    <!-- TEST VIEW -->
+    <section class="view" id="view-test">
+      <div id="test-body"></div>
+    </section>
 
+    <!-- WRITE VIEW -->
+    <section class="view" id="view-write">
+      <div id="write-body"></div>
+    </section>
+
+    <!-- IMPORT VIEW -->
     <section class="view" id="view-import">
       <div class="import-box">
         <label>Hangi desteye aktarılsın?</label>
         <select id="import-deck-select"></select>
-        <label>Excel (.xlsx / .xls) veya CSV dosyası</label>
+
+        <label>Excel (.xlsx / .xls) veya CSV dosyası seç</label>
         <input type="file" id="import-file" accept=".xlsx,.xls,.csv">
-        <div class="checkbox-row"><input type="checkbox" id="import-skip-header" checked><label for="import-skip-header" style="margin:0">İlk satır başlık, atlansın</label></div>
-        <div class="hint" style="text-align:left;margin:12px 0 0">Sütunlar: Kelime | Anlam | Örnek cümle | Örnek çeviri</div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="import-skip-header" checked>
+          <label for="import-skip-header" style="margin:0;">İlk satır başlık, atlansın</label>
+        </div>
+        <div class="hint" style="margin:12px 0 0; line-height:1.5;">Sütunlar: Kelime | Anlam | Örnek cümle (opsiyonel) | Örnek çeviri (opsiyonel)
+        </div>
+
         <div id="import-preview-wrap"></div>
-        <div class="import-actions" id="import-actions" style="display:none">
-          <button class="btn" id="btn-do-import">İçe aktar</button>
+        <div class="import-actions" id="import-actions" style="display:none;">
+          <button id="btn-do-import">İçe Aktar</button>
           <span class="note" id="import-count-note"></span>
         </div>
         <div class="import-msg" id="import-msg"></div>
       </div>
+      <div class="import-box" style="margin-top:14px">
+        <b>Tekrarlanan kartları temizle</b>
+        <p class="hint" style="margin:6px 0 12px;line-height:1.5">Aynı kelimeye sahip kartları bulur, birini tutar, diğerlerini siler. Farklı anlamlar tutulan kartta birleştirilir (zaman; kez). Öğrenildi işaretli veya örnek cümlesi olan kart tutulur.</p>
+        <button type="button" class="weak-btn" id="btn-dedupe" style="margin:0">Tekrarları tara</button>
+        <button type="button" class="weak-btn" id="btn-fixdefs" style="margin:10px 0 0">Anlam tekrarlarını onar</button>
+        <div class="import-msg" id="dedupe-msg"></div>
+      </div>
     </section>
-
-    <nav class="tabs">
-      <button data-view="list" class="active"><span class="ic">📋</span>Kartlar</button>
-      <button data-view="study"><span class="ic">🔄</span>Çalış</button>
-      <button data-view="test"><span class="ic">✅</span>Test</button>
-      <button data-view="write"><span class="ic">⌨️</span>Yaz</button>
-      <button data-view="import"><span class="ic">📥</span>Aktar</button>
-    </nav>
   </div>
 </div>
+
 <div class="toast" id="toast" hidden></div>
 
 <script>
+/* =====================================================================
+   AYARLAR — Supabase → Project Settings → API sayfasından al
+   (anon/publishable key'in sayfada görünmesi güvenlidir; verini RLS korur)
+   ===================================================================== */
 const SUPABASE_URL      = 'https://jpddbxitkmweibuwpbub.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_jgBFZhQNdpbeM5sohgSKYw_e3dQgg-d';
+
+/* ---------- Eski (yerel) veri anahtarları: tek seferlik taşıma için ---------- */
+const OLD_WORDS_KEY = 'flashcards_kelime_kartlarim_v1';
+const OLD_DECKS_KEY = 'flashcards_kelime_kartlarim_decks_v1';
 
 const configured = !/PROJE_ID|ANON_PUBLIC_KEY/.test(SUPABASE_URL + SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 
-let sb = null, user = null, words = [], decks = [], activeDeckId = 'all', editingId = null;
-let recoveryMode = /type=recovery/.test(location.hash), channel = null, entering = false;
+/* ---------- Durum ---------- */
+let sb = null;
+let user = null;
+let words = [];   // {id, term, def, deckId, learned, correct, wrong}
+let decks = [];   // {id, name}
+let activeDeckId = 'all';
+let editingId = null;
+let recoveryMode = /type=recovery/.test(location.hash);
+let channel = null;
+let modeStatsOk = true;
+let entering = false;
+let migrateDismissed = false;
 
+/* ---------- Yardımcılar ---------- */
 function uid(){
   if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c=>{ const r=Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16); });
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c=>{
+    const r = Math.random()*16|0; return (c==='x'? r : (r&0x3|0x8)).toString(16);
+  });
 }
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function chunk(arr,n){ const o=[]; for(let i=0;i<arr.length;i+=n) o.push(arr.slice(i,i+n)); return o; }
-function deckName(id){ const d=decks.find(x=>x.id===id); return d ? d.name : 'Genel'; }
-function getScopedWords(){ return activeDeckId==='all' ? words : words.filter(w=>w.deckId===activeDeckId); }
+/* Tekrar kontrolü için kelime anahtarı: büyük/küçük harf, boşluk, görünmez karakter, kıvrık tırnak ve sondaki noktalama yok sayılır */
+function normKey(t){
+  return String(t||'').normalize('NFKC').toLocaleLowerCase('en')
+    .replace(/[’‘`´]/g,"'").replace(/[\u200B-\u200D\uFEFF\u00A0]/g,' ')
+    .replace(/\s+/g,' ').trim().replace(/[.,;:!?]+$/,'').trim();
+}
+/* Anlam: "ana anlam (açıklama)" → ana anlam büyük, açıklama küçük gösterilir */
+function splitDef(d){
+  const m = String(d).match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+  return (m && m[1].trim()) ? { main:m[1].trim(), note:m[2].trim() } : { main:String(d), note:'' };
+}
+/* Anlamları ; , / ile böler (parantez içi bölünmez), tekrarları kaldırır */
+function defTokens(d){
+  const out = []; let cur = '', depth = 0;
+  for(const ch of String(d)){
+    if(ch === '(') depth++; else if(ch === ')') depth = Math.max(0, depth-1);
+    if(depth === 0 && (ch === ';' || ch === ',' || ch === '/')){ out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur);
+  return out.map(x=>x.trim()).filter(Boolean);
+}
+function tokCore(t){ return t.replace(/\([^()]*\)/g,'').replace(/\s+/g,' ').trim(); }
+function tokNote(t){ const m = t.match(/\(([^()]*)\)/); return m ? m[1].trim() : ''; }
+/* Aynı anlamı (parantez içi açıklama hariç) bir kez tutar; açıklamalar korunur */
+function uniqTokens(list){
+  const map = new Map();
+  list.forEach(t=>{
+    const core = tokCore(t), k = normKey(core); if(!k) return;
+    const note = tokNote(t);
+    if(!map.has(k)) map.set(k, { core, note });
+    else if(note && !map.get(k).note) map.get(k).note = note;
+  });
+  return [...map.values()];
+}
+function renderTokens(u){
+  const notes = [...new Set(u.map(x=>x.note).filter(Boolean))];
+  return (u.map(x=>x.core).join(', ') + (notes.length ? ' (' + notes.join('; ') + ')' : '')).slice(0,500);
+}
+function cleanDef(d){
+  const t = defTokens(d), u = uniqTokens(t);
+  return u.length < t.length ? renderTokens(u) : String(d);
+}
+function mergeDefs(defs){
+  const baseTokens = defTokens(defs[0]);
+  const u = uniqTokens([].concat(...defs.map(defTokens)));
+  return u.length === baseTokens.length ? String(defs[0]) : renderTokens(u);
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+function chunk(arr, n){ const out=[]; for(let i=0;i<arr.length;i+=n) out.push(arr.slice(i,i+n)); return out; }
+function escRe(t){ return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+/* Örnek cümlede kelimeyi vurgular: önce elle *işaret*, yoksa otomatik eşleşme */
+function exHtml(ex, term){
+  if(!ex) return '';
+  const e = escapeHtml(ex);
+  if(/\*[^*]+\*/.test(e)) return e.replace(/\*([^*]+)\*/g,'<mark>$1</mark>');
+  const t = escapeHtml((term||'').trim());
+  for(const c of [t, t.replace(/^(to|a|an|the)\s+/i,'')]){
+    if(!c) continue;
+    const re = new RegExp('(^|[^A-Za-z])(' + escRe(c) + '[a-z]{0,3})(?![A-Za-z])','i');
+    if(re.test(e)) return e.replace(re,'$1<mark>$2</mark>');
+  }
+  return e;
+}
+function deckName(id){ if(id==='review') return 'Tekrar'; const d = decks.find(x=>x.id===id); return d ? d.name : 'Genel'; }
+function getScopedWords(){ return activeDeckId === 'all' ? words : activeDeckId === 'review' ? words.filter(w=>reviewSet.has(w.id)) : words.filter(w=>w.deckId === activeDeckId); }
 const mapDeck = r => ({ id:r.id, name:r.name });
-const mapWord = r => ({ id:r.id, term:r.term, def:r.definition, deckId:r.deck_id, learned:!!r.learned, correct:r.correct||0, wrong:r.wrong||0, ex:r.example||'', exTr:r.example_tr||'' });
-
-/* Cümlede kelimeyi vurgula (çekim ekleriyle birlikte, büyük/küçük harf duyarsız) */
-function hl(sentence, term){
-  if(!sentence) return '';
-  const t = (term||'').trim();
-  if(!t) return escapeHtml(sentence);
-  const re = new RegExp('(^|[^\\p{L}])(' + t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\p{L}*)', 'giu');
-  return sentence.split(re).map((p,i)=> i%3===2 ? '<mark class="hl">'+escapeHtml(p)+'</mark>' : escapeHtml(p)).join('');
-}
+const mapWord = r => ({ id:r.id, term:r.term, def:r.definition, deckId:r.deck_id, learned:!!r.learned, correct:r.correct||0, wrong:r.wrong||0, ex:r.example||'', exTr:r.example_tr||'', tc:r.test_correct||0, tw:r.test_wrong||0, wc:r.write_correct||0, ww:r.write_wrong||0 });
 
 let toastTimer = null;
 function toast(msg, isErr){
-  const t=$('toast'); t.textContent=msg; t.className='toast'+(isErr?' err':''); t.hidden=false;
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>{ t.hidden=true; }, isErr?5000:2500);
-}
-function friendlyError(e){
-  const m=(e&&e.message)?e.message:String(e);
-  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Bağlantı yok. İnternetini kontrol edip tekrar dene.';
-  if(/JWT|PGRST301|expired/i.test(m)) return 'Oturum süresi dolmuş. Lütfen yeniden giriş yap.';
-  return 'Kaydedilemedi: '+m;
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isErr ? ' err' : '');
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.hidden = true; }, isErr ? 5000 : 2500);
 }
 
-/* Senkron göstergesi (profil ikonundaki ışık) */
-let pending=0, lastError=false;
-function setSync(){
-  const d=$('sync-dot'); if(!d) return;
-  let cls='dot', txt='● Senkronize';
-  if(!navigator.onLine){ cls+=' off'; txt='● Çevrimdışı'; }
-  else if(pending>0){ cls+=' busy'; txt='● Kaydediliyor…'; }
-  else if(lastError){ cls+=' err'; txt='● Senkron hatası'; }
-  d.className=cls; $('sync-txt').textContent=txt;
+function friendlyError(e){
+  const m = (e && e.message) ? e.message : String(e);
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Bağlantı yok. İnternetini kontrol edip tekrar dene.';
+  if(/JWT|PGRST301|expired/i.test(m)) return 'Oturum süresi dolmuş. Lütfen yeniden giriş yap.';
+  return 'Kaydedilemedi: ' + m;
 }
-async function run(op,onFail){
+
+/* ---------- Senkron göstergesi ---------- */
+let pending = 0, lastError = false;
+function setSync(){
+  const el = $('sync'); if(!el) return;
+  let cls='sync', txt='Senkronize';
+  if(!navigator.onLine){ cls+=' off'; txt='Çevrimdışı'; }
+  else if(pending>0){ cls+=' busy'; txt='Kaydediliyor…'; }
+  else if(lastError){ cls+=' err'; txt='Senkron hatası'; }
+  el.className = cls;
+  el.querySelector('b').textContent = txt;
+  const dot = $('avatar-dot'); if(dot) dot.className = 'dot' + cls.slice(4);
+}
+async function run(op, onFail){
   pending++; setSync();
   try{
-    const res=await op();
+    const res = await op();
     if(res && res.error) throw res.error;
-    lastError=false; return res||{};
+    lastError = false;
+    return res || {};
   }catch(e){
-    lastError=true; toast(friendlyError(e),true);
-    if(/JWT|PGRST301|expired/i.test(e&&e.message||'')) sb.auth.signOut();
+    lastError = true;
+    toast(friendlyError(e), true);
+    if(/JWT|PGRST301|expired/i.test(e && e.message || '')) sb.auth.signOut();
     if(onFail) onFail();
     return null;
-  }finally{ pending--; setSync(); }
+  }finally{
+    pending--; setSync();
+  }
 }
 window.addEventListener('offline', setSync);
 window.addEventListener('online', ()=>{ setSync(); if(user) softRefresh(true); });
 
-function showOnly(name){ ['setup','loading','auth','app'].forEach(n=>{ $('screen-'+n).hidden=(n!==name); }); }
+/* ---------- Ekran yönetimi ---------- */
+function showOnly(name){
+  ['setup','loading','auth','app'].forEach(n=>{ $('screen-'+n).hidden = (n !== name); });
+}
 
-/* Profil menüsü */
-$('btn-me').addEventListener('click', e=>{ e.stopPropagation(); $('me-menu').hidden=!$('me-menu').hidden; });
-document.addEventListener('click', e=>{ if(!e.target.closest('.me')) $('me-menu').hidden=true; });
-
-/* =============== KİMLİK DOĞRULAMA =============== */
-let authMode='login';
-const redirectUrl = location.protocol.startsWith('http') ? (location.origin+location.pathname) : undefined;
+/* =====================================================================
+   KİMLİK DOĞRULAMA
+   ===================================================================== */
+let authMode = 'login'; // login | signup | forgot | recovery
+const redirectUrl = location.protocol.startsWith('http') ? (location.origin + location.pathname) : undefined;
 
 function setAuthMode(mode){
-  authMode=mode;
-  $('auth-msg').textContent=''; $('auth-msg').className='auth-msg';
-  $('auth-tabs').hidden=!(mode==='login'||mode==='signup');
+  authMode = mode;
+  $('auth-msg').textContent = ''; $('auth-msg').className = 'auth-msg';
+  const isTab = (mode==='login' || mode==='signup');
+  $('auth-tabs').hidden = !isTab;
   document.querySelectorAll('#auth-tabs button').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
-  $('field-email').hidden=(mode==='recovery');
-  $('field-pass').hidden=(mode==='forgot');
-  $('field-pass2').hidden=!(mode==='signup'||mode==='recovery');
-  $('auth-forgot').hidden=(mode!=='login');
-  $('auth-back').hidden=!(mode==='forgot');
+  $('field-email').hidden = (mode==='recovery');
+  $('field-pass').hidden  = (mode==='forgot');
+  $('field-pass2').hidden = !(mode==='signup' || mode==='recovery');
+  $('auth-forgot').hidden = (mode!=='login');
+  $('auth-back').hidden   = !(mode==='forgot');
   $('label-pass').textContent = mode==='recovery' ? 'Yeni şifre' : 'Şifre';
-  $('auth-pass').autocomplete = mode==='login' ? 'current-password' : 'new-password';
-  $('auth-submit').textContent=({login:'Giriş yap',signup:'Hesap oluştur',forgot:'Sıfırlama bağlantısı gönder',recovery:'Şifreyi güncelle'})[mode];
-  $('auth-sub').textContent=({
+  $('auth-pass').autocomplete = (mode==='login') ? 'current-password' : 'new-password';
+  $('auth-submit').textContent = ({login:'Giriş yap', signup:'Hesap oluştur', forgot:'Sıfırlama bağlantısı gönder', recovery:'Şifreyi güncelle'})[mode];
+  $('auth-sub').textContent = ({
     login:'Kartların hesabına bağlı; her cihazdan kaldığın yerden devam et.',
     signup:'Ücretsiz hesap oluştur; kartların bulutta saklanır.',
     forgot:'E-postanı yaz, şifreni sıfırlaman için bağlantı gönderelim.',
-    recovery:'Yeni şifreni belirle.'})[mode];
+    recovery:'Yeni şifreni belirle.'
+  })[mode];
 }
-function authMsg(text,ok){ const el=$('auth-msg'); el.textContent=text; el.className='auth-msg '+(ok?'ok':'err'); }
+function authMsg(text, ok){
+  const el = $('auth-msg');
+  el.textContent = text;
+  el.className = 'auth-msg ' + (ok ? 'ok' : 'err');
+}
 function friendlyAuthError(e){
-  const m=(e&&e.message)?e.message:String(e);
+  const m = (e && e.message) ? e.message : String(e);
   if(/Invalid login credentials/i.test(m)) return 'E-posta veya şifre hatalı.';
   if(/Email not confirmed/i.test(m)) return 'E-posta adresin henüz onaylanmamış. Gelen kutundaki onay bağlantısına tıkla.';
   if(/already registered|already been registered/i.test(m)) return 'Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.';
@@ -424,602 +694,1336 @@ function friendlyAuthError(e){
   if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Bağlantı yok. İnternetini kontrol et.';
   if(/same password|different from the old/i.test(m)) return 'Yeni şifre eskisinden farklı olmalı.';
   if(/valid email|Unable to validate email/i.test(m)) return 'Geçerli bir e-posta adresi gir.';
-  return 'İşlem başarısız: '+m;
+  return 'İşlem başarısız: ' + m;
 }
-document.querySelectorAll('#auth-tabs button').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.mode)));
-$('auth-forgot').addEventListener('click',()=>setAuthMode('forgot'));
-$('auth-back').addEventListener('click',()=>setAuthMode('login'));
+
+document.querySelectorAll('#auth-tabs button').forEach(b=>{
+  b.addEventListener('click', ()=> setAuthMode(b.dataset.mode));
+});
+$('auth-forgot').addEventListener('click', ()=> setAuthMode('forgot'));
+$('auth-back').addEventListener('click', ()=> setAuthMode('login'));
 
 $('auth-form').addEventListener('submit', async e=>{
   e.preventDefault();
-  const email=$('auth-email').value.trim(), pass=$('auth-pass').value, pass2=$('auth-pass2').value, btn=$('auth-submit');
+  const email = $('auth-email').value.trim();
+  const pass = $('auth-pass').value;
+  const pass2 = $('auth-pass2').value;
+  const btn = $('auth-submit');
+
   if(authMode!=='recovery' && !/^\S+@\S+\.\S+$/.test(email)){ authMsg('Geçerli bir e-posta adresi gir.'); return; }
   if(authMode!=='forgot' && !pass){ authMsg('Şifreni yaz.'); return; }
-  if(authMode==='signup'||authMode==='recovery'){
-    if(pass.length<8){ authMsg('Şifre en az 8 karakter olmalı.'); return; }
-    if(pass!==pass2){ authMsg('Şifreler eşleşmiyor.'); return; }
+  if((authMode==='signup' || authMode==='recovery')){
+    if(pass.length < 8){ authMsg('Şifre en az 8 karakter olmalı.'); return; }
+    if(pass !== pass2){ authMsg('Şifreler eşleşmiyor.'); return; }
   }
-  btn.disabled=true;
+
+  btn.disabled = true;
   try{
     if(authMode==='login'){
-      const {error}=await sb.auth.signInWithPassword({email,password:pass}); if(error) throw error;
-    } else if(authMode==='signup'){
-      const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:redirectUrl}}); if(error) throw error;
-      if(data.user && data.user.identities && data.user.identities.length===0) authMsg('Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.');
-      else if(!data.session) authMsg('Onay e-postası gönderdik. Gelen kutundaki (gerekirse spam klasöründeki) bağlantıya tıkladıktan sonra giriş yapabilirsin.',true);
-    } else if(authMode==='forgot'){
-      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl}); if(error) throw error;
-      authMsg('Bu e-posta kayıtlıysa, sıfırlama bağlantısı gönderildi.',true);
-    } else if(authMode==='recovery'){
-      const {error}=await sb.auth.updateUser({password:pass}); if(error) throw error;
-      recoveryMode=false; history.replaceState(null,'',location.pathname+location.search);
-      $('auth-pass').value=''; $('auth-pass2').value='';
-      const {data}=await sb.auth.getSession(); toast('Şifren güncellendi.');
-      if(data.session) enterApp(data.session.user,true);
+      const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+      if(error) throw error;
+      // devamı onAuthStateChange'te
     }
-  }catch(err){ authMsg(friendlyAuthError(err)); }
-  finally{ btn.disabled=false; }
+    else if(authMode==='signup'){
+      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { emailRedirectTo: redirectUrl } });
+      if(error) throw error;
+      if(data.user && data.user.identities && data.user.identities.length === 0){
+        authMsg('Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.');
+      } else if(!data.session){
+        authMsg('Onay e-postası gönderdik. Gelen kutundaki (gerekirse spam klasöründeki) bağlantıya tıkladıktan sonra giriş yapabilirsin.', true);
+      }
+    }
+    else if(authMode==='forgot'){
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl });
+      if(error) throw error;
+      authMsg('Bu e-posta kayıtlıysa, sıfırlama bağlantısı gönderildi.', true);
+    }
+    else if(authMode==='recovery'){
+      const { error } = await sb.auth.updateUser({ password: pass });
+      if(error) throw error;
+      recoveryMode = false;
+      history.replaceState(null, '', location.pathname + location.search);
+      $('auth-pass').value = ''; $('auth-pass2').value = '';
+      const { data } = await sb.auth.getSession();
+      toast('Şifren güncellendi.');
+      if(data.session) enterApp(data.session.user, true);
+    }
+  }catch(err){
+    authMsg(friendlyAuthError(err));
+  }finally{
+    btn.disabled = false;
+  }
 });
 
 $('btn-logout').addEventListener('click', async ()=>{
-  if(pending>0 && !confirm('Kaydedilmemiş değişiklikler olabilir. Yine de çıkış yapılsın mı?')) return;
-  $('me-menu').hidden=true;
+  if(pending > 0 && !confirm('Kaydedilmemiş değişiklikler olabilir. Yine de çıkış yapılsın mı?')) return;
   await sb.auth.signOut();
 });
+
 function leaveApp(){
-  if(channel){ sb.removeChannel(channel); channel=null; }
-  user=null; words=[]; decks=[]; activeDeckId='all'; editingId=null;
-  $('auth-pass').value=''; $('auth-pass2').value='';
-  setAuthMode('login'); showOnly('auth');
+  if(channel){ sb.removeChannel(channel); channel = null; }
+  user = null; words = []; decks = []; activeDeckId = 'all'; editingId = null;
+  migrateDismissed = false; $('profile-menu').hidden = true; openSheet(false);
+  $('auth-pass').value = ''; $('auth-pass2').value = '';
+  setAuthMode('login');
+  showOnly('auth');
 }
 
-/* =============== VERİ KATMANI =============== */
+/* =====================================================================
+   VERİ KATMANI
+   ===================================================================== */
 async function fetchAll(table){
-  const size=1000; let all=[], from=0;
+  const size = 1000;
+  let all = [], from = 0;
   while(true){
-    const {data,error}=await sb.from(table).select('*').order('created_at',{ascending:true}).order('id',{ascending:true}).range(from,from+size-1);
+    const { data, error } = await sb.from(table).select('*')
+      .order('created_at', { ascending:true }).order('id', { ascending:true })
+      .range(from, from + size - 1);
     if(error) throw error;
-    all=all.concat(data);
-    if(data.length<size) break;
-    from+=size;
+    all = all.concat(data);
+    if(data.length < size) break;
+    from += size;
   }
   return all;
 }
+
 async function loadAll(){
-  const [d,w]=await Promise.all([fetchAll('decks'),fetchAll('words')]);
-  decks=d.map(mapDeck); words=w.map(mapWord);
-  if(decks.length===0){
-    const first={id:uid(),name:'Genel'};
-    const {error}=await sb.from('decks').insert({id:first.id,user_id:user.id,name:first.name});
+  const [d, w] = await Promise.all([fetchAll('decks'), fetchAll('words')]);
+  decks = d.map(mapDeck);
+  { const seen = new Set(); words = w.map(mapWord).filter(x=>!seen.has(x.id) && seen.add(x.id)); }
+  if(w.length) modeStatsOk = ('test_correct' in w[0]);
+  if(decks.length === 0){
+    const first = { id: uid(), name: 'Genel' };
+    const { error } = await sb.from('decks').insert({ id:first.id, user_id:user.id, name:first.name });
     if(error) throw error;
-    decks=[first];
+    decks = [first];
   }
-  if(activeDeckId!=='all' && !decks.find(x=>x.id===activeDeckId)) activeDeckId='all';
+  if(activeDeckId !== 'all' && activeDeckId !== 'review' && !decks.find(x=>x.id===activeDeckId)) activeDeckId = 'all';
 }
-let lastRefresh=0;
+
+let lastRefresh = 0;
 async function softRefresh(force){
   if(!user) return;
-  if(!force && (Date.now()-lastRefresh<5000)) return;
-  if(pending>0) return;
-  lastRefresh=Date.now();
-  try{ await loadAll(); renderAll(true); }catch(e){}
+  if(!force && (Date.now() - lastRefresh < 5000)) return;
+  if(pending > 0) return;
+  lastRefresh = Date.now();
+  try{
+    await loadAll();
+    renderAll(true);
+  }catch(e){ /* sessizce geç */ }
 }
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) softRefresh(); });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) softRefresh(); });
 
-let rtTimer=null;
-function scheduleRender(){ clearTimeout(rtTimer); rtTimer=setTimeout(()=>renderAll(true),150); }
+/* ---------- Gerçek zamanlı senkron (başka cihazdaki değişiklikler) ---------- */
+let rtTimer = null;
+function scheduleRender(){
+  clearTimeout(rtTimer);
+  rtTimer = setTimeout(()=>renderAll(true), 150);
+}
 function subscribeRealtime(){
-  if(channel){ sb.removeChannel(channel); channel=null; }
-  channel=sb.channel('sync-'+user.id)
-    .on('postgres_changes',{event:'*',schema:'public',table:'words',filter:'user_id=eq.'+user.id},p=>{
-      if(p.eventType==='DELETE') words=words.filter(w=>w.id!==p.old.id);
-      else { const w=mapWord(p.new); const i=words.findIndex(x=>x.id===w.id); if(i>=0) words[i]=w; else words.push(w); }
+  if(channel){ sb.removeChannel(channel); channel = null; }
+  channel = sb.channel('sync-' + user.id)
+    .on('postgres_changes', { event:'*', schema:'public', table:'words', filter:'user_id=eq.' + user.id }, p=>{
+      if(p.eventType === 'DELETE'){
+        words = words.filter(w=>w.id !== p.old.id);
+      } else {
+        const w = mapWord(p.new);
+        const i = words.findIndex(x=>x.id === w.id);
+        if(i >= 0) words[i] = w; else words.push(w);
+      }
       scheduleRender();
     })
-    .on('postgres_changes',{event:'*',schema:'public',table:'decks',filter:'user_id=eq.'+user.id},p=>{
-      if(p.eventType==='DELETE'){ decks=decks.filter(d=>d.id!==p.old.id); if(activeDeckId===p.old.id) activeDeckId='all'; }
-      else { const d=mapDeck(p.new); const i=decks.findIndex(x=>x.id===d.id); if(i>=0) decks[i]=d; else decks.push(d); }
+    .on('postgres_changes', { event:'*', schema:'public', table:'decks', filter:'user_id=eq.' + user.id }, p=>{
+      if(p.eventType === 'DELETE'){
+        decks = decks.filter(d=>d.id !== p.old.id);
+        if(activeDeckId === p.old.id) activeDeckId = 'all';
+      } else {
+        const d = mapDeck(p.new);
+        const i = decks.findIndex(x=>x.id === d.id);
+        if(i >= 0) decks[i] = d; else decks.push(d);
+      }
       scheduleRender();
     })
     .subscribe();
 }
 
-async function enterApp(u,force){
+/* ---------- Uygulamaya giriş ---------- */
+async function enterApp(u, force){
   if(entering) return;
-  if(!force && user && user.id===u.id) return;
-  entering=true;
+  if(!force && user && user.id === u.id) return;
+  entering = true;
   try{
-    user=u; showOnly('loading');
-    await loadAll();
-    $('user-email').textContent=u.email||''; $('user-email').title=u.email||'';
-    $('av-letter').textContent=(u.email||'?').charAt(0).toUpperCase();
-    showOnly('app'); renderAll(); subscribeRealtime(); setSync();
-  }catch(e){
-    toast(friendlyError(e),true);
+    user = u;
     showOnly('loading');
-    $('screen-loading').innerHTML='Veriler yüklenemedi.<br><br><button type="button" id="btn-retry" class="btn">Tekrar dene</button> <button type="button" id="btn-retry-out" class="btn" style="background:var(--s2);color:var(--tx)">Çıkış yap</button>';
-    $('btn-retry').onclick=()=>{ $('screen-loading').textContent='Yükleniyor…'; user=null; entering=false; enterApp(u,true); };
-    $('btn-retry-out').onclick=()=>sb.auth.signOut();
-  }finally{ entering=false; }
+    await loadAll();
+    $('user-email').textContent = u.email || '';
+    $('user-email').title = u.email || '';
+    $('avatar-letter').textContent = (u.email || '?').charAt(0).toUpperCase();
+    showOnly('app');
+    renderAll();
+    subscribeRealtime();
+    setSync();
+    checkMigration();
+  }catch(e){
+    toast(friendlyError(e), true);
+    showOnly('loading');
+    $('screen-loading').innerHTML = 'Veriler yüklenemedi. <br><br><button type="button" id="btn-retry" style="padding:8px 16px;border-radius:3px;border:none;background:var(--teal);color:#fff;cursor:pointer">Tekrar dene</button> <button type="button" id="btn-retry-out" style="padding:8px 16px;border-radius:3px;border:1px solid rgba(246,239,227,.3);background:none;color:var(--paper);cursor:pointer">Çıkış yap</button>';
+    $('btn-retry').onclick = ()=>{ $('screen-loading').textContent='Yükleniyor…'; user = null; entering = false; enterApp(u, true); };
+    $('btn-retry-out').onclick = ()=> sb.auth.signOut();
+  }finally{
+    entering = false;
+  }
 }
 
-/* =============== SEKMELER =============== */
-const tabButtons=document.querySelectorAll('nav.tabs button');
-const views={ list:$('view-list'), study:$('view-study'), test:$('view-test'), write:$('view-write'), import:$('view-import') };
-tabButtons.forEach(btn=>btn.addEventListener('click',()=>{
-  tabButtons.forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-  Object.values(views).forEach(v=>v.classList.remove('active'));
-  views[btn.dataset.view].classList.add('active');
-  window.scrollTo({top:0});
-  const v=btn.dataset.view;
-  if(v==='study') startStudy();
-  if(v==='test') startTest();
-  if(v==='write') startWrite();
-  if(v==='import') renderImportDeckSelect();
-}));
+/* =====================================================================
+   ESKİ YEREL VERİYİ HESABA TAŞIMA (tek seferlik)
+   ===================================================================== */
+function readLocal(key){
+  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+}
+function checkMigration(){
+  const lw = readLocal(OLD_WORDS_KEY);
+  if(!lw || !lw.length || migrateDismissed){ $('migrate-banner').hidden = true; return; }
+  $('migrate-text').textContent = `Bu cihazda hesap açmadan önce eklediğin ${lw.length} kelime bulundu. Hesabına aktarırsan her cihazdan erişebilirsin.`;
+  $('migrate-banner').hidden = false;
+}
+$('btn-migrate-later').addEventListener('click', ()=>{ migrateDismissed = true; $('migrate-banner').hidden = true; });
+$('btn-migrate').addEventListener('click', async ()=>{
+  const btn = $('btn-migrate'); btn.disabled = true;
+  const lw = readLocal(OLD_WORDS_KEY) || [];
+  const ld = readLocal(OLD_DECKS_KEY) || [{ id:'genel', name:'Genel' }];
+  try{
+    const map = {}, newDecks = [];
+    ld.forEach(o=>{
+      const ex = decks.find(d=>d.name.toLowerCase() === String(o.name).toLowerCase());
+      if(ex){ map[o.id] = ex.id; }
+      else { const id = uid(); map[o.id] = id; newDecks.push({ id, name:String(o.name).slice(0,100) }); }
+    });
+    if(newDecks.length){
+      const { error } = await sb.from('decks').insert(newDecks.map(d=>({ id:d.id, user_id:user.id, name:d.name })));
+      if(error) throw error;
+      decks = decks.concat(newDecks);
+    }
+    const seen = new Set(words.map(w=>w.deckId + '|' + (w.term+'|'+w.def).toLowerCase()));
+    const rows = [];
+    lw.forEach(o=>{
+      const deckId = map[o.deckId] || decks[0].id;
+      const term = String(o.term||'').trim().slice(0,500), def = String(o.def||'').trim().slice(0,500);
+      if(!term || !def) return;
+      const key = deckId + '|' + (term+'|'+def).toLowerCase();
+      if(seen.has(key)) return;
+      seen.add(key);
+      rows.push({ id:uid(), user_id:user.id, deck_id:deckId, term, definition:def,
+                  learned:!!o.learned, correct:o.correct||0, wrong:o.wrong||0 });
+    });
+    for(const part of chunk(rows, 500)){
+      const { error } = await sb.from('words').insert(part);
+      if(error) throw error;
+    }
+    // yedekle ve eski anahtarları temizle
+    try{
+      localStorage.setItem(OLD_WORDS_KEY + '_yedek', JSON.stringify(lw));
+      localStorage.setItem(OLD_DECKS_KEY + '_yedek', JSON.stringify(ld));
+      localStorage.removeItem(OLD_WORDS_KEY); localStorage.removeItem(OLD_DECKS_KEY);
+    }catch(e){}
+    await loadAll();
+    renderAll();
+    $('migrate-banner').hidden = true;
+    toast(`${rows.length} kelime hesabına aktarıldı.`);
+  }catch(e){
+    toast(friendlyError(e), true);
+    await softRefresh(true);
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+/* =====================================================================
+   SEKMELER
+   ===================================================================== */
+const tabButtons = document.querySelectorAll('nav.tabs button');
+const views = {
+  list: $('view-list'), study: $('view-study'), test: $('view-test'), write: $('view-write'), import: $('view-import')
+};
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    Object.values(views).forEach(v=>v.classList.remove('active'));
+    views[btn.dataset.view].classList.add('active');
+    if(btn.dataset.view === 'study') startStudy();
+    if(btn.dataset.view === 'test') startTest();
+    if(btn.dataset.view === 'write') startWrite();
+    $('fab').hidden = btn.dataset.view !== 'list'; openSheet(false); window.scrollTo(0,0);
+    if(btn.dataset.view === 'import') renderImportDeckSelect();
+  });
+});
+
 function renderAll(soft){
-  renderDeckBar(); renderAddFormDeckOptions(); renderImportDeckSelect();
+  renderDeckBar();
+  renderAddFormDeckOptions();
+  renderImportDeckSelect();
   if(!(soft && editingId)) renderList();
 }
 
-/* =============== DESTELER =============== */
-const deckBarEl=$('deck-bar');
+/* =====================================================================
+   DESTELER
+   ===================================================================== */
+const deckBarEl = $('deck-bar');
 function renderDeckBar(){
-  let html=`<div class="deck-chip ${activeDeckId==='all'?'active':''}" data-deck="all">Tümü <span class="count">${words.length}</span></div>`;
+  let html = `<div class="deck-chip ${activeDeckId==='all'?'active':''}" data-deck="all">Tümü <span class="count">${words.length}</span></div>`;
+  { const rc = words.filter(w=>reviewSet.has(w.id)).length;
+    if(rc || activeDeckId==='review') html += `<div class="deck-chip ${activeDeckId==='review'?'active':''}" data-deck="review">🔖 Tekrar <span class="count">${rc}</span></div>`; }
   decks.forEach(d=>{
-    const count=words.filter(w=>w.deckId===d.id).length;
-    html+=`<div class="deck-chip ${activeDeckId===d.id?'active':''}" data-deck="${d.id}">
-      <span>${escapeHtml(d.name)}</span> <span class="count">${count}</span>
-      <button class="icon-btn" data-action="rename" data-deck="${d.id}" title="Yeniden adlandır">✎</button>
-      ${decks.length>1?`<button class="icon-btn" data-action="delete" data-deck="${d.id}" title="Desteyi sil">✕</button>`:''}
-    </div>`;
+    const count = words.filter(w=>w.deckId===d.id).length;
+    html += `
+      <div class="deck-chip ${activeDeckId===d.id?'active':''}" data-deck="${d.id}">
+        <span class="deck-label-text">${escapeHtml(d.name)}</span> <span class="count">${count}</span>
+        <button class="icon-btn" data-action="rename" data-deck="${d.id}" title="Yeniden adlandır">✎</button>
+        ${decks.length > 1 ? `<button class="icon-btn" data-action="delete" data-deck="${d.id}" title="Desteyi sil">✕</button>` : ''}
+      </div>`;
   });
-  html+=`<button class="deck-chip-add" id="btn-add-deck">+ Yeni deste</button>`;
-  deckBarEl.innerHTML=html;
+  html += `<button type="button" class="deck-chip-add" data-notes>📝 Notlar${notes.length ? ' ('+notes.length+')' : ''}</button>`;
+  html += `<button class="deck-chip-add" id="btn-add-deck">+ Yeni Deste</button>`;
+  deckBarEl.innerHTML = html;
 
-  deckBarEl.querySelectorAll('.deck-chip[data-deck]').forEach(chip=>chip.addEventListener('click',e=>{
-    if(e.target.closest('.icon-btn')) return;
-    activeDeckId=chip.dataset.deck;
-    renderDeckBar(); renderList(); renderAddFormDeckOptions();
-    if(views.study.classList.contains('active')) startStudy();
-    if(views.write.classList.contains('active')) startWrite();
-    if(views.test.classList.contains('active')) startTest();
-  }));
-  deckBarEl.querySelectorAll('[data-action="rename"]').forEach(btn=>btn.addEventListener('click',async e=>{
-    e.stopPropagation();
-    const d=decks.find(x=>x.id===btn.dataset.deck);
-    const newName=prompt('Yeni deste adı:',d.name);
-    if(!newName||!newName.trim()) return;
-    const old=d.name; d.name=newName.trim().slice(0,100); renderAll();
-    await run(()=>sb.from('decks').update({name:d.name}).eq('id',d.id),()=>{ d.name=old; renderAll(); });
-  }));
-  deckBarEl.querySelectorAll('[data-action="delete"]').forEach(btn=>btn.addEventListener('click',async e=>{
-    e.stopPropagation();
-    const d=decks.find(x=>x.id===btn.dataset.deck);
-    const target=decks.find(x=>x.id!==d.id && x.name.toLowerCase()==='genel') || decks.find(x=>x.id!==d.id);
-    const count=words.filter(w=>w.deckId===d.id).length;
-    const msg=count>0 ? `“${d.name}” destesini silmek istiyor musun? İçindeki ${count} kelime “${target.name}” destesine taşınacak.` : `“${d.name}” destesini silmek istiyor musun?`;
-    if(!confirm(msg)) return;
-    words.forEach(w=>{ if(w.deckId===d.id) w.deckId=target.id; });
-    decks=decks.filter(x=>x.id!==d.id);
-    if(activeDeckId===d.id) activeDeckId='all';
+  deckBarEl.querySelectorAll('.deck-chip[data-deck]').forEach(chip=>{
+    chip.addEventListener('click', e=>{
+      if(e.target.closest('.icon-btn')) return;
+      activeDeckId = chip.dataset.deck;
+      renderDeckBar(); renderList(); renderAddFormDeckOptions();
+      if(views.write.classList.contains('active')) startWrite();
+    });
+  });
+
+  deckBarEl.querySelectorAll('[data-action="rename"]').forEach(btn=>{
+    btn.addEventListener('click', async e=>{
+      e.stopPropagation();
+      const d = decks.find(x=>x.id===btn.dataset.deck);
+      const newName = prompt('Yeni deste adı:', d.name);
+      if(!newName || !newName.trim()) return;
+      const old = d.name;
+      d.name = newName.trim().slice(0,100);
+      renderAll();
+      await run(()=>sb.from('decks').update({ name:d.name }).eq('id', d.id), ()=>{ d.name = old; renderAll(); });
+    });
+  });
+
+  deckBarEl.querySelectorAll('[data-action="delete"]').forEach(btn=>{
+    btn.addEventListener('click', async e=>{
+      e.stopPropagation();
+      const d = decks.find(x=>x.id===btn.dataset.deck);
+      const count = words.filter(w=>w.deckId===d.id).length;
+      const msg = count > 0
+        ? `"${d.name}" destesi ve içindeki ${count} kelime KALICI olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?`
+        : `"${d.name}" destesini silmek istiyor musun?`;
+      if(!confirm(msg)) return;
+      words = words.filter(w=>w.deckId!==d.id);
+      decks = decks.filter(x=>x.id!==d.id);
+      if(activeDeckId===d.id) activeDeckId = 'all';
+      renderAll();
+      const ok = await run(async ()=>{
+        if(count > 0){
+          const r1 = await sb.from('words').delete().eq('deck_id', d.id);
+          if(r1.error) return r1;
+        }
+        return sb.from('decks').delete().eq('id', d.id);
+      }, ()=> softRefresh(true));
+      if(!ok) return;
+    });
+  });
+
+  $('btn-add-deck').addEventListener('click', async ()=>{
+    const name = prompt('Yeni deste adı (örn: Kalıplar, Fiiller, Chapter 3...):');
+    if(!name || !name.trim()) return;
+    const nd = { id: uid(), name: name.trim().slice(0,100) };
+    decks.push(nd);
+    activeDeckId = nd.id;
     renderAll();
-    await run(async ()=>{
-      if(count>0){ const r1=await sb.from('words').update({deck_id:target.id}).eq('deck_id',d.id); if(r1.error) return r1; }
-      return sb.from('decks').delete().eq('id',d.id);
-    },()=>softRefresh(true));
-  }));
-  $('btn-add-deck').addEventListener('click',async ()=>{
-    const name=prompt('Yeni deste adı (örn: Kalıplar, Fiiller, Chapter 3…):');
-    if(!name||!name.trim()) return;
-    const nd={id:uid(),name:name.trim().slice(0,100)};
-    decks.push(nd); activeDeckId=nd.id; renderAll();
-    await run(()=>sb.from('decks').insert({id:nd.id,user_id:user.id,name:nd.name}),()=>{
-      decks=decks.filter(x=>x.id!==nd.id); if(activeDeckId===nd.id) activeDeckId='all'; renderAll();
+    await run(()=>sb.from('decks').insert({ id:nd.id, user_id:user.id, name:nd.name }), ()=>{
+      decks = decks.filter(x=>x.id!==nd.id);
+      if(activeDeckId===nd.id) activeDeckId = 'all';
+      renderAll();
     });
   });
 }
+
 function renderAddFormDeckOptions(){
-  const select=$('input-deck'), prev=select.value;
-  select.innerHTML=decks.map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
-  if(activeDeckId!=='all' && decks.find(d=>d.id===activeDeckId)) select.value=activeDeckId;
-  else if(prev && decks.find(d=>d.id===prev)) select.value=prev;
+  const select = $('input-deck');
+  const prev = select.value;
+  select.innerHTML = decks.map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
+  if(activeDeckId !== 'all' && decks.find(d=>d.id===activeDeckId)) select.value = activeDeckId;
+  else if(prev && decks.find(d=>d.id===prev)) select.value = prev;
 }
 
-/* =============== KART LİSTESİ =============== */
-const wordListEl=$('word-list'), tallyEl=$('tally');
+/* =====================================================================
+   KART LİSTESİ
+   ===================================================================== */
+const wordListEl = $('word-list');
+const tallyEl = $('tally');
 
 $('add-form').addEventListener('submit', async e=>{
   e.preventDefault();
-  const termInput=$('input-term'), defInput=$('input-def');
-  const term=termInput.value.trim(), def=defInput.value.trim();
-  if(!term||!def) return;
-  const ex=$('input-ex').value.trim(), exTr=$('input-extr').value.trim();
-  const w={id:uid(),term,def,deckId:$('input-deck').value,learned:false,correct:0,wrong:0,ex,exTr};
+  const termInput = $('input-term'), defInput = $('input-def');
+  const term = termInput.value.trim(), def = defInput.value.trim();
+  if(!term || !def) return;
+  const ex = $('input-ex').value.trim(), exTr = $('input-extr').value.trim();
+  const dup = words.find(x=>normKey(x.term) === normKey(term));
+  if(dup && !confirm(`"${dup.term}" zaten var (${deckName(dup.deckId)}: ${dup.def}). Yine de eklensin mi?`)) return;
+  const w = { id: uid(), term, def, deckId: $('input-deck').value, learned:false, correct:0, wrong:0, ex, exTr };
   words.push(w);
-  termInput.value=''; defInput.value=''; $('input-ex').value=''; $('input-extr').value=''; termInput.focus();
+  notes = notes.filter(n=>normKey(n.term)!==normKey(term)); saveNotes(); renderNotes();
+  termInput.value = ''; defInput.value = ''; $('input-ex').value = ''; $('input-extr').value = ''; termInput.focus(); toast('Kart eklendi');
   renderDeckBar(); renderList();
   await run(
-    ()=>sb.from('words').insert({id:w.id,user_id:user.id,deck_id:w.deckId,term:w.term,definition:w.def,example:w.ex||null,example_tr:w.exTr||null}),
-    ()=>{ words=words.filter(x=>x.id!==w.id); renderDeckBar(); renderList(); }
+    ()=>sb.from('words').insert({ id:w.id, user_id:user.id, deck_id:w.deckId, term:w.term, definition:w.def, example:w.ex||null, example_tr:w.exTr||null }),
+    ()=>{ words = words.filter(x=>x.id!==w.id); renderDeckBar(); renderList(); }
   );
 });
 
 function renderList(){
-  let scoped=getScopedWords();
-  tallyEl.textContent=words.length+' kelime · '+words.filter(w=>w.learned).length+' öğrenildi';
-  const query=$('search-input').value.trim().toLowerCase();
-  if(query) scoped=scoped.filter(w=>w.term.toLowerCase().includes(query)||w.def.toLowerCase().includes(query)||(w.ex||'').toLowerCase().includes(query));
-  if(scoped.length===0){
-    const t=query?'Aramanla eşleşen kelime yok.':(activeDeckId==='all'?'Henüz kelime eklemedin. Yukarıdan ilk kartını ekle.':'Bu destede henüz kelime yok.');
-    wordListEl.innerHTML=`<div class="empty-note">${t}</div>`; return;
+  let scoped = getScopedWords();
+  tallyEl.textContent = words.length + ' kelime · ' + words.filter(w=>w.learned).length + ' öğrenildi';
+
+  const query = $('search-input').value.trim().toLowerCase();
+  if(query){
+    // Sadece ana kelimede ara; tam eşleşme > başlayan > kelime başı > içeren
+    const rank = w=>{
+      const t = w.term.toLowerCase().trim().replace(/^(to|a|an|the)\s+/,'');
+      const full = w.term.toLowerCase().trim();
+      if(t===query || full===query) return 0;
+      if(t.startsWith(query) || full.startsWith(query)) return 1;
+      if((' '+full).includes(' '+query)) return 2;
+      return full.includes(query) ? 3 : 9;
+    };
+    const ranked = scoped.map(w=>({w, r:rank(w)})).filter(x=>x.r<9);
+    const best = ranked.filter(x=>x.r<3);   // içinde geçenler (phone, money…) sadece başka sonuç yoksa gösterilir
+    scoped = (best.length ? best : ranked).sort((a,b)=>a.r-b.r).map(x=>x.w);
   }
-  wordListEl.innerHTML=scoped.map(w=>{
-    if(w.id===editingId){
-      return `<div class="word-item editing">
-        <div class="row">
-          <input type="text" class="edit-term" value="${escapeHtml(w.term)}" placeholder="Kelime" maxlength="500">
-          <input type="text" class="edit-def" value="${escapeHtml(w.def)}" placeholder="Anlamı" maxlength="500">
-          <select class="edit-deck">${decks.map(d=>`<option value="${d.id}" ${d.id===w.deckId?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}</select>
-        </div>
-        <div class="row">
-          <input type="text" class="edit-ex" value="${escapeHtml(w.ex||'')}" placeholder="Örnek cümle" maxlength="500">
-          <input type="text" class="edit-extr" value="${escapeHtml(w.exTr||'')}" placeholder="Örnek çeviri" maxlength="500">
-        </div>
-        <div class="edit-actions"><button class="edit-cancel">İptal</button><button class="edit-save" data-id="${w.id}">Kaydet</button></div>
-      </div>`;
+
+  if(scoped.length === 0){
+    const emptyText = query ? 'Aramanla eşleşen kelime yok.' : (activeDeckId==='all' ? 'Henüz kelime yok. Sağ alttaki + ile ilk kartını ekle.' : 'Bu destede henüz kelime yok.');
+    wordListEl.innerHTML = `<div class="empty-note">${emptyText}</div>`;
+    return;
+  }
+
+  wordListEl.innerHTML = scoped.map(w=>{
+    if(w.id === editingId){
+      return `
+        <div class="word-item editing" data-id="${w.id}">
+          <div class="edit-row">
+            <input type="text" class="edit-term" value="${escapeHtml(w.term)}" placeholder="Kelime" maxlength="500">
+            <input type="text" class="edit-def" value="${escapeHtml(w.def)}" placeholder="Anlamı" maxlength="500">
+            <select class="edit-deck">
+              ${decks.map(d=>`<option value="${d.id}" ${d.id===w.deckId?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="edit-row">
+            <input type="text" class="edit-ex" value="${escapeHtml(w.ex||'')}" placeholder="Örnek cümle (opsiyonel)" maxlength="500">
+            <input type="text" class="edit-extr" value="${escapeHtml(w.exTr||'')}" placeholder="Örnek çeviri (opsiyonel)" maxlength="500">
+          </div>
+          <div class="edit-actions">
+            <button class="edit-cancel" data-id="${w.id}">İptal</button>
+            <button class="edit-save" data-id="${w.id}">Kaydet</button>
+          </div>
+        </div>`;
     }
-    return `<div class="word-item ${w.learned?'learned':''}">
+    return `
+    <div class="word-item ${w.learned ? 'learned' : ''}">
       <div class="meta">
-        <div class="term">${escapeHtml(w.term)} ${activeDeckId==='all'?`<span class="deck-label">· ${escapeHtml(deckName(w.deckId))}</span>`:''}</div>
-        <div class="def">${escapeHtml(w.def)}</div>
-        ${w.ex?`<div class="ex">${hl(w.ex,w.term)}${w.exTr?`<br><span class="ex-tr">${escapeHtml(w.exTr)}</span>`:''}</div>`:(w.exTr?`<div class="ex ex-tr">${escapeHtml(w.exTr)}</div>`:'')}
+        <div class="term">${escapeHtml(w.term)}<button type="button" class="spk sm" data-say="${escapeHtml(w.term)}" aria-label="Seslendir"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button> ${activeDeckId==='all' ? `<span class="deck-label">· ${escapeHtml(deckName(w.deckId))}</span>` : ''}</div>
+        <div class="def">${escapeHtml(splitDef(w.def).main)}${splitDef(w.def).note ? `<div class="def-note-l">${escapeHtml(splitDef(w.def).note)}</div>` : ''}</div>
+        ${w.ex ? `<div class="ex">${exHtml(w.ex, w.term)}${w.exTr ? ` <span class="ex-tr">— ${escapeHtml(w.exTr)}</span>` : ''}</div>` : (w.exTr ? `<div class="ex-tr">${escapeHtml(w.exTr)}</div>` : '')}
       </div>
-      <div class="status">${w.learned?'öğrenildi':'çalışılıyor'}</div>
+      <div class="status">${w.learned ? 'öğrenildi' : 'çalışılıyor'}</div>
       <button class="edit-btn" data-id="${w.id}" title="Düzenle">✎</button>
       <button class="del" data-id="${w.id}" title="Sil">✕</button>
     </div>`;
   }).join('');
 
-  wordListEl.querySelectorAll('.del').forEach(btn=>btn.addEventListener('click',async ()=>{
-    const w=words.find(x=>x.id===btn.dataset.id); if(!w) return;
-    words=words.filter(x=>x.id!==w.id); renderDeckBar(); renderList();
-    await run(()=>sb.from('words').delete().eq('id',w.id),()=>{ words.push(w); renderDeckBar(); renderList(); });
-  }));
-  wordListEl.querySelectorAll('.edit-btn').forEach(btn=>btn.addEventListener('click',()=>{ editingId=btn.dataset.id; renderList(); }));
-  wordListEl.querySelectorAll('.edit-cancel').forEach(btn=>btn.addEventListener('click',()=>{ editingId=null; renderList(); }));
-  wordListEl.querySelectorAll('.edit-save').forEach(btn=>btn.addEventListener('click',async ()=>{
-    const item=btn.closest('.word-item');
-    const term=item.querySelector('.edit-term').value.trim(), def=item.querySelector('.edit-def').value.trim();
-    const deckId=item.querySelector('.edit-deck').value;
-    const ex=item.querySelector('.edit-ex').value.trim(), exTr=item.querySelector('.edit-extr').value.trim();
-    if(!term||!def) return;
-    const w=words.find(x=>x.id===btn.dataset.id);
-    if(!w){ editingId=null; renderList(); return; }
-    const before={term:w.term,def:w.def,deckId:w.deckId,ex:w.ex,exTr:w.exTr};
-    Object.assign(w,{term,def,deckId,ex,exTr}); editingId=null; renderDeckBar(); renderList();
-    await run(()=>sb.from('words').update({term,definition:def,deck_id:deckId,example:ex||null,example_tr:exTr||null}).eq('id',w.id),()=>{ Object.assign(w,before); renderDeckBar(); renderList(); });
-  }));
+  wordListEl.querySelectorAll('.del').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const w = words.find(x=>x.id===btn.dataset.id);
+      if(!w) return;
+      words = words.filter(x=>x.id !== w.id);
+      renderDeckBar(); renderList();
+      await run(()=>sb.from('words').delete().eq('id', w.id), ()=>{ words.push(w); renderDeckBar(); renderList(); });
+    });
+  });
+  wordListEl.querySelectorAll('.edit-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ editingId = btn.dataset.id; renderList(); });
+  });
+  wordListEl.querySelectorAll('.edit-cancel').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ editingId = null; renderList(); });
+  });
+  wordListEl.querySelectorAll('.edit-save').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const item = btn.closest('.word-item');
+      const term = item.querySelector('.edit-term').value.trim();
+      const def = item.querySelector('.edit-def').value.trim();
+      const deckId = item.querySelector('.edit-deck').value;
+      const ex = item.querySelector('.edit-ex').value.trim();
+      const exTr = item.querySelector('.edit-extr').value.trim();
+      if(!term || !def) return;
+      const w = words.find(x=>x.id === btn.dataset.id);
+      if(!w) { editingId = null; renderList(); return; }
+      const before = { term:w.term, def:w.def, deckId:w.deckId, ex:w.ex, exTr:w.exTr };
+      w.term = term; w.def = def; w.deckId = deckId; w.ex = ex; w.exTr = exTr;
+      editingId = null;
+      renderDeckBar(); renderList();
+      await run(
+        ()=>sb.from('words').update({ term, definition:def, deck_id:deckId, example:ex||null, example_tr:exTr||null }).eq('id', w.id),
+        ()=>{ Object.assign(w, before); renderDeckBar(); renderList(); }
+      );
+    });
+  });
 }
-$('search-input').addEventListener('input',renderList);
+$('search-input').addEventListener('input', ()=>{ $('search-clear').hidden = !$('search-input').value; renderList(); });
+$('search-clear').addEventListener('click', ()=>{ const i = $('search-input'); i.value = ''; $('search-clear').hidden = true; renderList(); i.focus(); });
 
-function pushStats(w){ if(!w) return; run(()=>sb.from('words').update({learned:w.learned,correct:w.correct,wrong:w.wrong}).eq('id',w.id)); }
+function pushStats(w){
+  if(!w) return; bumpDaily();
+  const patch = { learned:w.learned, correct:w.correct, wrong:w.wrong };
+  if(modeStatsOk) Object.assign(patch, { test_correct:w.tc||0, test_wrong:w.tw||0, write_correct:w.wc||0, write_wrong:w.ww||0 });
+  run(()=>sb.from('words').update(patch).eq('id', w.id));
+}
 
-/* =============== ÇALIŞ =============== */
-let studyQueue=[], studyIndex=0, isFlipped=false;
-const flashcardEl=$('flashcard'), cardTermEl=$('card-term'), cardDefEl=$('card-def'), cardExEl=$('card-ex'), cardExTrEl=$('card-extr');
-const studyPositionEl=$('study-position'), studyProgressFill=$('study-progress-fill');
+/* =====================================================================
+   ÇALIŞ MODU
+   ===================================================================== */
+let studyQueue = [];
+let studyIndex = 0;
+let isFlipped = false;
+const flashcardEl = $('flashcard');
+const cardTermEl = $('card-term');
+const cardDefEl = $('card-def');
+const studyPositionEl = $('study-position');
+const studyProgressFill = $('study-progress-fill');
 
-function startStudy(){ studyQueue=shuffle(getScopedWords().filter(w=>!w.learned)); studyIndex=0; renderStudyCard(); }
-
-let backTimer=null, pendingBack=null;
-function setCardText(term,def,ex,exTr){
-  // Ön yüz hemen güncellenir; arka yüz kart kapanana kadar eski cevabı tutar (cevap sızmasın diye).
-  clearTimeout(backTimer); backTimer=null; pendingBack=null;
-  cardTermEl.textContent=term;
-  cardExEl.innerHTML=hl(ex,term); cardExEl.hidden=!ex;
-  const applyBack=()=>{
-    backTimer=null; pendingBack=null;
-    cardDefEl.textContent=def;
-    cardExTrEl.textContent=exTr||''; cardExTrEl.hidden=!exTr;
+function startStudy(){
+  studyQueue = shuffle(getScopedWords().filter(w=>activeDeckId==='review' || !w.learned));
+  studyIndex = 0;
+  renderStudyCard();
+}
+const cardExF = $('card-exf'), cardExT = $('card-ext'), cardSpk = $('card-spk'), cardIpa = $('card-ipa'), cardNote = $('card-note');
+let backTimer = null, pendingBack = null;
+function setCardText(term, def, exFront, exTr, speak){
+  // Ön yüz hemen güncellenir. Arka yüz, kart kapanana kadar eski cevabı gösterir;
+  // yeni kelimenin cevabı kapanırken görünmez.
+  clearTimeout(backTimer); backTimer = null; pendingBack = null;
+  cardTermEl.textContent = term;
+  cardSpk.hidden = !speak; cardSpk.dataset.say = term;
+  cardIpa.hidden = true; cardIpa.textContent = '';
+  if(speak) getPhon(term).then(ph=>{ if(cardSpk.dataset.say === term && ph && ph.ipa){ cardIpa.textContent = ph.ipa; cardIpa.hidden = false; } });
+  cardExF.innerHTML = exFront || ''; cardExF.hidden = !exFront;
+  const applyBack = ()=>{
+    backTimer = null; pendingBack = null;
+    const sd = splitDef(def);
+    cardDefEl.textContent = sd.main;
+    cardNote.textContent = sd.note; cardNote.hidden = !sd.note;
+    cardExT.textContent = exTr || ''; cardExT.hidden = !exTr;
   };
   if(isFlipped){
-    flashcardEl.classList.remove('flipped'); isFlipped=false;
-    pendingBack=applyBack; backTimer=setTimeout(applyBack,560);
+    flashcardEl.classList.remove('flipped');
+    isFlipped = false;
+    pendingBack = applyBack;
+    backTimer = setTimeout(applyBack, 560);
   } else applyBack();
 }
-function renderStudyCard(){
-  const total=getScopedWords().length, remaining=studyQueue.length;
-  if(total===0){
-    setCardText('Bu destede kart yok','','','');
-    studyPositionEl.textContent='Kartlar sekmesinden kelime ekleyerek başla';
-    studyProgressFill.style.width='0%'; return;
+function renderStudyCard(){ try{ _rsc(); } finally { updateReviewBtn(); } }
+function _rsc(){
+  const scoped = getScopedWords();
+  const total = scoped.length;
+  const remaining = studyQueue.length;
+
+  if(total === 0){
+    setCardText('Bu destede kart yok', '', '', '');
+    studyPositionEl.textContent = 'Kartlarım sekmesinden kelime ekleyerek başla';
+    studyProgressFill.style.width = '0%';
+    return;
   }
-  if(remaining===0){
-    setCardText('🎉 Hepsini bildin!','Tebrikler','','');
-    studyPositionEl.textContent='Bu destedeki tüm kelimeler öğrenildi';
-    studyProgressFill.style.width='100%'; return;
+  if(remaining === 0){
+    setCardText('🎉 Hepsini bildin!', 'Tebrikler', '', '');
+    studyPositionEl.textContent = 'Bu destedeki tüm kelimeler öğrenildi olarak işaretlendi';
+    studyProgressFill.style.width = '100%';
+    return;
   }
-  const w=studyQueue[studyIndex%studyQueue.length];
-  setCardText(w.term,w.def,w.ex,w.exTr);
-  const learned=total-remaining;
-  studyPositionEl.textContent=`${learned}/${total} öğrenildi · kalan ${remaining} · ${activeDeckId==='all'?'Tümü':deckName(activeDeckId)}`;
-  studyProgressFill.style.width=(learned/total*100)+'%';
+  const w = studyQueue[studyIndex % studyQueue.length];
+  setCardText(w.term, w.def, exHtml(w.ex, w.term), w.exTr, true);
+  const learnedCount = total - remaining;
+  studyPositionEl.textContent = `${learnedCount}/${total} öğrenildi · ${remaining} kaldı · ${activeDeckId==='all' ? 'Tümü' : deckName(activeDeckId)}`;
+  studyProgressFill.style.width = (learnedCount/total*100) + '%';
 }
 function toggleFlip(){
-  if(studyQueue.length===0) return;
+  if(studyQueue.length === 0) return;
   if(pendingBack){ clearTimeout(backTimer); pendingBack(); }
-  isFlipped=!isFlipped; flashcardEl.classList.toggle('flipped',isFlipped);
+  isFlipped = !isFlipped;
+  flashcardEl.classList.toggle('flipped', isFlipped);
 }
-flashcardEl.addEventListener('click',toggleFlip);
-$('btn-know').addEventListener('click',()=>{
-  if(studyQueue.length===0) return;
-  const pos=studyIndex%studyQueue.length;
-  const original=words.find(x=>x.id===studyQueue[pos].id);
-  if(original){ original.learned=true; original.correct=(original.correct||0)+1; pushStats(original); }
-  studyQueue.splice(pos,1);
-  if(studyQueue.length>0 && studyIndex>=studyQueue.length) studyIndex=0;
+flashcardEl.addEventListener('click', toggleFlip);
+
+$('btn-know').addEventListener('click', ()=>{
+  if(studyQueue.length === 0) return;
+  const pos = studyIndex % studyQueue.length;
+  const original = words.find(x=>x.id === studyQueue[pos].id);
+  if(original){
+    if(activeDeckId!=='review') original.learned = true;
+    original.correct = (original.correct||0) + 1;
+    pushStats(original);
+  }
+  studyQueue.splice(pos, 1);
+  if(studyQueue.length > 0 && studyIndex >= studyQueue.length) studyIndex = 0;
   renderStudyCard(); renderList(); renderDeckBar();
 });
-$('btn-dont-know').addEventListener('click',()=>{
-  if(studyQueue.length===0) return;
-  const original=words.find(x=>x.id===studyQueue[studyIndex%studyQueue.length].id);
-  if(original){ original.wrong=(original.wrong||0)+1; pushStats(original); }
-  studyIndex=(studyIndex+1)%Math.max(studyQueue.length,1);
+$('btn-dont-know').addEventListener('click', ()=>{
+  if(studyQueue.length === 0) return;
+  const original = words.find(x=>x.id === studyQueue[studyIndex % studyQueue.length].id);
+  if(original){
+    original.wrong = (original.wrong||0) + 1;
+    pushStats(original);
+  }
+  studyIndex = (studyIndex + 1) % Math.max(studyQueue.length, 1);
   renderStudyCard();
 });
-$('btn-shuffle').addEventListener('click',()=>{ studyQueue=shuffle(studyQueue); studyIndex=0; renderStudyCard(); });
-$('btn-reset-progress').addEventListener('click',async ()=>{
-  if(!confirm('Bu destedeki kelimelerin “öğrenildi” durumu sıfırlansın mı?')) return;
-  const scoped=getScopedWords(), ids=scoped.filter(w=>w.learned).map(w=>w.id);
-  scoped.forEach(w=>w.learned=false);
+$('btn-shuffle').addEventListener('click', ()=>{
+  studyQueue = shuffle(studyQueue);
+  studyIndex = 0;
+  renderStudyCard();
+});
+$('btn-reset-progress').addEventListener('click', async ()=>{
+  if(activeDeckId==='review'){ if(confirm('Tekrar listesi boşaltılsın mı?')){ reviewSet.clear(); saveReview(); activeDeckId='all'; renderAll(); startStudy(); } return; }
+  if(!confirm('Bu destedeki kelimelerin "öğrenildi" durumu sıfırlansın mı?')) return;
+  const scoped = getScopedWords();
+  const ids = scoped.filter(w=>w.learned).map(w=>w.id);
+  scoped.forEach(w=> w.learned = false);
   startStudy(); renderList(); renderDeckBar();
-  for(const part of chunk(ids,100)) await run(()=>sb.from('words').update({learned:false}).in('id',part),()=>softRefresh(true));
+  for(const part of chunk(ids, 100)){
+    await run(()=>sb.from('words').update({ learned:false }).in('id', part), ()=>softRefresh(true));
+  }
 });
 
-/* =============== TEST =============== */
-const testBody=$('test-body');
-let testQuestions=[], testIndex=0, testScore=0, answered=false;
-function startTest(){
-  const pool=getScopedWords();
-  if(words.length<4){ testBody.innerHTML='<div class="empty-note">Test için en az 4 kelime eklemelisin (tüm desteler dahil).</div>'; return; }
-  if(pool.length===0){ testBody.innerHTML='<div class="empty-note">Bu destede kelime yok.</div>'; return; }
-  testQuestions=shuffle(pool).slice(0,Math.min(10,pool.length)); testIndex=0; testScore=0;
+/* ---------- Anlamdaki tekrarları onar ---------- */
+$('btn-fixdefs').addEventListener('click', async ()=>{
+  const msg = $('dedupe-msg'); msg.className = 'import-msg';
+  const fixes = words.map(w=>({ w, nd: cleanDef(w.def) })).filter(x=>x.nd !== x.w.def);
+  if(fixes.length === 0){ msg.textContent = 'Anlamında tekrar olan kart bulunamadı.'; msg.className = 'import-msg ok'; return; }
+  const sample = fixes.slice(0,3).map(x=>`${x.w.term}: ${x.w.def} → ${x.nd}`).join('\n');
+  if(!confirm(`${fixes.length} kartta tekrarlanan anlamlar düzeltilecek:\n\n${sample}\n\nDevam edilsin mi?`)) return;
+  const btn = $('btn-fixdefs'); btn.disabled = true;
+  let failed = false;
+  for(const part of chunk(fixes, 20)){
+    const res = await run(async ()=>{
+      const rs = await Promise.all(part.map(x=>sb.from('words').update({ definition:x.nd }).eq('id', x.w.id)));
+      return rs.find(r=>r.error) || {};
+    });
+    if(!res){ failed = true; break; }
+    part.forEach(x=>{ x.w.def = x.nd; });
+  }
+  btn.disabled = false; renderList();
+  msg.textContent = failed ? 'İşlem yarıda kaldı, tekrar deneyebilirsin.' : `${fixes.length} kartın anlamı düzeltildi.`;
+  msg.className = 'import-msg ' + (failed ? 'err' : 'ok');
+});
+
+/* ---------- Tekrar temizleme ---------- */
+$('btn-dedupe').addEventListener('click', async ()=>{
+  const msg = $('dedupe-msg'); msg.className = 'import-msg';
+  const groups = new Map();
+  words.forEach(w=>{ const k = normKey(w.term); if(!k) return; if(!groups.has(k)) groups.set(k, []); groups.get(k).push(w); });
+  const dups = [...groups.values()].filter(g=>g.length > 1);
+  if(dups.length === 0){ msg.textContent = 'Tekrarlanan kart bulunamadı.'; msg.className = 'import-msg ok'; return; }
+  const plan = dups.map(g=>{
+    const score = w=> (w.learned?4:0) + (w.ex?2:0) + (w.exTr?1:0) + ((w.correct||0)+(w.wrong||0) > 0 ? 1 : 0);
+    const keep = g.slice().sort((a,b)=>score(b)-score(a))[0];
+    const drop = g.filter(w=>w!==keep);
+    // Farklı anlamları tutulan kartta birleştir (aynı olanlar tekrarlanmaz)
+    return { keep, drop, newDef: mergeDefs([keep.def, ...drop.map(w=>w.def)]) };
+  });
+  const merged = plan.filter(x=>x.newDef && x.newDef !== x.keep.def).length;
+  const total = plan.reduce((n,x)=>n+x.drop.length, 0);
+  const sample = plan.slice(0,5).map(x=>x.keep.term).join(', ');
+  if(!confirm(`${dups.length} kelimede toplam ${total} tekrar kart silinecek (ör: ${sample}). Her kelimeden bir kart kalacak${merged ? `; ${merged} kartta farklı anlamlar "anlam1; anlam2" şeklinde birleştirilecek, hiçbir anlam kaybolmayacak` : ''}. Devam edilsin mi?`)) return;
+  const btn = $('btn-dedupe'); btn.disabled = true;
+  // Silinecek kartlarda örnek varsa tutulan karta aktar
+  const fills = [];
+  plan.forEach(({keep, drop, newDef})=>{
+    const src = drop.find(w=>w.ex) , srcTr = drop.find(w=>w.exTr);
+    let changed = false;
+    if(newDef && newDef !== keep.def){ keep.def = newDef; changed = true; }
+    if(!keep.ex && src){ keep.ex = src.ex; changed = true; }
+    if(!keep.exTr && srcTr){ keep.exTr = srcTr.exTr; changed = true; }
+    if(changed) fills.push(keep);
+  });
+  const ids = plan.flatMap(x=>x.drop.map(w=>w.id));
+  let failed = false;
+  for(const part of chunk(ids, 100)){
+    const res = await run(()=>sb.from('words').delete().in('id', part));
+    if(!res){ failed = true; break; }
+    const gone = new Set(part);
+    words = words.filter(w=>!gone.has(w.id));
+  }
+  if(!failed){
+    for(const part of chunk(fills, 20)){
+      await run(async ()=>{
+        const rs = await Promise.all(part.map(w=>sb.from('words').update({ definition:w.def, example:w.ex||null, example_tr:w.exTr||null }).eq('id', w.id)));
+        return rs.find(r=>r.error) || {};
+      });
+    }
+  }
+  btn.disabled = false;
+  renderDeckBar(); renderList(); renderAddFormDeckOptions();
+  if(failed){ msg.textContent = 'İşlem yarıda kaldı. Tekrar tarayıp devam edebilirsin.'; msg.className = 'import-msg err'; }
+  else { msg.textContent = `${ids.length} tekrar kart silindi${merged ? `, ${merged} kartta anlamlar birleştirildi` : ''}.`; msg.className = 'import-msg ok'; }
+});
+
+/* ---------- Seslendirme ve okunuş ---------- */
+// Ses: tarayıcının kendi sesleri (API anahtarı gerekmez). Okunuş + insan sesi: ücretsiz dictionaryapi.dev
+const phonCache = new Map();
+let phonStore = {};
+try{ phonStore = JSON.parse(localStorage.getItem('kk_phon') || '{}'); }catch(e){}
+function cleanTerm(t){ return String(t).trim().replace(/^(to|a|an|the)\s+/i,''); }
+function getPhon(term){
+  const k = cleanTerm(term).toLowerCase();
+  if(!/^[a-z][a-z'-]*$/.test(k)) return Promise.resolve(null);   // kalıplar için okunuş aranmaz
+  if(k in phonStore) return Promise.resolve(phonStore[k]);
+  if(phonCache.has(k)) return phonCache.get(k);
+  const pr = (async ()=>{
+    try{
+      const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k));
+      let val = null;
+      if(r.ok){
+        const d = await r.json();
+        const ph = (d[0] && d[0].phonetics) || [];
+        const ipa = (d[0] && d[0].phonetic) || (ph.find(x=>x.text) || {}).text || '';
+        let audio = (ph.find(x=>x.audio && /-us\./.test(x.audio)) || ph.find(x=>x.audio) || {}).audio || '';
+        if(audio.startsWith('//')) audio = 'https:' + audio;
+        val = { ipa, audio };
+      } else if(r.status !== 404){ phonCache.delete(k); return null; }
+      phonStore[k] = val;
+      try{ localStorage.setItem('kk_phon', JSON.stringify(phonStore)); }catch(e){}
+      return val;
+    }catch(e){ phonCache.delete(k); return null; }
+  })();
+  phonCache.set(k, pr);
+  return pr;
+}
+let curAudio = null;
+function speak(term){
+  const text = String(term).trim();
+  if(!text) return;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  const tts = ()=>{
+    if(!('speechSynthesis' in window)){ toast('Bu tarayıcı seslendirmeyi desteklemiyor', true); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+  const cached = phonStore[cleanTerm(text).toLowerCase()];
+  if(cached && cached.audio){
+    const a = new Audio(cached.audio); curAudio = a;
+    a.onerror = tts;
+    a.play().catch(tts);
+  } else tts();
+}
+cardSpk.addEventListener('click', e=>{ e.stopPropagation(); speak(cardSpk.dataset.say); });
+// İkonun çevresindeki geniş alana dokunmak da kartı çevirmez, sesi çalar
+flashcardEl.addEventListener('click', e=>{
+  if(cardSpk.hidden || isFlipped) return;
+  const r = cardSpk.getBoundingClientRect(), m = 18;
+  if(e.clientX >= r.left-m && e.clientX <= r.right+m && e.clientY >= r.top-m && e.clientY <= r.bottom+m){
+    e.stopImmediatePropagation(); e.preventDefault(); speak(cardSpk.dataset.say);
+  }
+}, true);
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.spk[data-say]');
+  if(b){ e.stopPropagation(); speak(b.dataset.say); }
+});
+
+/* ---------- Analiz paneli (Test / Yaz) ---------- */
+function modeNums(w, kind){
+  if(!modeStatsOk) return [w.correct||0, w.wrong||0];
+  return kind === 'test' ? [w.tc||0, w.tw||0] : [w.wc||0, w.ww||0];
+}
+function weakWords(kind){
+  return getScopedWords().filter(w=>{ const [a,b] = modeNums(w,kind); return b > a; })
+    .sort((p,q)=>{ const x=modeNums(p,kind), y=modeNums(q,kind); return (y[1]-y[0])-(x[1]-x[0]); });
+}
+function statsPanel(kind){
+  const pool = getScopedWords();
+  let c=0, x=0, tried=0, known=0;
+  pool.forEach(w=>{ const [a,b] = modeNums(w,kind); c+=a; x+=b; if(a+b>0) tried++; if(a>0 && a>=b) known++; });
+  const rate = (c+x) ? Math.round(c/(c+x)*100) : 0;
+  const weak = weakWords(kind).length;
+  return `<div class="stats">
+      <div><b>${pool.length}</b><span>Toplam</span></div>
+      <div><b>${tried}</b><span>Denenen</span></div>
+      <div><b>${known}</b><span>Bilinen</span></div>
+      <div><b>%${rate}</b><span>Başarı</span></div>
+    </div>
+    <div class="progress-bar" style="margin:10px 0 ${weak?10:16}px"><div class="progress-bar-fill" style="width:${pool.length ? known/pool.length*100 : 0}%"></div></div>
+    ${weak ? `<button type="button" class="weak-btn" id="btn-weak-${kind}">Zorlandığım ${weak} kelimeyle başla</button>` : ''}
+    ${modeStatsOk ? '' : '<div class="sheet-tip" style="text-align:center">Test/Yaz ayrı analizi için SQL güncellemesi gerekli; şimdilik genel sonuç gösteriliyor.</div>'}`;
+}
+function bindWeak(kind, fn){
+  const b = $('btn-weak-'+kind);
+  if(b) b.addEventListener('click', ()=>fn(weakWords(kind)));
+}
+
+/* =====================================================================
+   TEST MODU
+   ===================================================================== */
+const testBody = $('test-body');
+let testQuestions = [], testIndex = 0, testScore = 0, answered = false;
+
+function startTest(list){
+  const pool = list || getScopedWords();
+  if(words.length < 4){
+    testBody.innerHTML = '<div class="empty-note">Test modu için en az 4 kelime eklemelisin (tüm desteler dahil).</div>';
+    return;
+  }
+  if(pool.length === 0){
+    testBody.innerHTML = '<div class="empty-note">Bu destede kelime yok.</div>';
+    return;
+  }
+  testQuestions = shuffle(pool).slice(0, Math.min(10, pool.length));
+  testIndex = 0; testScore = 0;
   renderTestQuestion();
 }
 function renderTestQuestion(){
-  answered=false;
-  if(testIndex>=testQuestions.length){
-    testBody.innerHTML=`<div class="test-result"><div class="hint">Sonuç</div><div class="score">${testScore} / ${testQuestions.length}</div><button id="btn-retest">↺ Tekrar test ol</button></div>`;
-    $('btn-retest').addEventListener('click',startTest); return;
+  answered = false;
+  if(testIndex >= testQuestions.length){
+    testBody.innerHTML = statsPanel('test') + `
+      <div class="test-result">
+        <div class="hint">Sonuç</div>
+        <div class="score">${testScore} / ${testQuestions.length}</div>
+        <button id="btn-retest">↺ Tekrar Test Ol</button>
+      </div>`;
+    $('btn-retest').addEventListener('click', ()=>startTest());
+    bindWeak('test', startTest);
+    return;
   }
-  const q=testQuestions[testIndex];
-  let cand=words.filter(w=>w.id!==q.id && w.deckId===q.deckId);
-  if(cand.length<3) cand=words.filter(w=>w.id!==q.id);
-  const options=shuffle([q,...shuffle(cand).slice(0,3)]);
-  testBody.innerHTML=`
+  const q = testQuestions[testIndex];
+  let candidatePool = words.filter(w=>w.id !== q.id && w.deckId === q.deckId);
+  if(candidatePool.length < 3) candidatePool = words.filter(w=>w.id !== q.id);
+  const wrongPool = shuffle(candidatePool).slice(0,3);
+  const options = shuffle([q, ...wrongPool]);
+
+  testBody.innerHTML = statsPanel('test') + `
     <div class="test-progress">Soru ${testIndex+1} / ${testQuestions.length} · Puan: ${testScore}</div>
-    <div class="test-question">${escapeHtml(q.term)}</div>
-    <div class="test-options">${options.map(o=>`<button data-id="${o.id}">${escapeHtml(o.def)}</button>`).join('')}</div>`;
-  testBody.querySelectorAll('.test-options button').forEach(btn=>btn.addEventListener('click',()=>{
-    if(answered) return; answered=true;
-    const ok=btn.dataset.id===q.id;
-    if(ok){ testScore++; btn.classList.add('correct'); }
-    else{
-      btn.classList.add('wrong');
-      const cb=[...testBody.querySelectorAll('.test-options button')].find(b=>b.dataset.id===q.id);
-      if(cb) cb.classList.add('correct');
-    }
-    const original=words.find(w=>w.id===q.id);
-    if(original){ if(ok) original.correct=(original.correct||0)+1; else original.wrong=(original.wrong||0)+1; pushStats(original); }
-    setTimeout(()=>{ testIndex++; renderTestQuestion(); },700);
-  }));
+    <div class="test-question">${escapeHtml(q.term)}<button type="button" class="spk sm" data-say="${escapeHtml(q.term)}" aria-label="Seslendir"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
+    <div class="test-options">
+      ${options.map(o=>`<button data-id="${o.id}">${escapeHtml(splitDef(o.def).main)}</button>`).join('')}
+    </div>`;
+
+  bindWeak('test', startTest);
+  testBody.querySelectorAll('.test-options button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(answered) return;
+      answered = true;
+      const isCorrect = btn.dataset.id === q.id;
+      if(isCorrect){ testScore++; btn.classList.add('correct'); }
+      else{
+        btn.classList.add('wrong');
+        const correctBtn = [...testBody.querySelectorAll('.test-options button')].find(b=>b.dataset.id === q.id);
+        if(correctBtn) correctBtn.classList.add('correct');
+      }
+      const original = words.find(w=>w.id===q.id);
+      if(original){
+        if(isCorrect){ original.correct = (original.correct||0)+1; original.tc = (original.tc||0)+1; } else { original.wrong = (original.wrong||0)+1; original.tw = (original.tw||0)+1; }
+        pushStats(original);
+      }
+      setTimeout(()=>{ testIndex++; renderTestQuestion(); }, 700);
+    });
+  });
 }
 
-/* =============== YAZMA =============== */
-const writeBody=$('write-body');
-let writeQueue=[], writeIndex=0, writeScore=0, writeWrong=[], writeChecked=false;
-function normAns(s){
-  return String(s||'').toLocaleLowerCase('en').replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+
+/* =====================================================================
+   YAZMA MODU (Türkçe anlamı gör → İngilizcesini yaz)
+   ===================================================================== */
+const writeBody = $('write-body');
+let writeQueue = [], writeIndex = 0, writeScore = 0, writeWrong = [], writeChecked = false;
+
+function normAns(str){
+  return String(str||'').toLocaleLowerCase('en')
+    .replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"')
+    .replace(/\s+/g, ' ').trim()
+    .replace(/[.!?]+$/, '').trim();
 }
 function startWrite(list){
-  const pool=list||getScopedWords();
-  if(pool.length===0){ writeBody.innerHTML='<div class="empty-note">Bu destede kelime yok.</div>'; return; }
-  writeQueue=shuffle(pool); writeIndex=0; writeScore=0; writeWrong=[]; renderWrite();
+  const pool = list || getScopedWords();
+  if(pool.length === 0){
+    writeBody.innerHTML = '<div class="empty-note">Bu destede kelime yok.</div>';
+    return;
+  }
+  writeQueue = shuffle(pool); writeIndex = 0; writeScore = 0; writeWrong = [];
+  renderWrite();
 }
 function exampleHtml(w){
   if(!w.ex && !w.exTr) return '';
-  return `<div class="exs">${w.ex?`<i>${hl(w.ex,w.term)}</i>`:''}${w.exTr?`<span>${escapeHtml(w.exTr)}</span>`:''}</div>`;
+  return `<div class="exs">${w.ex ? `<i>${exHtml(w.ex, w.term)}</i>` : ''}${w.exTr ? `<span>${escapeHtml(w.exTr)}</span>` : ''}</div>`;
 }
 function renderWrite(){
-  writeChecked=false;
-  if(writeIndex>=writeQueue.length){
-    writeBody.innerHTML=`<div class="test-result"><div class="hint">Sonuç</div><div class="score">${writeScore} / ${writeQueue.length}</div>
-      ${writeWrong.length?`<div class="wrong-list"><div class="hint" style="text-align:left">Yanlışların</div>${writeWrong.map(w=>`<div>${escapeHtml(w.def)} → <b>${escapeHtml(w.term)}</b></div>`).join('')}</div>`:''}
-      <div class="write-actions">${writeWrong.length?'<button type="button" class="primary" id="btn-write-wrong">Yanlışları tekrar yaz</button>':''}<button type="button" class="secondary" id="btn-write-again">↺ Baştan başla</button></div></div>`;
-    if(writeWrong.length) $('btn-write-wrong').addEventListener('click',()=>startWrite(writeWrong.slice()));
-    $('btn-write-again').addEventListener('click',()=>startWrite()); return;
+  writeChecked = false;
+  if(writeIndex >= writeQueue.length){
+    writeBody.innerHTML = statsPanel('write') + `
+      <div class="test-result">
+        <div class="hint">Sonuç</div>
+        <div class="score">${writeScore} / ${writeQueue.length}</div>
+        ${writeWrong.length ? `
+          <div class="wrong-list">
+            <div class="hint" style="margin-bottom:6px;">Yanlışların</div>
+            ${writeWrong.map(w=>`<div>${escapeHtml(w.def)} → <b>${escapeHtml(w.term)}</b></div>`).join('')}
+          </div>` : ''}
+        <div class="write-actions">
+          ${writeWrong.length ? '<button type="button" class="primary" id="btn-write-wrong">Yanlışları tekrar yaz</button>' : ''}
+          <button type="button" class="secondary" id="btn-write-again">↺ Baştan başla</button>
+        </div>
+      </div>`;
+    if(writeWrong.length) $('btn-write-wrong').addEventListener('click', ()=> startWrite(writeWrong.slice()));
+    $('btn-write-again').addEventListener('click', ()=> startWrite());
+    bindWeak('write', startWrite);
+    return;
   }
-  const w=writeQueue[writeIndex];
-  writeBody.innerHTML=`<div class="write-wrap">
-    <div class="test-progress">Soru ${writeIndex+1} / ${writeQueue.length} · Doğru: ${writeScore}</div>
-    <div class="write-prompt">${escapeHtml(w.def)}</div>
-    <div class="write-sub">İngilizcesini yaz</div>
-    <input type="text" class="write-input" id="write-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="…">
-    <div class="write-actions"><button type="button" class="primary" id="btn-write-check">Kontrol et</button><button type="button" class="secondary" id="btn-write-skip">Bilmiyorum</button></div>
-    <div id="write-feedback"></div></div>`;
-  const input=$('write-input');
-  input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); writeChecked?writeNext():checkWrite(false); } });
-  $('btn-write-check').addEventListener('click',()=>{ writeChecked?writeNext():checkWrite(false); });
-  $('btn-write-skip').addEventListener('click',()=>{ if(!writeChecked) checkWrite(true); });
+  const w = writeQueue[writeIndex];
+  writeBody.innerHTML = `
+    <div class="write-wrap">
+      ${statsPanel('write')}
+      <div class="test-progress">Soru ${writeIndex+1} / ${writeQueue.length} · Doğru: ${writeScore} · ${activeDeckId==='all' ? 'Tümü' : escapeHtml(deckName(activeDeckId))}</div>
+      <div class="write-prompt">${escapeHtml(splitDef(w.def).main)}</div>${splitDef(w.def).note ? `<div class="write-sub" style="margin-top:-2px">${escapeHtml(splitDef(w.def).note)}</div>` : ''}
+      <div class="write-sub">İngilizcesini yaz</div>
+      <input type="text" class="write-input" id="write-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="...">
+      <div class="write-actions">
+        <button type="button" class="primary" id="btn-write-check">Kontrol et</button>
+        <button type="button" class="secondary" id="btn-write-skip">Bilmiyorum</button>
+      </div>
+      <div id="write-feedback"></div>
+    </div>`;
+  bindWeak('write', startWrite);
+  const input = $('write-input');
+  input.addEventListener('keydown', e=>{
+    if(e.key === 'Enter'){ e.preventDefault(); writeChecked ? writeNext() : checkWrite(false); }
+  });
+  $('btn-write-check').addEventListener('click', ()=>{ writeChecked ? writeNext() : checkWrite(false); });
+  $('btn-write-skip').addEventListener('click', ()=>{ if(!writeChecked) checkWrite(true); });
   input.focus();
 }
 function checkWrite(skipped){
-  const w=writeQueue[writeIndex], input=$('write-input'), typed=input.value;
+  const w = writeQueue[writeIndex];
+  const input = $('write-input');
+  const typed = input.value;
   if(!skipped && !typed.trim()){ input.focus(); return; }
-  const accepted=words.filter(x=>normAns(x.def)===normAns(w.def)).map(x=>normAns(x.term));
-  const ok=!skipped && accepted.includes(normAns(typed));
-  writeChecked=true; input.readOnly=true; input.classList.add(ok?'correct':'wrong');
+  // Aynı anlama sahip başka kelimeler de doğru sayılır
+  const accepted = words.filter(x=>normAns(x.def) === normAns(w.def)).map(x=>normAns(x.term));
+  const ok = !skipped && accepted.includes(normAns(typed));
+  writeChecked = true;
+  input.readOnly = true;
+  input.classList.add(ok ? 'correct' : 'wrong');
   if(ok) writeScore++; else writeWrong.push(w);
-  $('write-feedback').innerHTML=`<div class="write-feedback">
-    ${ok?`<div class="ok">✓ Doğru!</div><div class="answer">${escapeHtml(w.term)}</div>`
-        :`<div class="no">✗ ${skipped?'Cevap':'Doğrusu'}:</div><div class="answer">${escapeHtml(w.term)}</div>${skipped?'':`<div class="typed">Senin yazdığın: ${escapeHtml(typed.trim())}</div>`}`}
-    ${exampleHtml(w)}</div>`;
-  $('btn-write-check').textContent=writeIndex+1>=writeQueue.length?'Sonucu gör':'Sonraki →';
-  $('btn-write-skip').hidden=true;
-  const original=words.find(x=>x.id===w.id);
-  if(original){ if(ok) original.correct=(original.correct||0)+1; else original.wrong=(original.wrong||0)+1; pushStats(original); }
+  $('write-feedback').innerHTML = `
+    <div class="write-feedback">
+      ${ok
+        ? `<div class="ok">✓ Doğru!</div><div class="answer">${escapeHtml(w.term)}<button type="button" class="spk sm" data-say="${escapeHtml(w.term)}" aria-label="Seslendir"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>`
+        : `<div class="no">✗ ${skipped ? 'Cevap' : 'Doğrusu'}:</div><div class="answer">${escapeHtml(w.term)}<button type="button" class="spk sm" data-say="${escapeHtml(w.term)}" aria-label="Seslendir"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
+           ${skipped ? '' : `<div class="typed">Senin yazdığın: ${escapeHtml(typed.trim())}</div>`}`}
+      ${exampleHtml(w)}
+    </div>`;
+  $('btn-write-check').textContent = writeIndex + 1 >= writeQueue.length ? 'Sonucu gör' : 'Sonraki →';
+  $('btn-write-skip').hidden = true;
+  const original = words.find(x=>x.id === w.id);
+  if(original){
+    if(ok){ original.correct = (original.correct||0)+1; original.wc = (original.wc||0)+1; } else { original.wrong = (original.wrong||0)+1; original.ww = (original.ww||0)+1; }
+    pushStats(original);
+  }
 }
 function writeNext(){ writeIndex++; renderWrite(); }
 
-/* =============== DIŞA AKTAR =============== */
-$('btn-export').addEventListener('click',()=>{
-  const scoped=getScopedWords();
-  if(scoped.length===0){ alert('Dışa aktarılacak kelime yok.'); return; }
-  const format=$('export-format').value;
-  const label=activeDeckId==='all'?'Tumu':deckName(activeDeckId);
-  const safe=label.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]+/g,'_');
-  const aoa=[['Kelime','Anlam','Örnek Cümle','Örnek Çeviri','Durum']].concat(scoped.map(w=>[w.term,w.def,w.ex||'',w.exTr||'',w.learned?'öğrenildi':'çalışılıyor']));
-  const ws=XLSX.utils.aoa_to_sheet(aoa);
-  if(format==='xlsx'){
-    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Kelimeler'); XLSX.writeFile(wb,`kelimeler-${safe}.xlsx`);
+/* =====================================================================
+   DIŞA AKTAR
+   ===================================================================== */
+$('btn-export').addEventListener('click', ()=>{
+  const scoped = getScopedWords();
+  if(scoped.length === 0){ alert('Dışa aktarılacak kelime yok.'); return; }
+  const format = $('export-format').value;
+  const scopeLabel = activeDeckId === 'all' ? 'Tumu' : deckName(activeDeckId);
+  const safeName = scopeLabel.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]+/g, '_');
+  const aoa = [['Kelime','Anlam','Örnek Cümle','Örnek Çeviri','Durum']].concat(
+    scoped.map(w=>[w.term, w.def, w.ex||'', w.exTr||'', w.learned ? 'öğrenildi' : 'çalışılıyor'])
+  );
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  if(format === 'xlsx'){
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Kelimeler');
+    XLSX.writeFile(wb, `kelimeler-${safeName}.xlsx`);
   } else {
-    const blob=new Blob(['\uFEFF'+XLSX.utils.sheet_to_csv(ws)],{type:'text/csv;charset=utf-8;'});
-    const url=URL.createObjectURL(blob), a=document.createElement('a');
-    a.href=url; a.download=`kelimeler-${safe}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    const csv = XLSX.utils.sheet_to_csv(ws);
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `kelimeler-${safeName}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 });
 
-/* =============== İÇE AKTAR =============== */
-const importDeckSelect=$('import-deck-select'), importFileInput=$('import-file'), importPreviewWrap=$('import-preview-wrap');
-const importActions=$('import-actions'), importCountNote=$('import-count-note'), importMsg=$('import-msg'), skipHeaderCheckbox=$('import-skip-header');
-let parsedRows=[], lastRawRows=null;
+/* =====================================================================
+   İÇE AKTAR
+   ===================================================================== */
+const importDeckSelect = $('import-deck-select');
+const importFileInput = $('import-file');
+const importPreviewWrap = $('import-preview-wrap');
+const importActions = $('import-actions');
+const importCountNote = $('import-count-note');
+const importMsg = $('import-msg');
+const skipHeaderCheckbox = $('import-skip-header');
+let parsedRows = [];
+let lastRawRows = null;
 
 function renderImportDeckSelect(){
-  const prev=importDeckSelect.value;
-  importDeckSelect.innerHTML=decks.map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('')+`<option value="__new__">+ Yeni deste oluştur…</option>`;
-  if(activeDeckId!=='all' && decks.find(d=>d.id===activeDeckId)) importDeckSelect.value=activeDeckId;
-  else if(prev && decks.find(d=>d.id===prev)) importDeckSelect.value=prev;
+  const prev = importDeckSelect.value;
+  importDeckSelect.innerHTML = decks.map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('')
+    + `<option value="__new__">+ Yeni deste oluştur...</option>`;
+  if(activeDeckId !== 'all' && decks.find(d=>d.id===activeDeckId)) importDeckSelect.value = activeDeckId;
+  else if(prev && decks.find(d=>d.id===prev)) importDeckSelect.value = prev;
 }
-importDeckSelect.addEventListener('change',async ()=>{
-  if(importDeckSelect.value!=='__new__') return;
-  const name=prompt('Yeni deste adı:');
+importDeckSelect.addEventListener('change', async ()=>{
+  if(importDeckSelect.value !== '__new__') return;
+  const name = prompt('Yeni deste adı:');
   if(name && name.trim()){
-    const nd={id:uid(),name:name.trim().slice(0,100)};
-    decks.push(nd); renderDeckBar(); renderAddFormDeckOptions(); renderImportDeckSelect(); importDeckSelect.value=nd.id;
-    await run(()=>sb.from('decks').insert({id:nd.id,user_id:user.id,name:nd.name}),()=>{
-      decks=decks.filter(x=>x.id!==nd.id); renderDeckBar(); renderAddFormDeckOptions(); renderImportDeckSelect();
+    const nd = { id: uid(), name: name.trim().slice(0,100) };
+    decks.push(nd);
+    renderDeckBar(); renderAddFormDeckOptions(); renderImportDeckSelect();
+    importDeckSelect.value = nd.id;
+    await run(()=>sb.from('decks').insert({ id:nd.id, user_id:user.id, name:nd.name }), ()=>{
+      decks = decks.filter(x=>x.id!==nd.id);
+      renderDeckBar(); renderAddFormDeckOptions(); renderImportDeckSelect();
     });
-  } else importDeckSelect.value=decks[0]?decks[0].id:'';
+  } else {
+    importDeckSelect.value = decks[0] ? decks[0].id : '';
+  }
 });
-importFileInput.addEventListener('change',()=>{
-  const file=importFileInput.files[0];
-  importMsg.textContent=''; importMsg.className='import-msg'; importActions.style.display='none'; importPreviewWrap.innerHTML='';
-  parsedRows=[]; lastRawRows=null;
+
+importFileInput.addEventListener('change', ()=>{
+  const file = importFileInput.files[0];
+  importMsg.textContent = ''; importMsg.className = 'import-msg';
+  importActions.style.display = 'none';
+  importPreviewWrap.innerHTML = '';
+  parsedRows = []; lastRawRows = null;
   if(!file) return;
-  const isCsv=/\.csv$/i.test(file.name), reader=new FileReader();
-  reader.onerror=()=>{ importMsg.textContent='Dosya okunamadı. Lütfen tekrar dene.'; importMsg.className='import-msg err'; };
-  reader.onload=e=>{
-    try{
-      const wb=isCsv?XLSX.read(e.target.result,{type:'string'}):XLSX.read(e.target.result,{type:'array'});
-      processRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,blankrows:false,defval:''}));
-    }catch(err){ importMsg.textContent='Dosya okunurken hata oluştu: .xlsx, .xls veya .csv olduğundan emin ol.'; importMsg.className='import-msg err'; }
+  const isCsv = /\.csv$/i.test(file.name);
+  const reader = new FileReader();
+  reader.onerror = ()=>{
+    importMsg.textContent = 'Dosya okunamadı. Lütfen tekrar dene.';
+    importMsg.className = 'import-msg err';
   };
-  if(isCsv) reader.readAsText(file,'utf-8'); else reader.readAsArrayBuffer(file);
+  reader.onload = e=>{
+    try{
+      const workbook = isCsv ? XLSX.read(e.target.result, { type:'string' }) : XLSX.read(e.target.result, { type:'array' });
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header:1, blankrows:false, defval:'' });
+      processRows(rows);
+    }catch(err){
+      importMsg.textContent = 'Dosya okunurken bir hata oluştu: dosyanın .xlsx, .xls veya .csv formatında olduğundan emin ol.';
+      importMsg.className = 'import-msg err';
+    }
+  };
+  if(isCsv) reader.readAsText(file, 'utf-8'); else reader.readAsArrayBuffer(file);
 });
-skipHeaderCheckbox.addEventListener('change',()=>{ if(lastRawRows) processRows(lastRawRows); });
+skipHeaderCheckbox.addEventListener('change', ()=>{ if(lastRawRows) processRows(lastRawRows); });
 
 function processRows(rows){
-  lastRawRows=rows;
-  let dataRows=rows.filter(r=>r&&r.length>=2&&String(r[0]).trim()!==''&&String(r[1]).trim()!=='');
-  let iEx=2, iTr=3;
-  if(skipHeaderCheckbox.checked && dataRows.length>0){
-    const h=dataRows[0].map(c=>String(c).toLowerCase());
-    const isDurum=c=>/durum|status/.test(c||'');
-    iTr=h.findIndex(c=>/çeviri|ceviri|transl/.test(c));
-    iEx=h.findIndex((c,i)=>i>=2&&i!==iTr&&/örnek|ornek|example|sentence|cümle|cumle/.test(c));
-    if(iEx<0&&iTr<0){ iEx=isDurum(h[2])?-1:2; iTr=(iEx===2&&!isDurum(h[3]))?3:-1; }
-    dataRows=dataRows.slice(1);
+  lastRawRows = rows;
+  let dataRows = rows.filter(r => r && r.length >= 2 && String(r[0]).trim() !== '' && String(r[1]).trim() !== '');
+  // Sütun konumları: varsayılan 3. = örnek cümle, 4. = örnek çeviri
+  let iEx = 2, iTr = 3;
+  if(skipHeaderCheckbox.checked && dataRows.length > 0){
+    const h = dataRows[0].map(c=>String(c).toLowerCase());
+    const isDurum = c=>/durum|status/.test(c||'');
+    iTr = h.findIndex((c,i)=> i>=2 && /çeviri|ceviri|transl/.test(c));
+    iEx = h.findIndex((c,i)=> i>=2 && i!==iTr && /örnek|ornek|example|sentence|cümle|cumle/.test(c));
+    if(iEx >= 0 && iTr < 0 && h[iEx+1] !== undefined && !isDurum(h[iEx+1])) iTr = iEx+1;
+    if(iEx < 0 && iTr < 0){                  // başlıklar tanınmadı → konuma göre
+      iEx = isDurum(h[2]) ? -1 : 2;          // eski dışa aktarım: 3. sütun "Durum"
+      iTr = (iEx === 2 && !isDurum(h[3])) ? 3 : -1;
+    }
+    dataRows = dataRows.slice(1);
   }
-  const cell=(r,i)=>{ if(i<0||r[i]===undefined) return ''; const v=String(r[i]).trim().slice(0,500); return /^(öğrenildi|çalışılıyor)$/i.test(v)?'':v; };
-  parsedRows=dataRows.map(r=>({term:String(r[0]).trim().slice(0,500),def:String(r[1]).trim().slice(0,500),ex:cell(r,iEx),exTr:cell(r,iTr)}));
-  if(parsedRows.length===0){
-    importPreviewWrap.innerHTML='<div class="empty-note">Okunabilir satır bulunamadı. İlk sütun kelime, ikinci sütun anlam olmalı.</div>';
-    importActions.style.display='none'; return;
+  const cell = (r,i)=>{
+    if(i < 0 || r[i] === undefined) return '';
+    const v = String(r[i]).trim().slice(0,500);
+    return /^(öğrenildi|çalışılıyor)$/i.test(v) ? '' : v;
+  };
+  parsedRows = dataRows.map(r => ({
+    term:String(r[0]).trim().slice(0,500), def:String(r[1]).trim().slice(0,500),
+    ex:cell(r,iEx), exTr:cell(r,iTr)
+  }));
+
+  if(parsedRows.length === 0){
+    importPreviewWrap.innerHTML = '<div class="empty-note">Bu dosyada okunabilir bir satır bulunamadı. İlk sütun kelime, ikinci sütun anlam olmalı.</div>';
+    importActions.style.display = 'none';
+    return;
   }
-  importPreviewWrap.innerHTML=`<div class="import-preview"><table><thead><tr><th>Kelime</th><th>Anlamı</th><th>Örnek</th><th>Çeviri</th></tr></thead><tbody>${parsedRows.slice(0,30).map(r=>`<tr><td>${escapeHtml(r.term)}</td><td>${escapeHtml(r.def)}</td><td>${escapeHtml(r.ex)}</td><td>${escapeHtml(r.exTr)}</td></tr>`).join('')}</tbody></table></div>`;
-  importCountNote.textContent=`${parsedRows.length} kelime bulundu${parsedRows.length>30?' (ilk 30 gösteriliyor)':''}`;
-  importActions.style.display='flex';
+  importPreviewWrap.innerHTML = `
+    <div class="import-preview">
+      <table>
+        <thead><tr><th>Kelime</th><th>Anlamı</th><th>Örnek</th><th>Çeviri</th></tr></thead>
+        <tbody>${parsedRows.slice(0,30).map(r=>`<tr><td>${escapeHtml(r.term)}</td><td>${escapeHtml(r.def)}</td><td>${escapeHtml(r.ex)}</td><td>${escapeHtml(r.exTr)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  importCountNote.textContent = `${parsedRows.length} kelime bulundu${parsedRows.length>30 ? ' (ilk 30 tanesi gösteriliyor)' : ''}`;
+  importActions.style.display = 'flex';
 }
 
-$('btn-do-import').addEventListener('click',async ()=>{
-  if(parsedRows.length===0) return;
-  const targetDeckId=importDeckSelect.value;
-  if(!targetDeckId||targetDeckId==='__new__'){ toast('Önce bir deste seç.',true); return; }
-  const btn=$('btn-do-import'); btn.disabled=true;
-  const existing=new Map(words.filter(w=>w.deckId===targetDeckId).map(w=>[(w.term+'|'+w.def).toLowerCase(),w]));
-  const toAdd=[], toUpdate=[]; let skipped=0;
+$('btn-do-import').addEventListener('click', async ()=>{
+  if(parsedRows.length === 0) return;
+  const targetDeckId = importDeckSelect.value;
+  if(!targetDeckId || targetDeckId === '__new__'){ toast('Önce bir deste seç.', true); return; }
+  const btn = $('btn-do-import'); btn.disabled = true;
+
+  // Tekrar = aynı kelime (tüm destelerde, anlamı farklı olsa da)
+  const existing = new Map();
+  words.forEach(w=>{ const k = normKey(w.term); if(k && !existing.has(k)) existing.set(k, w); });
+  const toAdd = [], toUpdate = [];
+  let skipped = 0, diffMeaning = 0;
   parsedRows.forEach(r=>{
-    const key=(r.term+'|'+r.def).toLowerCase(), ex=existing.get(key);
+    const key = normKey(r.term);
+    if(!key) return;
+    const ex = existing.get(key);
     if(ex){
-      if((!ex.ex&&r.ex)||(!ex.exTr&&r.exTr)) toUpdate.push({w:ex,ex:ex.ex||r.ex,exTr:ex.exTr||r.exTr}); else skipped++;
+      if(normKey(ex.def) !== normKey(r.def)) diffMeaning++;
+      // Kart zaten var: eksik örnek cümle/çeviri varsa tamamla
+      if((!ex.ex && r.ex) || (!ex.exTr && r.exTr)){
+        toUpdate.push({ w:ex, ex: ex.ex || r.ex, exTr: ex.exTr || r.exTr });
+      } else skipped++;
       return;
     }
-    const nw={id:uid(),term:r.term,def:r.def,deckId:targetDeckId,learned:false,correct:0,wrong:0,ex:r.ex,exTr:r.exTr};
-    existing.set(key,nw); toAdd.push(nw);
+    const nw = { id:uid(), term:r.term, def:r.def, deckId:targetDeckId, learned:false, correct:0, wrong:0, ex:r.ex, exTr:r.exTr };
+    existing.set(key, nw);
+    toAdd.push(nw);
   });
-  let failed=false;
-  for(const part of chunk(toAdd,500)){
-    const res=await run(()=>sb.from('words').insert(part.map(w=>({id:w.id,user_id:user.id,deck_id:w.deckId,term:w.term,definition:w.def,example:w.ex||null,example_tr:w.exTr||null}))));
-    if(!res){ failed=true; break; }
-    words=words.concat(part);
+
+  let failed = false;
+  for(const part of chunk(toAdd, 500)){
+    const res = await run(()=>sb.from('words').insert(part.map(w=>({ id:w.id, user_id:user.id, deck_id:w.deckId, term:w.term, definition:w.def, example:w.ex||null, example_tr:w.exTr||null }))));
+    if(!res){ failed = true; break; }
+    const have = new Set(words.map(x=>x.id));
+    words = words.concat(part.filter(w=>!have.has(w.id)));
   }
-  let updated=0;
+  let updated = 0;
   if(!failed){
-    for(const part of chunk(toUpdate,20)){
-      const res=await run(async ()=>{
-        const rs=await Promise.all(part.map(u=>sb.from('words').update({example:u.ex||null,example_tr:u.exTr||null}).eq('id',u.w.id)));
-        return rs.find(r=>r.error)||{};
+    for(const part of chunk(toUpdate, 20)){
+      const res = await run(async ()=>{
+        const rs = await Promise.all(part.map(u=>sb.from('words').update({ example:u.ex||null, example_tr:u.exTr||null }).eq('id', u.w.id)));
+        return rs.find(r=>r.error) || {};
       });
-      if(!res){ failed=true; break; }
-      part.forEach(u=>{ u.w.ex=u.ex; u.w.exTr=u.exTr; }); updated+=part.length;
+      if(!res){ failed = true; break; }
+      part.forEach(u=>{ u.w.ex = u.ex; u.w.exTr = u.exTr; });
+      updated += part.length;
     }
   }
-  btn.disabled=false;
+  btn.disabled = false;
   if(failed){
-    importMsg.textContent='İçe aktarma tamamlanamadı. Eklenenler korundu; dosyayı tekrar yükleyip devam edebilirsin (mevcut olanlar atlanır).';
-    importMsg.className='import-msg err'; softRefresh(true); return;
+    importMsg.textContent = 'İçe aktarma tamamlanamadı. Eklenenler korundu; dosyayı tekrar yükleyip devam edebilirsin (mevcut olanlar atlanır).';
+    importMsg.className = 'import-msg err';
+    softRefresh(true);
+    return;
   }
-  importMsg.textContent=`${toAdd.length} kelime “${deckName(targetDeckId)}” destesine eklendi${updated>0?`, ${updated} mevcut karta örnek cümle eklendi`:''}${skipped>0?` (${skipped} tanesi zaten vardı)`:''}.`;
-  importMsg.className='import-msg ok'; importActions.style.display='none'; importPreviewWrap.innerHTML=''; importFileInput.value='';
-  parsedRows=[]; lastRawRows=null; renderDeckBar(); renderList();
+  importMsg.textContent = `${toAdd.length} kelime "${deckName(targetDeckId)}" destesine eklendi${updated>0 ? `, ${updated} mevcut karta örnek cümle eklendi` : ''}${skipped>0 ? ` (${skipped} tanesi zaten vardı, atlandı${diffMeaning>0 ? `; bunların ${diffMeaning} tanesinde anlam farklıydı` : ''})` : ''}.`;
+  importMsg.className = 'import-msg ok';
+  importActions.style.display = 'none';
+  importPreviewWrap.innerHTML = '';
+  importFileInput.value = '';
+  parsedRows = []; lastRawRows = null;
+  renderDeckBar(); renderList();
 });
 
-/* =============== KLAVYE =============== */
-document.addEventListener('keydown',e=>{
-  if(!views.study.classList.contains('active')||$('screen-app').hidden) return;
+/* =====================================================================
+   KLAVYE KISAYOLLARI (Çalış modu)
+   ===================================================================== */
+/* Tema seçimi */
+const THEMES = [
+  { id:'gece',      name:'Gece',        a:'#7C6CFF', b:'#090D1A' },
+  { id:'okyanus',   name:'Okyanus',     a:'#22B8CF', b:'#06131D' },
+  { id:'orman',     name:'Orman',       a:'#34D399', b:'#07140D' },
+  { id:'gunbatimi', name:'Gün Batımı',  a:'#FB923C', b:'#150C09' },
+  { id:'komur',     name:'Kömür',       a:'#F4F4F5', b:'#000000' },
+  { id:'kagit',     name:'Kâğıt (açık)', a:'#3B5BDB', b:'#F5F3EC' }
+];
+function applyTheme(id, save){
+  const t = THEMES.find(x=>x.id===id) || THEMES[0];
+  document.documentElement.setAttribute('data-theme', t.id);
+  const meta = document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute('content', t.b);
+  $('theme-name').textContent = t.name;
+  document.querySelectorAll('#swatches .sw').forEach(b=>b.classList.toggle('on', b.dataset.t === t.id));
+  if(save){ try{ localStorage.setItem('kk_theme', t.id); }catch(e){} }
+}
+$('swatches').innerHTML = THEMES.map(t=>`<button type="button" class="sw" data-t="${t.id}" title="${t.name}" aria-label="${t.name}" style="--a:${t.a};--b:${t.b}"></button>`).join('');
+$('swatches').addEventListener('click', e=>{ const b = e.target.closest('.sw'); if(b) applyTheme(b.dataset.t, true); });
+{ let saved = null; try{ saved = localStorage.getItem('kk_theme'); }catch(e){} applyTheme(saved || 'gece', false); }
+
+/* Profil menüsü ve kart ekleme paneli */
+const menuEl = $('profile-menu');
+$('btn-profile').addEventListener('click', e=>{ e.stopPropagation(); menuEl.hidden = !menuEl.hidden; });
+document.addEventListener('click', e=>{ if(!menuEl.hidden && !e.target.closest('.profile')) menuEl.hidden = true; });
+const sheetEl = $('add-form');
+let curSheet = sheetEl;
+function fitSheet(){
+  const vv = window.visualViewport;
+  if(!vv || !curSheet.classList.contains('open')) return;
+  const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+  curSheet.style.bottom = kb + 'px';
+  curSheet.style.maxHeight = (vv.height - 12) + 'px';
+  curSheet.classList.toggle('kb', kb > 120);
+}
+if(window.visualViewport){
+  visualViewport.addEventListener('resize', fitSheet);
+  visualViewport.addEventListener('scroll', fitSheet);
+}
+sheetEl.addEventListener('focusin', e=>{
+  setTimeout(()=>{ fitSheet(); e.target.scrollIntoView({ block:'center', behavior:'smooth' }); }, 350);
+});
+function openSheet(open){
+  if(open) curSheet = sheetEl; else if(noteSheet.classList.contains('open')) openNotes(false);
+  sheetEl.classList.toggle('open', open); $('sheet-bg').hidden = !open;
+  document.body.classList.toggle('sheet-open', open);
+  if(!open){ sheetEl.style.bottom = ''; sheetEl.style.maxHeight = ''; sheetEl.classList.remove('kb'); }
+  if(open) setTimeout(()=>{ $('input-term').focus(); fitSheet(); }, 300);
+}
+$('fab').addEventListener('click', ()=>openSheet(true));
+$('sheet-close').addEventListener('click', ()=>openSheet(false));
+$('sheet-bg').addEventListener('click', ()=>openSheet(false));
+
+/* ===== Günlük sayaç ===== */
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let daily={}; try{daily=JSON.parse(localStorage.getItem('kk_daily')||'{}');}catch(e){}
+function bumpDaily(){
+  const k=dayKey(); daily[k]=(daily[k]||0)+1;
+  Object.keys(daily).sort().slice(0,-90).forEach(x=>delete daily[x]);
+  try{localStorage.setItem('kk_daily',JSON.stringify(daily));}catch(e){}
+  renderDaily();
+}
+function renderDaily(){
+  const today=daily[dayKey()]||0;
+  let streak=0; const d=new Date(); if(!today) d.setDate(d.getDate()-1);
+  while(daily[dayKey(d)]){ streak++; d.setDate(d.getDate()-1); }
+  const line=$('daily-line');
+  if(line) line.textContent='Bugün '+today+' kart çalıştın'+(streak>1?' · 🔥 '+streak+' günlük seri':'');
+  $('daily-today').textContent=today+' kart'+(streak>1?' · 🔥'+streak:'');
+  const days=[];
+  for(let i=6;i>=0;i--){ const x=new Date(); x.setDate(x.getDate()-i); days.push({n:daily[dayKey(x)]||0,l:['Pz','Pt','Sa','Ça','Pe','Cu','Ct'][x.getDay()]}); }
+  const max=Math.max(1,...days.map(x=>x.n));
+  $('daily-total').textContent=days.reduce((s,x)=>s+x.n,0)+' kart';
+  $('daily-chart').innerHTML=days.map(x=>`<div title="${x.n}"><i style="height:${Math.round(x.n/max*38)+3}px"></i>${x.l}</div>`).join('');
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) renderDaily(); });
+
+/* ===== Tekrar listesi ===== */
+let reviewSet=new Set(); try{reviewSet=new Set(JSON.parse(localStorage.getItem('kk_review')||'[]'));}catch(e){}
+function saveReview(){ try{localStorage.setItem('kk_review',JSON.stringify([...reviewSet]));}catch(e){} }
+function curStudyWord(){ return studyQueue.length ? studyQueue[studyIndex % studyQueue.length] : null; }
+function updateReviewBtn(){
+  const w=curStudyWord(), b=$('btn-review'), on=!!(w && reviewSet.has(w.id));
+  b.classList.toggle('on',on); b.disabled=!w;
+  b.title=on?'Tekrar listesinden çıkar':'Tekrar listesine ekle';
+}
+$('btn-review').addEventListener('click',()=>{
+  const w=curStudyWord(); if(!w) return;
+  if(reviewSet.has(w.id)){ reviewSet.delete(w.id); toast('Tekrar listesinden çıkarıldı'); }
+  else { reviewSet.add(w.id); toast('🔖 Tekrar listesine eklendi'); }
+  saveReview(); updateReviewBtn(); renderDeckBar();
+});
+
+/* ===== Notlar ===== */
+let notes=[]; try{notes=JSON.parse(localStorage.getItem('kk_notes')||'[]');}catch(e){}
+const noteSheet=$('note-sheet');
+function saveNotes(){ try{localStorage.setItem('kk_notes',JSON.stringify(notes));}catch(e){} }
+function renderNotes(){
+  document.querySelectorAll('.nbadge').forEach(b=>{ b.textContent=notes.length; b.hidden=!notes.length; });
+  $('note-list').innerHTML = notes.length
+    ? notes.map(n=>`<div class="note-item"><span class="nt">${escapeHtml(n.term)}</span><button type="button" class="conv" data-id="${n.id}">Karta çevir</button><button type="button" class="del" data-id="${n.id}" aria-label="Sil">✕</button></div>`).join('')
+    : '<div class="empty-note" style="padding:18px 6px">Henüz not yok.</div>';
+  if(user) renderDeckBar();
+}
+function openNotes(open){
+  noteSheet.classList.toggle('open',open); $('sheet-bg').hidden=!open;
+  document.body.classList.toggle('sheet-open',open);
+  if(open){ curSheet=noteSheet; renderNotes(); setTimeout(()=>{ $('note-input').focus(); fitSheet(); },300); }
+  else { noteSheet.style.bottom=''; noteSheet.style.maxHeight=''; noteSheet.classList.remove('kb'); }
+}
+document.addEventListener('click',e=>{ if(e.target.closest('[data-notes]')) openNotes(true); });
+$('note-close').addEventListener('click',()=>openNotes(false));
+noteSheet.addEventListener('focusin',()=>setTimeout(fitSheet,350));
+$('note-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=$('note-input'), t=inp.value.trim(); if(!t) return;
+  const have=words.find(w=>normKey(w.term)===normKey(t));
+  if(have){ toast('"'+have.term+'" zaten kartlarında: '+have.def); inp.value=''; return; }
+  if(notes.some(n=>normKey(n.term)===normKey(t))){ toast('Bu kelime zaten notlarda'); inp.value=''; return; }
+  notes.unshift({ id:uid(), term:t }); saveNotes(); renderNotes();
+  inp.value=''; inp.focus(); toast('Not alındı');
+});
+$('note-list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]'); if(!b) return;
+  const n=notes.find(x=>x.id===b.dataset.id); if(!n) return;
+  if(b.classList.contains('del')){ notes=notes.filter(x=>x!==n); saveNotes(); renderNotes(); return; }
+  openNotes(false);
+  document.querySelector('nav.tabs button[data-view="list"]').click();
+  $('input-term').value=n.term; $('input-def').value='';
+  openSheet(true);
+  setTimeout(()=>$('input-def').focus(),400);
+});
+renderNotes(); renderDaily();
+
+document.addEventListener('keydown', e=>{
+  if(!views.study.classList.contains('active') || $('screen-app').hidden) return;
   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if(studyQueue.length===0) return;
-  if(e.code==='Space'){ e.preventDefault(); toggleFlip(); }
-  else if(e.code==='ArrowRight'){ e.preventDefault(); $('btn-know').click(); }
-  else if(e.code==='ArrowLeft'){ e.preventDefault(); $('btn-dont-know').click(); }
+  if(studyQueue.length === 0) return;
+  if(e.code === 'Space'){ e.preventDefault(); toggleFlip(); }
+  else if(e.code === 'ArrowRight'){ e.preventDefault(); $('btn-know').click(); }
+  else if(e.code === 'ArrowLeft'){ e.preventDefault(); $('btn-dont-know').click(); }
 });
 
-/* =============== BAŞLAT =============== */
+/* =====================================================================
+   BAŞLAT
+   ===================================================================== */
 (function init(){
   if(!configured){ showOnly('setup'); return; }
-  if(!window.supabase){ showOnly('loading'); $('screen-loading').textContent='Supabase kütüphanesi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.'; return; }
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  sb.auth.onAuthStateChange((event,session)=>{
-    if(event==='PASSWORD_RECOVERY'){ recoveryMode=true; setTimeout(()=>{ setAuthMode('recovery'); showOnly('auth'); },0); return; }
-    if(event==='SIGNED_OUT'){ setTimeout(leaveApp,0); return; }
-    if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='USER_UPDATED'){
-      if(!session){ setTimeout(()=>{ setAuthMode(recoveryMode?'recovery':'login'); showOnly('auth'); },0); return; }
-      if(recoveryMode){ setTimeout(()=>{ setAuthMode('recovery'); showOnly('auth'); },0); return; }
-      if(event!=='USER_UPDATED') setTimeout(()=>enterApp(session.user),0);
+  if(!window.supabase){
+    showOnly('loading');
+    $('screen-loading').textContent = 'Supabase kütüphanesi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.';
+    return;
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true }
+  });
+
+  // Not: bu callback içinde await ile Supabase çağrısı yapma (kilitlenme riski) → setTimeout
+  sb.auth.onAuthStateChange((event, session)=>{
+    if(event === 'PASSWORD_RECOVERY'){
+      recoveryMode = true;
+      setTimeout(()=>{ setAuthMode('recovery'); showOnly('auth'); }, 0);
+      return;
+    }
+    if(event === 'SIGNED_OUT'){
+      setTimeout(leaveApp, 0);
+      return;
+    }
+    if(event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'USER_UPDATED'){
+      if(!session){
+        setTimeout(()=>{ setAuthMode(recoveryMode ? 'recovery' : 'login'); showOnly('auth'); }, 0);
+        return;
+      }
+      if(recoveryMode){
+        setTimeout(()=>{ setAuthMode('recovery'); showOnly('auth'); }, 0);
+        return;
+      }
+      if(event !== 'USER_UPDATED') setTimeout(()=>enterApp(session.user), 0);
     }
   });
-  setAuthMode('login'); setSync();
+  setAuthMode('login');
+  setSync();
 })();
 </script>
 </body>
