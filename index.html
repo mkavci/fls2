@@ -2030,7 +2030,7 @@ function startGameMenu(){
   gStop();
   gameBody.innerHTML=`<div class="hint" style="text-align:center">Kapsam: <b>${escapeHtml(scopeName())}</b> · ${getScopedWords().length} kelime</div>
   <div class="game-grid">
-    <button type="button" class="game-card" data-g="flash"><b>⚡ Hızlı Tur</b><span>Anlam + ilk harf gelir, 3 sn düşün, cevap açılır. Bilmediklerin geri döner.</span></button>
+    <button type="button" class="game-card" data-g="flash"><b>⚡ Hızlı Tur</b><span>Anlam + ilk harf gelir, 5 sn düşün, cevap açılır. Bilmediklerin sıranın sonuna gider.</span></button>
     <button type="button" class="game-card" data-g="match"><b>🧩 Eşleştirme</b><span>6 İngilizce + 6 Türkçe kart; çiftleri bul. Süre ve hata sayılır.</span></button>
   </div>
   <div class="sheet-tip" style="text-align:center">Oyun sonuçları yalnızca bu ekranda görünür, kaydedilmez.</div>`;
@@ -2065,8 +2065,8 @@ function flashShow(){
     </div>
     <div class="write-actions"><button type="button" class="secondary" id="g-menu">Çık</button></div>`;
   const bar=$('g-bar');
-  setTimeout(()=>{ bar.style.transition='width 3s linear'; bar.style.width='0%'; },30);
-  gTimer=setTimeout(flashReveal,3000);
+  setTimeout(()=>{ bar.style.transition='width 5s linear'; bar.style.width='0%'; },30);
+  gTimer=setTimeout(flashReveal,5000);
   $('g-card').onclick=()=>{ if(!gm.shown){ clearTimeout(gTimer); flashReveal(); } };
   $('g-auto').onchange=e=>{ gAuto=e.target.checked; };
   $('g-yes').onclick=()=>flashAnswer(true);
@@ -2085,7 +2085,7 @@ function flashAnswer(ok){
   const w=gm.q.shift();
   if(ok!==null){
     if(!gm.first.has(w.id)) gm.first.set(w.id,ok);
-    if(!ok){ gm.miss.add(w.id); gm.q.splice(Math.min(4,gm.q.length),0,w); }
+    if(!ok){ gm.miss.add(w.id); gm.q.push(w); }
   }
   flashShow();
 }
