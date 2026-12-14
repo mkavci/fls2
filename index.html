@@ -10,7 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>try{var __t=localStorage.getItem('kk_theme');if(__t)document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
 <style>
-:root{ color-scheme:dark; --bg:#090D1A; --surface:#121936; --surface2:#1B2450; --line:rgba(255,255,255,.09); --text:#EEF0FF; --muted:#8F98C4; --muted2:#6B74A0; --accent:#7C6CFF; --accent2:#38BDF8; --hi:#FFC76B; --grad:linear-gradient(135deg,#5B6CFF,#7C5CF0); --on-accent:#fff; --glow1:rgba(124,108,255,.22); --glow2:rgba(56,189,248,.13); --ring:rgba(124,108,255,.25); --fab-shadow:rgba(91,108,255,.5); --topbar:rgba(9,13,26,.6); --navbg:rgba(22,30,66,.88); --scrim:rgba(4,6,14,.6); --ov1:rgba(255,255,255,.07); --ov2:rgba(255,255,255,.13); --th:#243063; --def:#B6BDE3; --exc:#9AA3D0; --front-bg:radial-gradient(120% 90% at 0% 0%,#2C3A80 0%,transparent 60%),linear-gradient(160deg,#1B2450,#10163A); --front-border:rgba(255,255,255,.12); --front-sub:#CBD1F5; --front-line:rgba(255,255,255,.14); --back-bg:linear-gradient(150deg,#F1EFFF,#D5CFFF); --back-text:#1B1745; --back-sub:rgba(27,23,69,.65); --back-line:rgba(27,23,69,.25); --ok:#2DD4A0; --bad:#FF6B81; --on-ok:#04261c; --shadow:rgba(0,0,0,.6); --pbar:linear-gradient(90deg,#38BDF8,#7C6CFF);
+:root{ color-scheme:dark; --bg:#090D1A; --surface:#121936; --surface2:#1B2450; --line:rgba(255,255,255,.09); --text:#EEF0FF; --muted:#8F98C4; --muted2:#6B74A0; --accent:#7C6CFF; --accent2:#38BDF8; --hi:#FFC76B; --grad:linear-gradient(135deg,#5B6CFF,#7C5CF0); --on-accent:#fff; --glow1:rgba(124,108,255,.22); --glow2:rgba(56,189,248,.13); --ring:rgba(124,108,255,.25); --fab-shadow:var(--fab-shadow); --topbar:rgba(9,13,26,.6); --navbg:rgba(22,30,66,.88); --scrim:rgba(4,6,14,.6); --ov1:rgba(255,255,255,.07); --ov2:rgba(255,255,255,.13); --th:#243063; --def:#B6BDE3; --exc:#9AA3D0; --front-bg:radial-gradient(120% 90% at 0% 0%,#2C3A80 0%,transparent 60%),linear-gradient(160deg,#1B2450,#10163A); --front-border:rgba(255,255,255,.12); --front-sub:#CBD1F5; --front-line:rgba(255,255,255,.14); --back-bg:linear-gradient(150deg,#F1EFFF,#D5CFFF); --back-text:#1B1745; --back-sub:rgba(27,23,69,.65); --back-line:rgba(27,23,69,.25); --ok:#2DD4A0; --bad:#FF6B81; --on-ok:#04261c; --shadow:rgba(0,0,0,.6); --pbar:linear-gradient(90deg,#38BDF8,#7C6CFF);
   --teal:var(--accent); --paper:var(--text); --ink:var(--bg); --ink-soft:var(--surface);
   --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
@@ -205,7 +205,7 @@ body.sheet-open{ overflow:hidden; }
 .study-head{ display:flex; align-items:center; gap:8px; margin:0 0 10px; }
 .study-head .hint{ margin:0; flex:1; min-width:0; text-align:left; }
 .study-tools{ display:flex; gap:6px; }
-.btn-shuffle{ background:var(--surface); color:var(--muted); border:1px solid var(--line); border-radius:50%; width:38px; height:38px; padding:0; font-size:15px; cursor:pointer; position:relative; }
+.btn-shuffle{ background:var(--surface); color:var(--muted); border:1px solid var(--line); border-radius:50%; width:38px; height:38px; padding:0; font-size:15px; cursor:pointer; }
 .kbd-hint{ margin-top:14px; font-size:12px; color:var(--muted); opacity:.7; }
 @media (hover:none){ .kbd-hint{ display:none; } }
 
@@ -289,18 +289,47 @@ body.sheet-open{ overflow:hidden; }
   background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%); }
 .swatches .sw.on{ border-color:var(--text); box-shadow:0 0 0 2px var(--surface2); transform:scale(1.08); }
 .menu{ width:270px; }
-
-/* Yeni: sayaç, tekrar listesi, notlar */
-.nbadge{ position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; border-radius:9px; background:var(--hi); color:#111; font-size:11px; font-weight:700; display:grid; place-items:center; padding:0 4px; }
-#btn-review.on{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
-.dchart{ display:flex; align-items:flex-end; gap:6px; height:56px; }
-.dchart div{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; font-size:10px; color:var(--muted); gap:2px; }
-.dchart i{ display:block; width:100%; border-radius:4px; background:var(--pbar); }
-.note-item{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--surface2); border-radius:12px; margin-top:8px; }
-.note-item .nt{ flex:1; font-weight:700; overflow-wrap:anywhere; }
-.note-item button{ border:none; border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer; }
-.note-item .conv{ background:var(--grad); color:var(--on-accent); }
-.note-item .del{ background:none; color:var(--bad); }
+#daily-box{ display:flex; flex-direction:column; gap:8px; }
+.week{ display:flex; gap:6px; align-items:flex-end; height:62px; }
+.wk{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; height:100%; }
+.wk i{ width:100%; border-radius:5px; background:var(--ov2); }
+.wk.today i{ background:var(--pbar); }
+.wk span{ font-size:10px; color:var(--muted); } .wk em{ font-style:normal; font-size:10px; color:var(--text); min-height:12px; }
+.btn-shuffle.on{ color:var(--hi); border-color:var(--hi); }
+.btn-shuffle:disabled{ opacity:.4; }
+.star-btn{ background:none; border:none; font-size:19px; color:var(--muted2); cursor:pointer; padding:6px 4px; }
+.star-btn.on{ color:var(--hi); }
+.deck-chip[data-deck="__extra"]{ border-color:rgba(255,199,107,.4); }
+#note-fab{ position:fixed; z-index:35; left:18px; bottom:calc(88px + env(safe-area-inset-bottom)); width:48px; height:48px; border-radius:50%;
+  background:var(--surface2); color:var(--hi); border:1px solid var(--line); font-size:20px; cursor:pointer; box-shadow:0 8px 22px var(--shadow); }
+.notes-box{ background:var(--surface); border:1px solid var(--line); border-radius:16px; margin-bottom:14px; overflow:hidden; }
+.notes-head{ width:100%; display:flex; align-items:center; gap:10px; background:none; border:none; color:var(--text); padding:13px 16px; font-size:14px; font-weight:600; cursor:pointer; text-align:left; }
+.notes-head span{ flex:1; } .notes-head b{ background:var(--hi); color:#1a1200; border-radius:999px; font-size:12px; padding:1px 9px; }
+.notes-head i{ font-style:normal; color:var(--muted); transition:transform .2s; } .notes-box.open .notes-head i{ transform:rotate(180deg); }
+.note-item{ display:flex; align-items:center; gap:8px; padding:10px 16px; border-top:1px solid var(--line); }
+.n-main{ flex:1; min-width:0; } .n-main b{ display:block; font-size:15px; }
+.n-main span{ display:block; font-size:12.5px; color:var(--muted); font-style:italic; margin-top:2px; }
+.n-make{ background:var(--grad); color:var(--on-accent); border:none; border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.n-del{ background:none; border:none; color:var(--bad); font-size:15px; padding:6px; cursor:pointer; }
+.game-grid{display:grid;gap:12px;margin:14px 0}
+.game-card{text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer}
+.game-card b{display:block;font-size:17px;margin-bottom:6px}
+.game-card span{font-size:13px;color:var(--muted);line-height:1.5}
+.g-card{background:var(--front-bg);border:1px solid var(--front-border);border-radius:24px;padding:28px 20px;text-align:center;margin:12px 0 16px;min-height:260px;cursor:pointer}
+.g-meaning{font-size:clamp(26px,7vw,36px);font-weight:800;line-height:1.2}
+.g-hint{margin-top:16px;font-size:24px;letter-spacing:3px;color:var(--accent2);font-weight:700;white-space:pre-wrap;font-family:ui-monospace,monospace}
+.g-timer{height:5px;background:var(--ov1);border-radius:5px;overflow:hidden;margin:18px 0}
+.g-timer i{display:block;height:100%;background:var(--pbar)}
+.g-answer{font-size:30px;font-weight:800;color:var(--hi)}
+.g-card .exs{margin-top:12px;font-size:15px}
+.g-card .exs i{display:block}
+.g-card .exs span{color:var(--muted);font-size:13px}
+.test-progress label{cursor:pointer}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.m-tile{min-height:64px;background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:14px;padding:10px;font-size:15px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.m-tile.sel{border-color:var(--accent2);background:var(--surface2)}
+.m-tile.done{background:var(--ok);color:var(--on-ok);opacity:.35;pointer-events:none}
+.m-tile.bad{background:var(--bad);color:#fff}
 </style>
 </head>
 <body>
@@ -359,9 +388,7 @@ body.sheet-open{ overflow:hidden; }
           <div class="menu-email" id="user-email"></div>
           <span class="sync" id="sync"><i></i><b>Senkronize</b></span>
           <div class="tally" id="tally">0 kelime</div>
-          <div class="menu-sec"><span>Bugün</span><b id="daily-today"></b></div>
-          <div class="menu-sec"><span>Son 7 gün</span><b id="daily-total"></b></div>
-          <div class="dchart" id="daily-chart"></div>
+          <div id="daily-box"></div>
           <div class="menu-sec"><span>Tema</span><b id="theme-name"></b></div>
           <div class="swatches" id="swatches"></div>
           <button type="button" id="btn-logout">Çıkış yap</button>
@@ -383,20 +410,18 @@ body.sheet-open{ overflow:hidden; }
       <button data-view="test"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Test</button>
       <button data-view="write"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Yaz</button>
       <button data-view="import"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Aktar</button>
+    <button data-view="game"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10v5M4.5 12.5h5M15.5 11h.01M18 14h.01"/></svg>Oyun</button>
     </nav>
     <button type="button" id="fab" aria-label="Yeni kart ekle">+</button>
+    <button type="button" id="note-fab" aria-label="Bilmediğim kelimeyi not al" hidden>✎</button>
     <div id="sheet-bg" hidden></div>
-
-    <!-- NOT PANELİ -->
-    <div class="add-form" id="note-sheet">
-      <div class="sheet-head"><b>Bilmediğim kelimeler</b><button type="button" id="note-close" aria-label="Kapat">✕</button></div>
-      <form id="note-form" style="display:flex;gap:8px" autocomplete="off">
-        <input type="text" id="note-input" placeholder="Tanımadığın kelime…" maxlength="200" autocapitalize="off" spellcheck="false">
-        <button type="submit" class="btn-primary" style="width:auto;padding:0 18px">Ekle</button>
-      </form>
-      <div id="note-list"></div>
-      <div class="sheet-tip">"Karta çevir" ile anlamını yazıp desteye kaydedebilirsin.</div>
-    </div>
+    <form class="add-form" id="note-form" autocomplete="off">
+      <div class="sheet-head"><b>Kelime notu</b><button type="button" id="note-close" aria-label="Kapat">✕</button></div>
+      <input type="text" id="note-term" placeholder="Bilmediğim kelime" maxlength="200" required autocapitalize="off" spellcheck="false">
+      <input type="text" id="note-ctx" placeholder="Geçtiği cümle (opsiyonel)" maxlength="500">
+      <div class="sheet-tip">Not Kartlar sekmesinde "Bilmediğim kelimeler" bölümünde birikir, oradan kart yapabilirsin.</div>
+      <button type="submit" class="btn-primary">Notu kaydet</button>
+    </form>
 
     <div class="deck-bar" id="deck-bar"></div>
 
@@ -419,15 +444,18 @@ body.sheet-open{ overflow:hidden; }
         <button id="btn-export" title="Dışa aktar" aria-label="Dışa aktar">⬇</button>
       </div>
 
+      <div class="notes-box" id="notes-box" hidden>
+        <button type="button" class="notes-head" id="notes-head"><span>📝 Bilmediğim kelimeler</span><b id="notes-count">0</b><i>▾</i></button>
+        <div class="notes-list" id="notes-list" hidden></div>
+      </div>
       <div class="word-list" id="word-list"></div>
     </section>
 
     <!-- STUDY VIEW -->
     <section class="view" id="view-study">
       <div class="study-wrap">
-        <div class="study-head"><div class="hint" id="study-position">-</div><div class="study-tools"><button class="btn-shuffle" id="btn-review" title="Tekrar listesine ekle" aria-label="Tekrar listesine ekle">🔖</button><button class="btn-shuffle" data-notes title="Notlar" aria-label="Notlar">📝<b class="nbadge" hidden></b></button><button class="btn-shuffle" id="btn-shuffle" title="Karıştır" aria-label="Karıştır">🔀</button><button class="btn-shuffle" id="btn-reset-progress" title="Sıfırla" aria-label="İlerlemeyi sıfırla">↺</button></div></div>
+        <div class="study-head"><div class="hint" id="study-position">-</div><div class="study-tools"><button class="btn-shuffle" id="btn-extra" title="Ekstra çalış" aria-label="Ekstra çalışmaya ekle">☆</button><button class="btn-shuffle" id="btn-shuffle" title="Karıştır" aria-label="Karıştır">🔀</button><button class="btn-shuffle" id="btn-reset-progress" title="Sıfırla" aria-label="İlerlemeyi sıfırla">↺</button></div></div>
         <div class="progress-bar" style="margin-bottom:18px"><div class="progress-bar-fill" id="study-progress-fill" style="width:0%"></div></div>
-        <div class="hint" id="daily-line" style="margin:-6px 0 12px"></div>
         <div class="card-stage">
           <div class="flashcard" id="flashcard">
             <div class="face front"><span class="tag">Kelime</span><button type="button" class="spk spk-card" id="card-spk" aria-label="Seslendir" hidden><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div class="face-in"><div id="card-term"></div><div class="ipa" id="card-ipa" hidden></div><div class="ex-box" id="card-exf" hidden></div></div><span class="tap">Çevirmek için dokun</span></div>
@@ -451,6 +479,8 @@ body.sheet-open{ overflow:hidden; }
     <section class="view" id="view-write">
       <div id="write-body"></div>
     </section>
+
+    <section class="view" id="view-game"><div id="game-body"></div></section>
 
     <!-- IMPORT VIEW -->
     <section class="view" id="view-import">
@@ -512,7 +542,8 @@ let activeDeckId = 'all';
 let editingId = null;
 let recoveryMode = /type=recovery/.test(location.hash);
 let channel = null;
-let modeStatsOk = true;
+let modeStatsOk = true, extraOk = true, notesOk = true, dailyOk = true;
+let notes = [], daily = {}, pendingNoteId = null, dailyTimer = null;
 let entering = false;
 let migrateDismissed = false;
 
@@ -593,10 +624,15 @@ function exHtml(ex, term){
   }
   return e;
 }
-function deckName(id){ if(id==='review') return 'Tekrar'; const d = decks.find(x=>x.id===id); return d ? d.name : 'Genel'; }
-function getScopedWords(){ return activeDeckId === 'all' ? words : activeDeckId === 'review' ? words.filter(w=>reviewSet.has(w.id)) : words.filter(w=>w.deckId === activeDeckId); }
+function deckName(id){ const d = decks.find(x=>x.id===id); return d ? d.name : 'Genel'; }
+function getScopedWords(){
+  if(activeDeckId === 'all') return words;
+  if(activeDeckId === '__extra') return words.filter(w=>w.extra);
+  return words.filter(w=>w.deckId === activeDeckId);
+}
+function scopeName(){ return activeDeckId === 'all' ? 'Tümü' : activeDeckId === '__extra' ? 'Ekstra' : deckName(activeDeckId); }
 const mapDeck = r => ({ id:r.id, name:r.name });
-const mapWord = r => ({ id:r.id, term:r.term, def:r.definition, deckId:r.deck_id, learned:!!r.learned, correct:r.correct||0, wrong:r.wrong||0, ex:r.example||'', exTr:r.example_tr||'', tc:r.test_correct||0, tw:r.test_wrong||0, wc:r.write_correct||0, ww:r.write_wrong||0 });
+const mapWord = r => ({ id:r.id, term:r.term, def:r.definition, deckId:r.deck_id, learned:!!r.learned, correct:r.correct||0, wrong:r.wrong||0, ex:r.example||'', exTr:r.example_tr||'', extra:!!r.extra, tc:r.test_correct||0, tw:r.test_wrong||0, wc:r.write_correct||0, ww:r.write_wrong||0 });
 
 let toastTimer = null;
 function toast(msg, isErr){
@@ -791,14 +827,15 @@ async function loadAll(){
   const [d, w] = await Promise.all([fetchAll('decks'), fetchAll('words')]);
   decks = d.map(mapDeck);
   { const seen = new Set(); words = w.map(mapWord).filter(x=>!seen.has(x.id) && seen.add(x.id)); }
-  if(w.length) modeStatsOk = ('test_correct' in w[0]);
+  if(w.length){ modeStatsOk = ('test_correct' in w[0]); extraOk = ('extra' in w[0]); }
   if(decks.length === 0){
     const first = { id: uid(), name: 'Genel' };
     const { error } = await sb.from('decks').insert({ id:first.id, user_id:user.id, name:first.name });
     if(error) throw error;
     decks = [first];
   }
-  if(activeDeckId !== 'all' && activeDeckId !== 'review' && !decks.find(x=>x.id===activeDeckId)) activeDeckId = 'all';
+  if(activeDeckId !== 'all' && activeDeckId !== '__extra' && !decks.find(x=>x.id===activeDeckId)) activeDeckId = 'all';
+  await loadAux();
 }
 
 let lastRefresh = 0;
@@ -943,7 +980,7 @@ $('btn-migrate').addEventListener('click', async ()=>{
    ===================================================================== */
 const tabButtons = document.querySelectorAll('nav.tabs button');
 const views = {
-  list: $('view-list'), study: $('view-study'), test: $('view-test'), write: $('view-write'), import: $('view-import')
+  list: $('view-list'), study: $('view-study'), test: $('view-test'), write: $('view-write'), import: $('view-import'), game: $('view-game')
 };
 tabButtons.forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -954,7 +991,8 @@ tabButtons.forEach(btn=>{
     if(btn.dataset.view === 'study') startStudy();
     if(btn.dataset.view === 'test') startTest();
     if(btn.dataset.view === 'write') startWrite();
-    $('fab').hidden = btn.dataset.view !== 'list'; openSheet(false); window.scrollTo(0,0);
+    gStop(); if(btn.dataset.view === 'game') startGameMenu();
+    $('fab').hidden = btn.dataset.view !== 'list'; $('note-fab').hidden = !['study','test','write'].includes(btn.dataset.view); openSheet(false); window.scrollTo(0,0);
     if(btn.dataset.view === 'import') renderImportDeckSelect();
   });
 });
@@ -972,8 +1010,7 @@ function renderAll(soft){
 const deckBarEl = $('deck-bar');
 function renderDeckBar(){
   let html = `<div class="deck-chip ${activeDeckId==='all'?'active':''}" data-deck="all">Tümü <span class="count">${words.length}</span></div>`;
-  { const rc = words.filter(w=>reviewSet.has(w.id)).length;
-    if(rc || activeDeckId==='review') html += `<div class="deck-chip ${activeDeckId==='review'?'active':''}" data-deck="review">🔖 Tekrar <span class="count">${rc}</span></div>`; }
+  html += `<div class="deck-chip ${activeDeckId==='__extra'?'active':''}" data-deck="__extra">⭐ Ekstra <span class="count">${words.filter(w=>w.extra).length}</span></div>`;
   decks.forEach(d=>{
     const count = words.filter(w=>w.deckId===d.id).length;
     html += `
@@ -983,7 +1020,6 @@ function renderDeckBar(){
         ${decks.length > 1 ? `<button class="icon-btn" data-action="delete" data-deck="${d.id}" title="Desteyi sil">✕</button>` : ''}
       </div>`;
   });
-  html += `<button type="button" class="deck-chip-add" data-notes>📝 Notlar${notes.length ? ' ('+notes.length+')' : ''}</button>`;
   html += `<button class="deck-chip-add" id="btn-add-deck">+ Yeni Deste</button>`;
   deckBarEl.innerHTML = html;
 
@@ -993,6 +1029,7 @@ function renderDeckBar(){
       activeDeckId = chip.dataset.deck;
       renderDeckBar(); renderList(); renderAddFormDeckOptions();
       if(views.write.classList.contains('active')) startWrite();
+      if(views.game.classList.contains('active')) startGameMenu();
     });
   });
 
@@ -1072,8 +1109,7 @@ $('add-form').addEventListener('submit', async e=>{
   if(dup && !confirm(`"${dup.term}" zaten var (${deckName(dup.deckId)}: ${dup.def}). Yine de eklensin mi?`)) return;
   const w = { id: uid(), term, def, deckId: $('input-deck').value, learned:false, correct:0, wrong:0, ex, exTr };
   words.push(w);
-  notes = notes.filter(n=>normKey(n.term)!==normKey(term)); saveNotes(); renderNotes();
-  termInput.value = ''; defInput.value = ''; $('input-ex').value = ''; $('input-extr').value = ''; termInput.focus(); toast('Kart eklendi');
+  termInput.value = ''; defInput.value = ''; $('input-ex').value = ''; $('input-extr').value = ''; termInput.focus(); toast('Kart eklendi'); afterCardAdded(term);
   renderDeckBar(); renderList();
   await run(
     ()=>sb.from('words').insert({ id:w.id, user_id:user.id, deck_id:w.deckId, term:w.term, definition:w.def, example:w.ex||null, example_tr:w.exTr||null }),
@@ -1102,7 +1138,7 @@ function renderList(){
   }
 
   if(scoped.length === 0){
-    const emptyText = query ? 'Aramanla eşleşen kelime yok.' : (activeDeckId==='all' ? 'Henüz kelime yok. Sağ alttaki + ile ilk kartını ekle.' : 'Bu destede henüz kelime yok.');
+    const emptyText = query ? 'Aramanla eşleşen kelime yok.' : (activeDeckId==='all' ? 'Henüz kelime yok. Sağ alttaki + ile ilk kartını ekle.' : activeDeckId==='__extra' ? 'Ekstra çalışılacak kart yok. Çalış ekranındaki ☆ ile zorlandığın kartları buraya ekleyebilirsin.' : 'Bu destede henüz kelime yok.');
     wordListEl.innerHTML = `<div class="empty-note">${emptyText}</div>`;
     return;
   }
@@ -1131,11 +1167,12 @@ function renderList(){
     return `
     <div class="word-item ${w.learned ? 'learned' : ''}">
       <div class="meta">
-        <div class="term">${escapeHtml(w.term)}<button type="button" class="spk sm" data-say="${escapeHtml(w.term)}" aria-label="Seslendir"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button> ${activeDeckId==='all' ? `<span class="deck-label">· ${escapeHtml(deckName(w.deckId))}</span>` : ''}</div>
+        <div class="term">${escapeHtml(w.term)}<button type="button" class="spk sm" data-say="${escapeHtml(w.term)}" aria-label="Seslendir"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button> ${(activeDeckId==='all'||activeDeckId==='__extra') ? `<span class="deck-label">· ${escapeHtml(deckName(w.deckId))}</span>` : ''}</div>
         <div class="def">${escapeHtml(splitDef(w.def).main)}${splitDef(w.def).note ? `<div class="def-note-l">${escapeHtml(splitDef(w.def).note)}</div>` : ''}</div>
         ${w.ex ? `<div class="ex">${exHtml(w.ex, w.term)}${w.exTr ? ` <span class="ex-tr">— ${escapeHtml(w.exTr)}</span>` : ''}</div>` : (w.exTr ? `<div class="ex-tr">${escapeHtml(w.exTr)}</div>` : '')}
       </div>
       <div class="status">${w.learned ? 'öğrenildi' : 'çalışılıyor'}</div>
+      <button class="star-btn ${w.extra?'on':''}" data-id="${w.id}" title="Ekstra çalış" aria-label="Ekstra çalış">${w.extra?'★':'☆'}</button>
       <button class="edit-btn" data-id="${w.id}" title="Düzenle">✎</button>
       <button class="del" data-id="${w.id}" title="Sil">✕</button>
     </div>`;
@@ -1181,8 +1218,131 @@ function renderList(){
 $('search-input').addEventListener('input', ()=>{ $('search-clear').hidden = !$('search-input').value; renderList(); });
 $('search-clear').addEventListener('click', ()=>{ const i = $('search-input'); i.value = ''; $('search-clear').hidden = true; renderList(); i.focus(); });
 
+/* ---------- Günlük sayaç ---------- */
+function dayKey(off){
+  const d = new Date(); d.setDate(d.getDate() + (off||0));
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function renderDaily(){
+  const el = $('daily-box'); if(!el) return;
+  const names = ['Pz','Pt','Sa','Ça','Pe','Cu','Ct'];
+  const items = []; let max = 1;
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = dayKey(-i), n = daily[k] || 0; max = Math.max(max, n);
+    items.push({ k, n, l:names[d.getDay()], today:i===0 });
+  }
+  el.innerHTML = `<div class="menu-sec"><span>Bugün çalışılan</span><b>${daily[dayKey()]||0} kart</b></div>
+    <div class="week">${items.map(x=>`<div class="wk ${x.today?'today':''}" title="${x.k}: ${x.n}"><em>${x.n||''}</em><i style="height:${Math.max(4, x.n/max*30)}px"></i><span>${x.l}</span></div>`).join('')}</div>`;
+}
+function bumpDaily(){
+  if(!user) return;
+  const k = dayKey(); daily[k] = (daily[k]||0) + 1;
+  try{ localStorage.setItem('kk_daily_'+user.id, JSON.stringify(daily)); }catch(e){}
+  renderDaily();
+  if(!dailyOk) return;
+  clearTimeout(dailyTimer); dailyTimer = setTimeout(flushDaily, 1500);
+}
+async function flushDaily(){
+  clearTimeout(dailyTimer); dailyTimer = null;
+  if(!user || !dailyOk) return;
+  const k = dayKey();
+  try{ await sb.from('daily_stats').upsert({ user_id:user.id, day:k, studied:daily[k]||0 }, { onConflict:'user_id,day' }); }catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && dailyTimer) flushDaily(); });
+window.addEventListener('pagehide', ()=>{ if(dailyTimer) flushDaily(); });
+
+/* ---------- Ek veriler: günlük sayaç ve notlar ---------- */
+async function loadAux(){
+  try{ daily = JSON.parse(localStorage.getItem('kk_daily_'+user.id) || '{}') || {}; }catch(e){ daily = {}; }
+  try{
+    const r = await sb.from('daily_stats').select('day,studied').gte('day', dayKey(-13));
+    if(r.error) throw r.error;
+    r.data.forEach(x=>{ daily[x.day] = Math.max(daily[x.day]||0, x.studied||0); });
+    dailyOk = true;
+  }catch(e){ dailyOk = false; }
+  try{
+    const r = await sb.from('word_notes').select('*').order('created_at', { ascending:false });
+    if(r.error) throw r.error;
+    notes = r.data.map(x=>({ id:x.id, term:x.term, ctx:x.context||'', created:x.created_at }));
+    notesOk = true;
+  }catch(e){ notesOk = false; notes = []; }
+  renderDaily(); renderNotes();
+}
+
+/* ---------- Ekstra çalış ---------- */
+function curStudyWord(){
+  return studyQueue.length ? (words.find(x=>x.id === studyQueue[studyIndex % studyQueue.length].id) || null) : null;
+}
+function updateExtraBtn(w){
+  const b = $('btn-extra'); if(!b) return;
+  b.textContent = (w && w.extra) ? '★' : '☆';
+  b.classList.toggle('on', !!(w && w.extra));
+  b.disabled = !w;
+}
+function toggleExtra(id){
+  const w = words.find(x=>x.id === id); if(!w) return;
+  if(!extraOk){ toast('Önce SQL güncellemesini çalıştırmalısın (ekstra sütunu eksik)', true); return; }
+  w.extra = !w.extra;
+  toast(w.extra ? '⭐ Ekstra çalışmaya eklendi' : 'Ekstra çalışmadan çıkarıldı');
+  run(()=>sb.from('words').update({ extra:w.extra }).eq('id', w.id), ()=>softRefresh(true));
+  renderDeckBar(); renderList(); updateExtraBtn(curStudyWord());
+}
+$('btn-extra').addEventListener('click', ()=>{ const w = curStudyWord(); if(w) toggleExtra(w.id); });
+wordListEl.addEventListener('click', e=>{ const b = e.target.closest('.star-btn'); if(b) toggleExtra(b.dataset.id); });
+
+/* ---------- Notlar (bilmediğim kelimeler) ---------- */
+function renderNotes(){
+  const box = $('notes-box'); if(!box) return;
+  box.hidden = notes.length === 0;
+  $('notes-count').textContent = notes.length;
+  $('notes-list').innerHTML = notes.map(n=>`
+    <div class="note-item">
+      <div class="n-main"><b>${escapeHtml(n.term)}</b>${n.ctx ? `<span>${escapeHtml(n.ctx)}</span>` : ''}</div>
+      <button type="button" class="n-make" data-act="make" data-id="${n.id}">Kart yap</button>
+      <button type="button" class="n-del" data-act="del" data-id="${n.id}" aria-label="Notu sil">✕</button>
+    </div>`).join('');
+}
+function deleteNote(id){
+  notes = notes.filter(x=>x.id !== id); renderNotes();
+  run(()=>sb.from('word_notes').delete().eq('id', id), ()=>loadAux());
+}
+function afterCardAdded(term){
+  if(!pendingNoteId) return;
+  const n = notes.find(x=>x.id === pendingNoteId);
+  pendingNoteId = null;
+  if(n && normKey(n.term) === normKey(term)) deleteNote(n.id);
+}
+$('notes-head').addEventListener('click', ()=>{ const l = $('notes-list'); l.hidden = !l.hidden; $('notes-box').classList.toggle('open', !l.hidden); });
+$('notes-list').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-act]'); if(!b) return;
+  const n = notes.find(x=>x.id === b.dataset.id); if(!n) return;
+  if(b.dataset.act === 'del'){ deleteNote(n.id); return; }
+  openSheet(true);
+  $('input-term').value = n.term; $('input-ex').value = n.ctx; $('input-def').value = ''; $('input-extr').value = '';
+  pendingNoteId = n.id;
+  setTimeout(()=>$('input-def').focus(), 400);
+});
+$('note-fab').addEventListener('click', ()=>{
+  openSheet(true, noteSheetEl);
+  $('note-term').value = '';
+  const w = views.study.classList.contains('active') ? curStudyWord() : null;
+  $('note-ctx').value = (w && w.ex) ? w.ex.replace(/\*/g,'') : '';
+});
+$('note-close').addEventListener('click', ()=>openSheet(false));
+$('note-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const term = $('note-term').value.trim(), ctx = $('note-ctx').value.trim();
+  if(!term) return;
+  if(!notesOk){ toast('Notlar için önce SQL tablosunu oluşturmalısın', true); return; }
+  const n = { id:uid(), term:term.slice(0,200), ctx:ctx.slice(0,500), created:new Date().toISOString() };
+  notes.unshift(n); renderNotes(); openSheet(false); toast('Not kaydedildi');
+  run(()=>sb.from('word_notes').insert({ id:n.id, user_id:user.id, term:n.term, context:n.ctx || null }), ()=>{ notes = notes.filter(x=>x.id !== n.id); renderNotes(); });
+});
+
 function pushStats(w){
-  if(!w) return; bumpDaily();
+  if(!w) return;
+  bumpDaily();
   const patch = { learned:w.learned, correct:w.correct, wrong:w.wrong };
   if(modeStatsOk) Object.assign(patch, { test_correct:w.tc||0, test_wrong:w.tw||0, write_correct:w.wc||0, write_wrong:w.ww||0 });
   run(()=>sb.from('words').update(patch).eq('id', w.id));
@@ -1201,7 +1361,7 @@ const studyPositionEl = $('study-position');
 const studyProgressFill = $('study-progress-fill');
 
 function startStudy(){
-  studyQueue = shuffle(getScopedWords().filter(w=>activeDeckId==='review' || !w.learned));
+  studyQueue = shuffle(activeDeckId === '__extra' ? getScopedWords().slice() : getScopedWords().filter(w=>!w.learned));
   studyIndex = 0;
   renderStudyCard();
 }
@@ -1230,20 +1390,21 @@ function setCardText(term, def, exFront, exTr, speak){
     backTimer = setTimeout(applyBack, 560);
   } else applyBack();
 }
-function renderStudyCard(){ try{ _rsc(); } finally { updateReviewBtn(); } }
-function _rsc(){
+function renderStudyCard(){
   const scoped = getScopedWords();
   const total = scoped.length;
   const remaining = studyQueue.length;
 
   if(total === 0){
     setCardText('Bu destede kart yok', '', '', '');
+    updateExtraBtn(null);
     studyPositionEl.textContent = 'Kartlarım sekmesinden kelime ekleyerek başla';
     studyProgressFill.style.width = '0%';
     return;
   }
   if(remaining === 0){
     setCardText('🎉 Hepsini bildin!', 'Tebrikler', '', '');
+    updateExtraBtn(null);
     studyPositionEl.textContent = 'Bu destedeki tüm kelimeler öğrenildi olarak işaretlendi';
     studyProgressFill.style.width = '100%';
     return;
@@ -1251,7 +1412,8 @@ function _rsc(){
   const w = studyQueue[studyIndex % studyQueue.length];
   setCardText(w.term, w.def, exHtml(w.ex, w.term), w.exTr, true);
   const learnedCount = total - remaining;
-  studyPositionEl.textContent = `${learnedCount}/${total} öğrenildi · ${remaining} kaldı · ${activeDeckId==='all' ? 'Tümü' : deckName(activeDeckId)}`;
+  studyPositionEl.textContent = `${learnedCount}/${total} öğrenildi · ${remaining} kaldı · Bugün ${daily[dayKey()]||0}`;
+  updateExtraBtn(w);
   studyProgressFill.style.width = (learnedCount/total*100) + '%';
 }
 function toggleFlip(){
@@ -1267,7 +1429,7 @@ $('btn-know').addEventListener('click', ()=>{
   const pos = studyIndex % studyQueue.length;
   const original = words.find(x=>x.id === studyQueue[pos].id);
   if(original){
-    if(activeDeckId!=='review') original.learned = true;
+    if(activeDeckId !== '__extra') original.learned = true;
     original.correct = (original.correct||0) + 1;
     pushStats(original);
   }
@@ -1291,7 +1453,6 @@ $('btn-shuffle').addEventListener('click', ()=>{
   renderStudyCard();
 });
 $('btn-reset-progress').addEventListener('click', async ()=>{
-  if(activeDeckId==='review'){ if(confirm('Tekrar listesi boşaltılsın mı?')){ reviewSet.clear(); saveReview(); activeDeckId='all'; renderAll(); startStudy(); } return; }
   if(!confirm('Bu destedeki kelimelerin "öğrenildi" durumu sıfırlansın mı?')) return;
   const scoped = getScopedWords();
   const ids = scoped.filter(w=>w.learned).map(w=>w.id);
@@ -1406,25 +1567,40 @@ function getPhon(term){
   phonCache.set(k, pr);
   return pr;
 }
-let curAudio = null;
+let curAudio = null, speechUnlocked = false;
+// iOS'ta Chrome/Brave gibi tarayıcılar konuşma motorunu ilk dokunuştan önce açmaz; ilk dokunuşta sessizce "uyandırıyoruz"
+function unlockSpeech(){
+  if(speechUnlocked || !('speechSynthesis' in window)) return;
+  speechUnlocked = true;
+  try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }catch(e){}
+}
+['touchstart','pointerdown','click'].forEach(ev=>document.addEventListener(ev, unlockSpeech, { passive:true }));
 function speak(term){
   const text = String(term).trim();
   if(!text) return;
-  try{ speechSynthesis.cancel(); }catch(e){}
   if(curAudio){ curAudio.pause(); curAudio = null; }
+  const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
   const tts = ()=>{
-    if(!('speechSynthesis' in window)){ toast('Bu tarayıcı seslendirmeyi desteklemiyor', true); return; }
+    if(!synth){ toast('Bu tarayıcı seslendirmeyi desteklemiyor', true); return; }
+    try{
+      // cancel() hemen ardından speak() iOS'ta konuşmayı yutabiliyor; yalnızca konuşuyorsa iptal et
+      if(synth.speaking || synth.pending) synth.cancel();
+      synth.resume();
+    }catch(e){}
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.9;
-    const v = speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang));
+    u.lang = 'en-US'; u.rate = 0.9; u.volume = 1;
+    const v = synth.getVoices().find(v=>/^en[-_]US/i.test(v.lang));
     if(v) u.voice = v;
-    speechSynthesis.speak(u);
+    u.onerror = ev=>{ if(ev.error && ev.error !== 'canceled' && ev.error !== 'interrupted') toast('Ses çalınamadı (' + ev.error + '). Telefon sesini ve sessiz modunu kontrol et.', true); };
+    synth.speak(u);
   };
   const cached = phonStore[cleanTerm(text).toLowerCase()];
   if(cached && cached.audio){
     const a = new Audio(cached.audio); curAudio = a;
+    a.setAttribute('playsinline', '');
     a.onerror = tts;
-    a.play().catch(tts);
+    const pr = a.play();
+    if(pr && pr.catch) pr.catch(tts);
   } else tts();
 }
 cardSpk.addEventListener('click', e=>{ e.stopPropagation(); speak(cardSpk.dataset.say); });
@@ -1591,7 +1767,7 @@ function renderWrite(){
   writeBody.innerHTML = `
     <div class="write-wrap">
       ${statsPanel('write')}
-      <div class="test-progress">Soru ${writeIndex+1} / ${writeQueue.length} · Doğru: ${writeScore} · ${activeDeckId==='all' ? 'Tümü' : escapeHtml(deckName(activeDeckId))}</div>
+      <div class="test-progress">Soru ${writeIndex+1} / ${writeQueue.length} · Doğru: ${writeScore} · ${escapeHtml(scopeName())}</div>
       <div class="write-prompt">${escapeHtml(splitDef(w.def).main)}</div>${splitDef(w.def).note ? `<div class="write-sub" style="margin-top:-2px">${escapeHtml(splitDef(w.def).note)}</div>` : ''}
       <div class="write-sub">İngilizcesini yaz</div>
       <input type="text" class="write-input" id="write-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="...">
@@ -1647,7 +1823,7 @@ $('btn-export').addEventListener('click', ()=>{
   const scoped = getScopedWords();
   if(scoped.length === 0){ alert('Dışa aktarılacak kelime yok.'); return; }
   const format = $('export-format').value;
-  const scopeLabel = activeDeckId === 'all' ? 'Tumu' : deckName(activeDeckId);
+  const scopeLabel = activeDeckId === 'all' ? 'Tumu' : activeDeckId === '__extra' ? 'Ekstra' : deckName(activeDeckId);
   const safeName = scopeLabel.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]+/g, '_');
   const aoa = [['Kelime','Anlam','Örnek Cümle','Örnek Çeviri','Durum']].concat(
     scoped.map(w=>[w.term, w.def, w.ex||'', w.exTr||'', w.learned ? 'öğrenildi' : 'çalışılıyor'])
@@ -1842,6 +2018,148 @@ $('btn-do-import').addEventListener('click', async ()=>{
 /* =====================================================================
    KLAVYE KISAYOLLARI (Çalış modu)
    ===================================================================== */
+/* ===== OYUN ===== */
+const gameBody=$('game-body');
+let gm=null, gTimer=null, gAuto=false;
+const SPK='<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function gStop(){ clearTimeout(gTimer); clearInterval(gTimer); gTimer=null; }
+function fmtSec(ms){ const s=Math.round(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function hintOf(t){ return cleanTerm(t).split('').map((c,i)=>i===0?c.toUpperCase():(/[A-Za-z]/.test(c)?'_':c)).join(' '); }
+
+function startGameMenu(){
+  gStop();
+  gameBody.innerHTML=`<div class="hint" style="text-align:center">Kapsam: <b>${escapeHtml(scopeName())}</b> · ${getScopedWords().length} kelime</div>
+  <div class="game-grid">
+    <button type="button" class="game-card" data-g="flash"><b>⚡ Hızlı Tur</b><span>Anlam + ilk harf gelir, 3 sn düşün, cevap açılır. Bilmediklerin geri döner.</span></button>
+    <button type="button" class="game-card" data-g="match"><b>🧩 Eşleştirme</b><span>6 İngilizce + 6 Türkçe kart; çiftleri bul. Süre ve hata sayılır.</span></button>
+  </div>
+  <div class="sheet-tip" style="text-align:center">Oyun sonuçları yalnızca bu ekranda görünür, kaydedilmez.</div>`;
+  gameBody.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>b.dataset.g==='flash'?flashStart():matchStart());
+}
+
+/* --- Hızlı Tur --- */
+function flashStart(list){
+  const q=shuffle(list||getScopedWords());
+  if(!q.length){ gameBody.innerHTML='<div class="empty-note">Bu kapsamda kelime yok.</div>'; return; }
+  gm={q,total:q.length,first:new Map(),miss:new Set(),n:0,t0:Date.now(),shown:false};
+  flashShow();
+}
+function flashShow(){
+  gStop();
+  if(!gm.q.length) return flashEnd();
+  gm.shown=false; gm.n++;
+  const w=gm.q[0], sd=splitDef(w.def), done=gm.total-gm.q.length;
+  gameBody.innerHTML=`
+    <div class="progress-bar"><div class="progress-bar-fill" style="width:${done/gm.total*100}%"></div></div>
+    <div class="test-progress">${done}/${gm.total} · kalan ${gm.q.length} · <label><input type="checkbox" id="g-auto" ${gAuto?'checked':''}> otomatik geç</label></div>
+    <div class="g-card" id="g-card">
+      <div class="g-meaning">${escapeHtml(sd.main)}</div>
+      ${sd.note?`<div class="write-sub">${escapeHtml(sd.note)}</div>`:''}
+      <div class="g-hint">${escapeHtml(hintOf(w.term))}</div>
+      <div class="g-timer"><i id="g-bar" style="width:100%"></i></div>
+      <div id="g-ans"></div>
+    </div>
+    <div class="study-controls" id="g-btns" hidden>
+      <button type="button" class="btn-no" id="g-no">✗ Bilmedim</button>
+      <button type="button" class="btn-yes" id="g-yes">✓ Bildim</button>
+    </div>
+    <div class="write-actions"><button type="button" class="secondary" id="g-menu">Çık</button></div>`;
+  const bar=$('g-bar');
+  setTimeout(()=>{ bar.style.transition='width 3s linear'; bar.style.width='0%'; },30);
+  gTimer=setTimeout(flashReveal,3000);
+  $('g-card').onclick=()=>{ if(!gm.shown){ clearTimeout(gTimer); flashReveal(); } };
+  $('g-auto').onchange=e=>{ gAuto=e.target.checked; };
+  $('g-yes').onclick=()=>flashAnswer(true);
+  $('g-no').onclick=()=>flashAnswer(false);
+  $('g-menu').onclick=startGameMenu;
+}
+function flashReveal(){
+  if(gm.shown) return; gm.shown=true;
+  const w=gm.q[0];
+  $('g-bar').style.width='0%';
+  $('g-ans').innerHTML=`<div class="g-answer">${escapeHtml(w.term)}<button type="button" class="spk sm" data-say="${escapeHtml(w.term)}" aria-label="Seslendir">${SPK}</button></div>${exampleHtml(w)}`;
+  if(gAuto) gTimer=setTimeout(()=>flashAnswer(null),2500); else $('g-btns').hidden=false;
+}
+function flashAnswer(ok){
+  gStop();
+  const w=gm.q.shift();
+  if(ok!==null){
+    if(!gm.first.has(w.id)) gm.first.set(w.id,ok);
+    if(!ok){ gm.miss.add(w.id); gm.q.splice(Math.min(4,gm.q.length),0,w); }
+  }
+  flashShow();
+}
+function flashEnd(){
+  gStop();
+  const f=[...gm.first.values()], c=f.filter(Boolean).length;
+  const miss=words.filter(w=>gm.miss.has(w.id));
+  gameBody.innerHTML=`<div class="test-result">
+    <div class="hint">${f.length?'İlk denemede bildiğin':'Geçilen kart'}</div>
+    <div class="score">${f.length?`${c} / ${f.length}`:gm.total}</div>
+    <div class="hint">Süre ${fmtSec(Date.now()-gm.t0)}</div>
+    ${miss.length?`<div class="wrong-list"><div class="hint" style="margin-bottom:6px">Zorlandıkların</div>${miss.map(w=>`<div>${escapeHtml(splitDef(w.def).main)} → <b>${escapeHtml(w.term)}</b></div>`).join('')}</div>`:''}
+    <div class="write-actions">
+      ${miss.length?'<button type="button" class="primary" id="g-miss">Zorlandıklarımı tekrar et</button>':''}
+      <button type="button" class="secondary" id="g-again">↺ Baştan</button>
+      <button type="button" class="secondary" id="g-menu">Menü</button>
+    </div></div>`;
+  if(miss.length) $('g-miss').onclick=()=>flashStart(miss);
+  $('g-again').onclick=()=>flashStart();
+  $('g-menu').onclick=startGameMenu;
+}
+
+/* --- Eşleştirme --- */
+function matchStart(){
+  const pool=shuffle(getScopedWords());
+  if(pool.length<2){ gameBody.innerHTML='<div class="empty-note">Eşleştirme için kapsamda en az 2 kelime gerekli.</div>'; return; }
+  gm={pool,page:0,wrong:0,done:0,t0:Date.now()};
+  matchRound();
+}
+function matchRound(){
+  gStop();
+  const part=gm.pool.slice(gm.page*6,gm.page*6+6);
+  if(!part.length) return matchEnd();
+  gm.left=part.length; gm.sel=null; gm.lock=false;
+  const tiles=shuffle(part.flatMap(w=>[{id:w.id,s:'en',t:w.term},{id:w.id,s:'tr',t:splitDef(w.def).main}]));
+  gameBody.innerHTML=`
+    <div class="test-progress"><span id="m-time">${fmtSec(Date.now()-gm.t0)}</span> · Hata: <span id="m-wrong">${gm.wrong}</span> · Çift: ${gm.done}/${gm.pool.length}</div>
+    <div class="m-grid">${tiles.map((x,i)=>`<button type="button" class="m-tile" data-i="${i}">${escapeHtml(x.t)}</button>`).join('')}</div>
+    <div class="write-actions"><button type="button" class="secondary" id="g-menu">Çık</button></div>`;
+  $('g-menu').onclick=startGameMenu;
+  gTimer=setInterval(()=>{ const e=$('m-time'); if(e) e.textContent=fmtSec(Date.now()-gm.t0); },500);
+  const els=[...gameBody.querySelectorAll('.m-tile')];
+  els.forEach((el,i)=>el.onclick=()=>{
+    if(gm.lock || el.classList.contains('done')) return;
+    const t=tiles[i];
+    if(t.s==='en') speak(t.t);
+    if(!gm.sel || gm.sel.t.s===t.s){
+      if(gm.sel) gm.sel.el.classList.remove('sel');
+      gm.sel={t,el}; el.classList.add('sel'); return;
+    }
+    const a=gm.sel; gm.sel=null; a.el.classList.remove('sel');
+    if(a.t.id===t.id){
+      a.el.classList.add('done'); el.classList.add('done'); gm.done++;
+      if(--gm.left===0){ gm.lock=true; gm.page++; setTimeout(matchRound,600); }
+    } else {
+      gm.wrong++; $('m-wrong').textContent=gm.wrong; gm.lock=true;
+      a.el.classList.add('bad'); el.classList.add('bad');
+      setTimeout(()=>{ a.el.classList.remove('bad'); el.classList.remove('bad'); gm.lock=false; },500);
+    }
+  });
+}
+function matchEnd(){
+  gStop();
+  gameBody.innerHTML=`<div class="test-result">
+    <div class="hint">Süre</div><div class="score">${fmtSec(Date.now()-gm.t0)}</div>
+    <div class="hint">${gm.pool.length} çift · ${gm.wrong} hata</div>
+    <div class="write-actions">
+      <button type="button" class="primary" id="g-again">↺ Tekrar oyna</button>
+      <button type="button" class="secondary" id="g-menu">Menü</button>
+    </div></div>`;
+  $('g-again').onclick=matchStart;
+  $('g-menu').onclick=startGameMenu;
+}
+
 /* Tema seçimi */
 const THEMES = [
   { id:'gece',      name:'Gece',        a:'#7C6CFF', b:'#090D1A' },
@@ -1867,114 +2185,36 @@ $('swatches').addEventListener('click', e=>{ const b = e.target.closest('.sw'); 
 const menuEl = $('profile-menu');
 $('btn-profile').addEventListener('click', e=>{ e.stopPropagation(); menuEl.hidden = !menuEl.hidden; });
 document.addEventListener('click', e=>{ if(!menuEl.hidden && !e.target.closest('.profile')) menuEl.hidden = true; });
-const sheetEl = $('add-form');
-let curSheet = sheetEl;
+const sheetEl = $('add-form'), noteSheetEl = $('note-form');
 function fitSheet(){
-  const vv = window.visualViewport;
-  if(!vv || !curSheet.classList.contains('open')) return;
+  const el = document.querySelector('.add-form.open'), vv = window.visualViewport;
+  if(!el || !vv) return;
   const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-  curSheet.style.bottom = kb + 'px';
-  curSheet.style.maxHeight = (vv.height - 12) + 'px';
-  curSheet.classList.toggle('kb', kb > 120);
+  el.style.bottom = kb + 'px';
+  el.style.maxHeight = (vv.height - 12) + 'px';
+  el.classList.toggle('kb', kb > 120);
 }
 if(window.visualViewport){
   visualViewport.addEventListener('resize', fitSheet);
   visualViewport.addEventListener('scroll', fitSheet);
 }
-sheetEl.addEventListener('focusin', e=>{
+document.addEventListener('focusin', e=>{
+  if(!e.target.closest || !e.target.closest('.add-form')) return;
   setTimeout(()=>{ fitSheet(); e.target.scrollIntoView({ block:'center', behavior:'smooth' }); }, 350);
 });
-function openSheet(open){
-  if(open) curSheet = sheetEl; else if(noteSheet.classList.contains('open')) openNotes(false);
-  sheetEl.classList.toggle('open', open); $('sheet-bg').hidden = !open;
+function openSheet(open, el){
+  el = el || sheetEl;
+  document.querySelectorAll('.add-form').forEach(x=>{
+    if(!open || x !== el){ x.classList.remove('open','kb'); x.style.bottom = ''; x.style.maxHeight = ''; }
+  });
+  if(open) el.classList.add('open'); else pendingNoteId = null;
+  $('sheet-bg').hidden = !open;
   document.body.classList.toggle('sheet-open', open);
-  if(!open){ sheetEl.style.bottom = ''; sheetEl.style.maxHeight = ''; sheetEl.classList.remove('kb'); }
-  if(open) setTimeout(()=>{ $('input-term').focus(); fitSheet(); }, 300);
+  if(open) setTimeout(()=>{ (el === noteSheetEl ? $('note-term') : $('input-term')).focus(); fitSheet(); }, 300);
 }
 $('fab').addEventListener('click', ()=>openSheet(true));
 $('sheet-close').addEventListener('click', ()=>openSheet(false));
 $('sheet-bg').addEventListener('click', ()=>openSheet(false));
-
-/* ===== Günlük sayaç ===== */
-const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let daily={}; try{daily=JSON.parse(localStorage.getItem('kk_daily')||'{}');}catch(e){}
-function bumpDaily(){
-  const k=dayKey(); daily[k]=(daily[k]||0)+1;
-  Object.keys(daily).sort().slice(0,-90).forEach(x=>delete daily[x]);
-  try{localStorage.setItem('kk_daily',JSON.stringify(daily));}catch(e){}
-  renderDaily();
-}
-function renderDaily(){
-  const today=daily[dayKey()]||0;
-  let streak=0; const d=new Date(); if(!today) d.setDate(d.getDate()-1);
-  while(daily[dayKey(d)]){ streak++; d.setDate(d.getDate()-1); }
-  const line=$('daily-line');
-  if(line) line.textContent='Bugün '+today+' kart çalıştın'+(streak>1?' · 🔥 '+streak+' günlük seri':'');
-  $('daily-today').textContent=today+' kart'+(streak>1?' · 🔥'+streak:'');
-  const days=[];
-  for(let i=6;i>=0;i--){ const x=new Date(); x.setDate(x.getDate()-i); days.push({n:daily[dayKey(x)]||0,l:['Pz','Pt','Sa','Ça','Pe','Cu','Ct'][x.getDay()]}); }
-  const max=Math.max(1,...days.map(x=>x.n));
-  $('daily-total').textContent=days.reduce((s,x)=>s+x.n,0)+' kart';
-  $('daily-chart').innerHTML=days.map(x=>`<div title="${x.n}"><i style="height:${Math.round(x.n/max*38)+3}px"></i>${x.l}</div>`).join('');
-}
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) renderDaily(); });
-
-/* ===== Tekrar listesi ===== */
-let reviewSet=new Set(); try{reviewSet=new Set(JSON.parse(localStorage.getItem('kk_review')||'[]'));}catch(e){}
-function saveReview(){ try{localStorage.setItem('kk_review',JSON.stringify([...reviewSet]));}catch(e){} }
-function curStudyWord(){ return studyQueue.length ? studyQueue[studyIndex % studyQueue.length] : null; }
-function updateReviewBtn(){
-  const w=curStudyWord(), b=$('btn-review'), on=!!(w && reviewSet.has(w.id));
-  b.classList.toggle('on',on); b.disabled=!w;
-  b.title=on?'Tekrar listesinden çıkar':'Tekrar listesine ekle';
-}
-$('btn-review').addEventListener('click',()=>{
-  const w=curStudyWord(); if(!w) return;
-  if(reviewSet.has(w.id)){ reviewSet.delete(w.id); toast('Tekrar listesinden çıkarıldı'); }
-  else { reviewSet.add(w.id); toast('🔖 Tekrar listesine eklendi'); }
-  saveReview(); updateReviewBtn(); renderDeckBar();
-});
-
-/* ===== Notlar ===== */
-let notes=[]; try{notes=JSON.parse(localStorage.getItem('kk_notes')||'[]');}catch(e){}
-const noteSheet=$('note-sheet');
-function saveNotes(){ try{localStorage.setItem('kk_notes',JSON.stringify(notes));}catch(e){} }
-function renderNotes(){
-  document.querySelectorAll('.nbadge').forEach(b=>{ b.textContent=notes.length; b.hidden=!notes.length; });
-  $('note-list').innerHTML = notes.length
-    ? notes.map(n=>`<div class="note-item"><span class="nt">${escapeHtml(n.term)}</span><button type="button" class="conv" data-id="${n.id}">Karta çevir</button><button type="button" class="del" data-id="${n.id}" aria-label="Sil">✕</button></div>`).join('')
-    : '<div class="empty-note" style="padding:18px 6px">Henüz not yok.</div>';
-  if(user) renderDeckBar();
-}
-function openNotes(open){
-  noteSheet.classList.toggle('open',open); $('sheet-bg').hidden=!open;
-  document.body.classList.toggle('sheet-open',open);
-  if(open){ curSheet=noteSheet; renderNotes(); setTimeout(()=>{ $('note-input').focus(); fitSheet(); },300); }
-  else { noteSheet.style.bottom=''; noteSheet.style.maxHeight=''; noteSheet.classList.remove('kb'); }
-}
-document.addEventListener('click',e=>{ if(e.target.closest('[data-notes]')) openNotes(true); });
-$('note-close').addEventListener('click',()=>openNotes(false));
-noteSheet.addEventListener('focusin',()=>setTimeout(fitSheet,350));
-$('note-form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const inp=$('note-input'), t=inp.value.trim(); if(!t) return;
-  const have=words.find(w=>normKey(w.term)===normKey(t));
-  if(have){ toast('"'+have.term+'" zaten kartlarında: '+have.def); inp.value=''; return; }
-  if(notes.some(n=>normKey(n.term)===normKey(t))){ toast('Bu kelime zaten notlarda'); inp.value=''; return; }
-  notes.unshift({ id:uid(), term:t }); saveNotes(); renderNotes();
-  inp.value=''; inp.focus(); toast('Not alındı');
-});
-$('note-list').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-id]'); if(!b) return;
-  const n=notes.find(x=>x.id===b.dataset.id); if(!n) return;
-  if(b.classList.contains('del')){ notes=notes.filter(x=>x!==n); saveNotes(); renderNotes(); return; }
-  openNotes(false);
-  document.querySelector('nav.tabs button[data-view="list"]').click();
-  $('input-term').value=n.term; $('input-def').value='';
-  openSheet(true);
-  setTimeout(()=>$('input-def').focus(),400);
-});
-renderNotes(); renderDaily();
 
 document.addEventListener('keydown', e=>{
   if(!views.study.classList.contains('active') || $('screen-app').hidden) return;
